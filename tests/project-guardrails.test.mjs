@@ -71,3 +71,14 @@ test("the methodology page links from public navigation", async () => {
   assert.match(methodology, /revisión humana/);
   assert.doesNotMatch(methodology, /GEMINI_API_KEY\s*=/);
 });
+
+test("the custom not-found page provides accessible recovery links", async () => {
+  const page = await readFile("app/not-found.tsx", "utf8");
+
+  assert.match(page, /id="contenido-principal"/);
+  assert.match(page, /aria-label="Opciones de navegación"/);
+  assert.match(page, /href="\/"/);
+  assert.match(page, /href="\/fuentes"/);
+  assert.match(page, /href="\/metodo"/);
+  assert.doesNotMatch(page, /GEMINI_API_KEY\s*=/);
+});
