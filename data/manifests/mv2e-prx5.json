@@ -1,0 +1,29 @@
+{
+  "id": "mv2e-prx5",
+  "source": {
+    "title": "Divipole Elecciones Territoritoriales 2023 con georreferenciación",
+    "publisher": "Registraduría Nacional del Estado Civil",
+    "catalogUrl": "https://www.datos.gov.co/d/mv2e-prx5",
+    "apiUrl": "https://www.datos.gov.co/resource/mv2e-prx5.json"
+  },
+  "rights": {
+    "licenseId": "CC_BY_SA_4_0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "status": "declared"
+  },
+  "verification": {
+    "checkedAt": "2026-12-01",
+    "qualityStatus": "blocked",
+    "issues": [
+      "Ocho filas presentan latitud o longitud fuera de los rangos geográficos válidos.",
+      "No se aprobó un método reproducible de corrección o exclusión de coordenadas inválidas."
+    ]
+  },
+  "privacy": {
+    "status": "blocked"
+  },
+  "ingestion": {
+    "imported": false,
+    "status": "blocked"
+  }
+}

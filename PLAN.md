@@ -55,6 +55,8 @@ Las fuentes, licencias individuales de conjuntos, enlaces, fechas de consulta y 
 ### Fase 2: Modelo de datos y procedencia
 
 - Definir esquemas para fuentes, registros políticos, periodos y referencias.
+- Mantener un manifiesto JSON validado por código para fuente, derechos, calidad, privacidad y estado de ingestión.
+- El manifiesto no reemplaza la revisión humana ni permite importar datos por sí solo.
 - Conectar Neon PostgreSQL con `DATABASE_URL` y aplicar migraciones/esquema.
 - Documentar versión, URL, fecha de descarga y estado de cada dato.
 - Añadir validaciones y pruebas de integridad.
