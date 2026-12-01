@@ -107,3 +107,13 @@ test("the shared footer provides consistent public navigation", async () => {
   assert.match(layout, /href="\/metodo"/);
   assert.match(layout, /href="\/estado"/);
 });
+
+test("the deployment config adds defensive response headers", async () => {
+  const config = await readFile("next.config.ts", "utf8");
+
+  assert.match(config, /source:\s*"\/\(\.\*\)"/);
+  assert.match(config, /X-Content-Type-Options[\s\S]*nosniff/);
+  assert.match(config, /Referrer-Policy[\s\S]*strict-origin-when-cross-origin/);
+  assert.match(config, /X-Frame-Options[\s\S]*DENY/);
+  assert.match(config, /Permissions-Policy[\s\S]*camera=\(\)/);
+});

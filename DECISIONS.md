@@ -73,3 +73,4 @@
 - Las rutas inexistentes usan una página 404 local con opciones de recuperación; no exponen información política ni requieren configuración.
 - El estado de despliegue se presenta públicamente como "No desplegar todavía" mientras falten componentes esenciales del MVP y no se complete su integración.
 - El pie de página ofrece enlaces locales básicos y no introduce navegación externa ni configuración adicional.
+- La preparación de despliegue aplica cabeceras de seguridad básicas: no crea políticas de autenticación, CSP compleja ni requiere variables de entorno.

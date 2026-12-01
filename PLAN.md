@@ -91,6 +91,7 @@ Las fuentes, licencias individuales de conjuntos, enlaces, fechas de consulta y 
 - Ejecutar lint, pruebas y build.
 - Confirmar variables necesarias.
 - Preparar revisión del PR hacia `main`.
+- Aplicar cabeceras defensivas básicas a todas las rutas públicas sin introducir credenciales.
 
 ### Fase 6: Asistencia editorial opcional
 
