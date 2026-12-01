@@ -115,6 +115,19 @@ export function validateDataManifest(value) {
   if (!["blocked", "ready", "completed"].includes(ingestionStatus)) {
     throw new Error("ingestion.status debe ser blocked, ready o completed.");
   }
+  if (
+    ingestionStatus !== "blocked" &&
+    (rightsStatus !== "verified" ||
+      qualityStatus !== "approved" ||
+      privacyStatus !== "approved")
+  ) {
+    throw new Error(
+      "La ingestión solo puede estar ready o completed cuando derechos, calidad y privacidad estén aprobados.",
+    );
+  }
+  if (ingestionStatus === "completed" && !ingestion.imported) {
+    throw new Error("No se puede marcar ingestion.status=completed sin imported=true.");
+  }
   if (ingestion.imported && ingestionStatus !== "completed") {
     throw new Error("No se puede marcar imported=true sin ingestion.status=completed.");
   }

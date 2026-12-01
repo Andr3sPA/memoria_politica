@@ -27,6 +27,8 @@ Página de fuentes oficiales creada; la web permanece estática y no llama a Gem
 - Herramienta interna en preparación: límites de evidencia/salida, cita separada, revisión obligatoria, caché de resúmenes y desactivación por defecto sin clave y confirmación del nivel gratuito.
 - Se añadió un modelo/manifiesto local de procedencia para `mv2e-prx5`; aún no importa filas ni activa Neon.
 - Se añadió navegación accesible por teclado con enlace de salto al contenido en las páginas actuales.
+- El validador de procedencia ahora bloquea estados de ingestión `ready`/`completed` hasta que derechos, calidad y privacidad estén aprobados; exige `imported=true` para `completed` y tiene pruebas de aceptación/rechazo sin llamadas externas.
+- Verificación de este cambio: `npm ci` completado; `npm test` (14/14), `npm run lint`, `npm run typecheck`, `npm run build` y `npm run data:validate -- --input data/manifests/mv2e-prx5.json` aprobados. Build estático generado para `/`, `/fuentes` y `/_not-found`. No se hicieron llamadas a APIs externas durante las pruebas o el build.
 
 ## Pendiente
 
