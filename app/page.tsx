@@ -34,6 +34,14 @@ export default function Home() {
             Conocer la metodología
           </Link>
         </p>
+        <p className="mt-3">
+          <Link
+            className="font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900"
+            href="/estado"
+          >
+            Ver el estado del proyecto
+          </Link>
+        </p>
         <div className="mt-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
           <h2 className="text-lg font-semibold text-slate-950">Estado actual</h2>
           <p className="mt-2 leading-7 text-slate-700">

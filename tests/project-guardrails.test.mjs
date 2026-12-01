@@ -82,3 +82,17 @@ test("the custom not-found page provides accessible recovery links", async () =>
   assert.match(page, /href="\/metodo"/);
   assert.doesNotMatch(page, /GEMINI_API_KEY\s*=/);
 });
+
+test("the public status page explains deployment and pending MVP work", async () => {
+  const home = await readFile("app/page.tsx", "utf8");
+  const sources = await readFile("app/fuentes/page.tsx", "utf8");
+  const status = await readFile("app/estado/page.tsx", "utf8");
+
+  assert.match(home, /href="\/estado"/);
+  assert.match(sources, /href="\/estado"/);
+  assert.match(status, /id="contenido-principal"/);
+  assert.match(status, /No desplegar todavía/);
+  assert.match(status, /No se han integrado conjuntos de datos/);
+  assert.match(status, /No se modificó el archivo real[\s\S]*de variables de entorno/);
+  assert.doesNotMatch(status, /DATABASE_URL\s*=/);
+});
