@@ -90,6 +90,8 @@ Las fuentes, licencias individuales de conjuntos, enlaces, fechas de consulta y 
 - Próxima fuente real: confirmación de formato y licencia.
 - Despliegue: cuenta/configuración de Vercel del usuario.
 - Variables de entorno: ninguna para el esqueleto actual.
+- Posible integración Socrata: token opcional únicamente si se elige un conjunto Socrata y el acceso anónimo no basta; no obtener todavía.
+- Base de datos: proveedor no decidido; no obtener credenciales todavía.
 
 ## Criterios de aceptación
 
@@ -121,4 +123,5 @@ Las fuentes, licencias individuales de conjuntos, enlaces, fechas de consulta y 
 - Investigación de fuentes: completa a nivel documental; integración: pendiente.
 - Esqueleto: completo.
 - Variables de entorno: no se requieren variables para el código implementado.
+- Posible `SOCRATA_APP_TOKEN`: identificado como opcional y no usado; fuente de datos aún sin elegir.
 - Pruebas y build: completos y aprobados.
