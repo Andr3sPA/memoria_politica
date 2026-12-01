@@ -65,3 +65,8 @@
 
 - Las dependencias deben revisar su licencia antes de incorporar nuevas funcionalidades.
 - El uso de proyectos open source será referencia técnica, no una copia de código no revisada.
+
+## Metodología pública
+
+- La interfaz pública explica cómo se revisan fuentes, derechos, calidad y privacidad antes de publicar datos.
+- La página de metodología no convierte un manifiesto bloqueado en aprobado ni añade datos políticos sin procedencia.

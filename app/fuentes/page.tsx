@@ -27,6 +27,12 @@ export default function SourcesPage() {
       >
         Volver al inicio
       </Link>
+      <Link
+        className="mb-10 w-fit font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900"
+        href="/metodo"
+      >
+        Consultar la metodología
+      </Link>
       <header className="max-w-3xl">
         <p className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-blue-700">
           Procedencia y límites

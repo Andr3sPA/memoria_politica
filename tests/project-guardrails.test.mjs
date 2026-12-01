@@ -58,3 +58,16 @@ test("pages expose an accessible skip-navigation target", async () => {
   assert.match(sources, /id="contenido-principal"/);
   assert.doesNotMatch(layout, /GEMINI_API_KEY\s*=/);
 });
+
+test("the methodology page links from public navigation", async () => {
+  const home = await readFile("app/page.tsx", "utf8");
+  const sources = await readFile("app/fuentes/page.tsx", "utf8");
+  const methodology = await readFile("app/metodo/page.tsx", "utf8");
+
+  assert.match(home, /href="\/metodo"/);
+  assert.match(sources, /href="\/metodo"/);
+  assert.match(methodology, /id="contenido-principal"/);
+  assert.match(methodology, /No se publica una cifra, coordenada o[\s\S]*afirmación política/);
+  assert.match(methodology, /revisión humana/);
+  assert.doesNotMatch(methodology, /GEMINI_API_KEY\s*=/);
+});
