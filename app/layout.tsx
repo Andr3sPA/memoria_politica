@@ -3,8 +3,27 @@ import Link from "next/link";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Memoria Política",
+  title: {
+    default: "Memoria Política",
+    template: "%s | Memoria Política",
+  },
   description: "Un proyecto colombiano para consultar memoria política con fuentes verificables.",
+  openGraph: {
+    type: "website",
+    locale: "es_CO",
+    siteName: "Memoria Política",
+    title: "Memoria Política",
+    description: "Un proyecto colombiano para consultar memoria política con fuentes verificables.",
+  },
+  twitter: {
+    card: "summary",
+    title: "Memoria Política",
+    description: "Un proyecto colombiano para consultar memoria política con fuentes verificables.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

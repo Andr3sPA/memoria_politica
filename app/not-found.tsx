@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Página no encontrada | Memoria Política",
+  title: "Página no encontrada",
   description: "La ruta solicitada no existe en Memoria Política.",
 };
 

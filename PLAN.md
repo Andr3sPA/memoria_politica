@@ -92,6 +92,7 @@ Las fuentes, licencias individuales de conjuntos, enlaces, fechas de consulta y 
 - Confirmar variables necesarias.
 - Preparar revisión del PR hacia `main`.
 - Aplicar cabeceras defensivas básicas a todas las rutas públicas sin introducir credenciales.
+- Mantener metadatos públicos compartidos para título, descripción, Open Graph y Twitter sin inventar un dominio.
 
 ### Fase 6: Asistencia editorial opcional
 

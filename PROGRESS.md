@@ -37,6 +37,7 @@ Página de fuentes oficiales creada; la web permanece estática y no llama a Gem
 - Se añadió una navegación compartida en el pie de página para mantener acceso consistente a inicio, fuentes, metodología y estado.
 - Validación de la navegación compartida: `npm test` 18/18, `npm run lint`, `npm run typecheck` y `npm run build` aprobados. No cambió el archivo real `.env` ni `.env.example`.
 - Se añadieron cabeceras HTTP defensivas en Next.js para bloquear MIME sniffing, framing y permisos sensibles. Validación: `npm test` 19/19, lint, typecheck y build aprobados. `.env` y `.env.example` permanecieron sin cambios.
+- Se añadieron metadatos públicos compartidos en español con título templado, Open Graph, Twitter y configuración de indexación, sin inventar dominio ni variables. Validación: `npm test` 20/20, lint, typecheck y build aprobados; `.env` y `.env.example` permanecieron sin cambios.
 - Se configuraron cabeceras HTTP defensivas para todas las rutas públicas: MIME sniffing bloqueado, política de referencia restrictiva, framing bloqueado y permisos sensibles deshabilitados.
 
 ## Pendiente

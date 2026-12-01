@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Estado del proyecto | Memoria Política",
+  title: "Estado del proyecto",
   description:
     "Estado público de desarrollo, integración de datos y preparación de despliegue.",
 };

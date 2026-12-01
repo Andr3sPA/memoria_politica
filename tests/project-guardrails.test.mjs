@@ -108,6 +108,18 @@ test("the shared footer provides consistent public navigation", async () => {
   assert.match(layout, /href="\/estado"/);
 });
 
+test("the shared metadata is neutral and locale-specific", async () => {
+  const layout = await readFile("app/layout.tsx", "utf8");
+
+  assert.match(layout, /template:\s*"%s \| Memoria Política"/);
+  assert.match(layout, /openGraph:/);
+  assert.match(layout, /locale:\s*"es_CO"/);
+  assert.match(layout, /twitter:/);
+  assert.match(layout, /card:\s*"summary"/);
+  assert.match(layout, /robots:/);
+  assert.doesNotMatch(layout, /metadataBase:/);
+});
+
 test("the deployment config adds defensive response headers", async () => {
   const config = await readFile("next.config.ts", "utf8");
 
