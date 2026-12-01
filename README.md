@@ -10,7 +10,7 @@ Fase inicial: fundación y esqueleto web.
 
 Consulta `PLAN.md` para objetivos y fases, `PROGRESS.md` para avance y `docs/DATA_SOURCES.md` para fuentes.
 
-La página `/fuentes` enlaza una fuente electoral primaria identificada y explica las condiciones de reutilización aún pendientes; no republica datos electorales.
+La página `/fuentes` enlaza una fuente electoral primaria identificada y explica las condiciones de reutilización aún pendientes; no republica datos electorales. La web no llama a modelos de IA. Hay una herramienta local, manual y opcional para preparar borradores con Gemini a partir de evidencia revisada; no existe fuente de datos seleccionada ni está lista para uso editorial real.
 
 ## Desarrollo local
 
@@ -32,13 +32,23 @@ npm run build
 
 ## Variables de entorno
 
-El código actual no lee variables de entorno. El esqueleto estático no requiere configuración; `.env.example` deja `DATABASE_URL=` vacío para mostrar la futura configuración. No conectes Neon ni añadas esta variable a Vercel para desplegar el sitio actual.
+La web estática no requiere variables de entorno. `.env.example` deja `DATABASE_URL=` vacío para mostrar la futura configuración. No conectes Neon ni añadas esta variable a Vercel para desplegar el sitio actual.
 
 Neon PostgreSQL es la base de datos principal seleccionada para una siguiente fase. Cuando se implemente la conexión, se necesitará `DATABASE_URL`. Puedes preparar una conexión en Neon Console → **Connect** y copiar la cadena pooled recomendada para concurrencia serverless; todavía no la añadas a Vercel para el esqueleto actual.
 
 Guarda localmente la cadena real en `.env.local` (ignorado por Git) y, cuando se implemente la integración, configúrala en Vercel como Secret. No la compartas por chat ni la añadas a Git. La fuente de datos políticos aún está pendiente de selección; no se necesita ninguna API key de fuente ahora.
 
 El usuario también indicó los nombres `DATOS_GOV_CLAVE_ID` y `DATOS_GOV_CLAVE_SECRETA`; el código no los consume y su servicio/API de destino no está verificado. Están solo como placeholders comentados en `.env.example`; no los configures en Vercel hasta confirmar una integración que los use.
+
+### Gemini (herramienta local opcional)
+
+El comando `npm run ai:summary -- --input <archivo.json>` genera un borrador de una oración desde una entrada revisada. Es una acción explícita de un editor, no se invoca por visitas, no es una ruta pública y no publica resultados automáticamente. Solo acepta URL HTTPS de `www.datos.gov.co`, requiere revisión declarada de evidencia, derechos y datos personales, y limita la evidencia a 1.600 caracteres. La referencia de origen se conserva aparte del texto enviado al modelo.
+
+Para habilitarlo, establece `GEMINI_API_KEY` y `GEMINI_BILLING_MODE=free` en el entorno local solo después de comprobar en Google AI Studio y Google Cloud que el proyecto usa el nivel gratuito y no tiene facturación activa. Esta condición es una comprobación manual, no un bloqueo técnico de Google; no hay autorización para uso de pago. Si falta cualquiera de las variables o el modo no es `free`, el comando informa que Gemini está deshabilitado. Sin clave, la web y el resto del proyecto siguen funcionando.
+
+Google indica que el contenido de uso gratuito puede utilizarse para mejorar sus productos y ser revisado por personas; no envíes información sensible, confidencial, personal o identificable. En la práctica, no envíes frases atribuidas a una persona ni texto que permita identificarla mediante el contexto. Toda respuesta queda marcada como `draft_for_human_review` y debe verificarse contra la fuente antes de publicarse. La caché solo guarda el resumen, queda en `.cache/gemini-summaries/` (ignorado por Git) y evita volver a solicitar el mismo texto.
+
+No uses Gemini como API de la web pública: los términos exigen que el usuario tenga 18 años y prohíben ofrecer API Clients dirigidos a menores de 18 o probablemente usados por ellos. Modelo, precios, cuotas, manejo de datos y condiciones vigentes se detallan en `docs/DATA_SOURCES.md`.
 
 ## Fuentes y neutralidad
 

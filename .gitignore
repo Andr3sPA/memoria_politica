@@ -24,6 +24,7 @@ yarn-error.log*
 
 # testing
 /coverage
+/.cache/gemini-summaries
 
 # OS and editor
 .DS_Store

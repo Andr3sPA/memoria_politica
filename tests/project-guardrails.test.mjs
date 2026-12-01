@@ -21,6 +21,8 @@ test("the environment example contains no secret variables", async () => {
   assert.match(example, /^DATABASE_URL=$/m);
   assert.match(example, /^# DATOS_GOV_CLAVE_ID=$/m);
   assert.match(example, /^# DATOS_GOV_CLAVE_SECRETA=$/m);
+  assert.match(example, /^GEMINI_API_KEY=$/m);
+  assert.match(example, /^GEMINI_BILLING_MODE=$/m);
   assert.doesNotMatch(example, /^[A-Z][A-Z0-9_]*=.+/m);
 });
 
