@@ -93,6 +93,7 @@ Las fuentes, licencias individuales de conjuntos, enlaces, fechas de consulta y 
 - Preparar revisión del PR hacia `main`.
 - Aplicar cabeceras defensivas básicas a todas las rutas públicas sin introducir credenciales.
 - Mantener metadatos públicos compartidos para título, descripción, Open Graph y Twitter sin inventar un dominio.
+- Publicar una política `robots.txt` neutral que permita las rutas públicas sin declarar una URL absoluta o sitemap aún inexistente.
 
 ### Fase 6: Asistencia editorial opcional
 
