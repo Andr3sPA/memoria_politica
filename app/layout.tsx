@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -17,6 +18,37 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Saltar al contenido principal
         </a>
         {children}
+        <footer className="border-t border-slate-200 bg-white">
+          <nav
+            aria-label="Navegación principal"
+            className="mx-auto flex w-full max-w-5xl flex-wrap gap-x-6 gap-y-3 px-6 py-6 text-sm sm:px-10"
+          >
+            <Link
+              className="font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900"
+              href="/"
+            >
+              Inicio
+            </Link>
+            <Link
+              className="font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900"
+              href="/fuentes"
+            >
+              Fuentes
+            </Link>
+            <Link
+              className="font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900"
+              href="/metodo"
+            >
+              Metodología
+            </Link>
+            <Link
+              className="font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900"
+              href="/estado"
+            >
+              Estado
+            </Link>
+          </nav>
+        </footer>
       </body>
     </html>
   );

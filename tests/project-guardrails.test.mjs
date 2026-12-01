@@ -96,3 +96,14 @@ test("the public status page explains deployment and pending MVP work", async ()
   assert.match(status, /No se modificó el archivo real[\s\S]*de variables de entorno/);
   assert.doesNotMatch(status, /DATABASE_URL\s*=/);
 });
+
+test("the shared footer provides consistent public navigation", async () => {
+  const layout = await readFile("app/layout.tsx", "utf8");
+
+  assert.match(layout, /<footer/);
+  assert.match(layout, /aria-label="Navegación principal"/);
+  assert.match(layout, /href="\/"/);
+  assert.match(layout, /href="\/fuentes"/);
+  assert.match(layout, /href="\/metodo"/);
+  assert.match(layout, /href="\/estado"/);
+});
