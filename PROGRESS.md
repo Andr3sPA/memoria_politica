@@ -25,6 +25,7 @@ Página de fuentes oficiales creada; la web permanece estática y no llama a Gem
 - Página `/fuentes` ampliada con licencia, atribución, endpoint, cobertura y advertencia de calidad/privacidad. No se copiaron filas.
 - Investigación oficial de Gemini y diseño de herramienta editorial local/manual; el modelo seleccionado para textos breves es Gemini 3.1 Flash-Lite por sus precios publicados inferiores frente a Gemini 3.5 Flash-Lite.
 - Herramienta interna en preparación: límites de evidencia/salida, cita separada, revisión obligatoria, caché de resúmenes y desactivación por defecto sin clave y confirmación del nivel gratuito.
+- Se añadió un modelo/manifiesto local de procedencia para `mv2e-prx5`; aún no importa filas ni activa Neon.
 
 ## Pendiente
 
