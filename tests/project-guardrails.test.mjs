@@ -120,6 +120,15 @@ test("the shared metadata is neutral and locale-specific", async () => {
   assert.doesNotMatch(layout, /metadataBase:/);
 });
 
+test("the public robots policy exposes all public routes", async () => {
+  const robots = await readFile("public/robots.txt", "utf8");
+
+  assert.match(robots, /^User-agent:\s*\*$/m);
+  assert.match(robots, /^Allow:\s*\/$/m);
+  assert.doesNotMatch(robots, /^Disallow:/m);
+  assert.doesNotMatch(robots, /^Sitemap:\s*https?:\/\//m);
+});
+
 test("the deployment config adds defensive response headers", async () => {
   const config = await readFile("next.config.ts", "utf8");
 
