@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Fuentes oficiales | Memoria Política",
+  title: "Fuentes oficiales",
   description:
     "Fuentes primarias consultadas, sus condiciones de uso y el estado de verificación.",
 };
