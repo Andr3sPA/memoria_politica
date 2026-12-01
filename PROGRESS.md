@@ -28,6 +28,7 @@ Página de fuentes oficiales creada; la web permanece estática y no llama a Gem
 - Se añadió un modelo/manifiesto local de procedencia para `mv2e-prx5`; aún no importa filas ni activa Neon.
 - Se añadió navegación accesible por teclado con enlace de salto al contenido en las páginas actuales.
 - El validador de procedencia ahora bloquea estados de ingestión `ready`/`completed` hasta que derechos, calidad y privacidad estén aprobados; exige `imported=true` para `completed` y tiene pruebas de aceptación/rechazo sin llamadas externas.
+- Verificación de este cambio: `npm test` (14 pruebas) y `npm run data:validate -- --input data/manifests/mv2e-prx5.json` aprobados. Lint, typecheck y build no pudieron completarse: la restauración de dependencias con `npm ci` no terminó y dejó paquetes incompletos; las herramientas locales no estaban disponibles y la ejecución directa confirmó que faltan archivos de Next.js. No se hicieron llamadas a APIs externas.
 
 ## Pendiente
 
