@@ -25,6 +25,14 @@ Este documento registra únicamente fuentes identificadas. No certifica disponib
 - Variable prevista, todavía no utilizada: `SOCRATA_APP_TOKEN`. Solo añadirla al entorno si se selecciona una fuente Socrata, se implementa su integración y el acceso anónimo resulta insuficiente.
 - Estado: no generar ni configurar este token todavía.
 
+#### Variables de API indicadas por el usuario
+
+- Nombres: `DATOS_GOV_CLAVE_ID` y `DATOS_GOV_CLAVE_SECRETA`.
+- Verificación: una búsqueda del código fuente no encontró referencias que las lean. No se ha confirmado a qué API/servicio corresponden ni que sean necesarias para el portal Datos.gov.co.
+- Uso actual: el código fuente actual no lee variables de entorno; esos nombres no se consumen y no son necesarios para el sitio estático ni para la futura conexión Neon.
+- Acción: mantener cualquier valor real en privado; no publicarlo en Git, Vercel ni chat. Solo incorporar estas variables a una integración después de confirmar el servicio y sus instrucciones oficiales.
+- Alternativa: la documentación de Socrata permite consultas públicas sencillas sin app token; la fuente política todavía no está elegida.
+
 ### Registraduría Nacional del Estado Civil
 
 - URL histórica: https://cedae.registraduria.gov.co/datos-para-la-democracia/resultados-electorales/explora-datos
@@ -67,8 +75,16 @@ Este documento registra únicamente fuentes identificadas. No certifica disponib
 
 ### Base de datos
 
-- Estado: no hay proveedor seleccionado ni base de datos implementada.
-- Variables/credenciales: ninguna confirmada. No crear una cuenta o credenciales de Neon u otro proveedor hasta que el modelo de datos y la necesidad de persistencia estén aprobados.
+- Proveedor principal seleccionado: Neon PostgreSQL. La integración no está implementada.
+- Documentación: https://neon.com/docs/connect/connect-from-any-app
+- Precios y límites: https://neon.com/pricing
+- Verificación: documentación consultada el 2026-11-30; la página de precios indica última actualización 2026-11-04. Los límites y precios pueden cambiar; verificar antes de crear el proyecto.
+- Plan Free publicado al verificar: $0/mes, permanente y sin tarjeta de crédito; 100 CU-hours por proyecto, 1 GB de almacenamiento Postgres por proyecto (20 GB por cuenta), 5 GB de transferencia pública por proyecto, scale-to-zero tras 5 minutos y hasta 10 branches por proyecto.
+- Pago: la página publica Launch pay-as-you-go; entre sus cargos indica $0.106/CU-hour y $0.35/GB-month de almacenamiento. El uso del plan de pago requiere autorización explícita y no está configurado.
+- Limitaciones: las cuotas del plan Free son límites reales para prototipos y pueden cambiar; verificar la página oficial antes de crear el proyecto y durante el uso. Una app serverless puede agotar CU-hours/transferencia o sufrir pausas por scale-to-zero.
+- Obtener conexión: Neon Console → **Connect**; seleccionar branch, compute, database y role. La consola muestra la cadena de conexión. Neon ofrece pooled por defecto; se recomienda la conexión pooled para más concurrencia serverless. Usar cadena directa solo si el driver/operación lo requiere.
+- Variable para la futura integración: `DATABASE_URL`, cadena completa con credenciales, requerida cuando se implemente la conexión. En local, guardar en `.env.local`; en Vercel, crear como Secret al habilitar la integración. No pegarla en issues/chat ni versionarla.
+- Estado: proveedor seleccionado; base, driver, esquema y conexión aún no implementados. Ningún código lee `DATABASE_URL` actualmente; no es necesaria para el esqueleto estático.
 
 ## Reglas para futuras incorporaciones
 
@@ -95,5 +111,6 @@ Este documento registra únicamente fuentes identificadas. No certifica disponib
 | --- | --- | --- |
 | Esqueleto y despliegue estático actuales | Ninguna | No requiere credenciales |
 | Primera fuente de datos | Ninguna confirmada | Seleccionar conjunto, revisar formato/licencia y método primero |
-| Posible API Socrata | `SOCRATA_APP_TOKEN` | Opcional y condicional; no se usa ni se debe obtener todavía |
-| Base de datos | Ninguna | Proveedor no elegido; no obtener credenciales todavía |
+| Base de datos Neon | `DATABASE_URL` | Necesaria al implementar la conexión; se puede preparar en Neon Console, pero no es necesaria para desplegar el esqueleto |
+| Posible API Socrata | Ninguna | Aún no se necesita; los conjuntos públicos pueden permitir consultas anónimas. No obtener token antes de elegir fuente |
+| Nombres `DATOS_GOV_CLAVE_ID` y `DATOS_GOV_CLAVE_SECRETA` indicados por el usuario | Ninguna consumida | El código no los lee; el servicio de destino no está verificado. No configurar |

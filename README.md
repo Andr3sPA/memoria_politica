@@ -23,17 +23,20 @@ Comandos:
 npm install
 npm run dev
 npm run lint
+npm run typecheck
 npm test
 npm run build
 ```
 
 ## Variables de entorno
 
-El esqueleto actual no requiere variables de entorno.
+El código actual no lee variables de entorno. El esqueleto estático no requiere configuración; `.env.example` deja `DATABASE_URL=` vacío para mostrar la futura configuración. No conectes Neon ni añadas esta variable a Vercel para desplegar el sitio actual.
 
-No se deben crear ni editar archivos `.env` desde este proyecto. `.env` y `.env.local` están ignorados por Git. `.env.example` documenta si una integración futura requiere configuración.
+Neon PostgreSQL es la base de datos principal seleccionada para una siguiente fase. Cuando se implemente la conexión, se necesitará `DATABASE_URL`. Puedes preparar una conexión en Neon Console → **Connect** y copiar la cadena pooled recomendada para concurrencia serverless; todavía no la añadas a Vercel para el esqueleto actual.
 
-No agregues variables al proyecto de Vercel para el esqueleto actual. La primera integración de datos aún está pendiente de elegir fuente y verificar sus condiciones. `SOCRATA_APP_TOKEN` aparece en `.env.example` únicamente como opción futura condicional; no es necesaria ni se usa. No se ha elegido una base de datos.
+Guarda localmente la cadena real en `.env.local` (ignorado por Git) y, cuando se implemente la integración, configúrala en Vercel como Secret. No la compartas por chat ni la añadas a Git. La fuente de datos políticos aún está pendiente de selección; no se necesita ninguna API key de fuente ahora.
+
+El usuario también indicó los nombres `DATOS_GOV_CLAVE_ID` y `DATOS_GOV_CLAVE_SECRETA`; el código no los consume y su servicio/API de destino no está verificado. Están solo como placeholders comentados en `.env.example`; no los configures en Vercel hasta confirmar una integración que los use.
 
 ## Fuentes y neutralidad
 
