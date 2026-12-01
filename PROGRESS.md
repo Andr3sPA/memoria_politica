@@ -1,0 +1,29 @@
+# Progreso
+
+## Estado actual
+
+Esqueleto Next.js funcional creado y verificado.
+
+## Completado
+
+- Inspección del repositorio vacío.
+- Verificación de Node.js disponible.
+- Investigación inicial de fuentes oficiales gratuitas.
+- Investigación inicial de proyectos open source y licencias relevantes.
+- Esqueleto Next.js con TypeScript y Tailwind.
+- Página pública inicial sin datos políticos inventados.
+- `.gitignore`, `.env.example` y pruebas de protección de entorno.
+- `npm test`: 3 pruebas aprobadas.
+- `npm run lint`: aprobado.
+- `npm run build`: aprobado; rutas `/` y `/_not-found` generadas como estáticas.
+
+## En curso
+
+- Revisar el diff final y preparar el PR hacia `main`.
+
+## Pendiente
+
+- Seleccionar un conjunto oficial real para importar.
+- Definir esquema de datos.
+- Implementar pipeline de procedencia.
+- Implementar interfaz de consulta.
