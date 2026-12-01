@@ -28,6 +28,7 @@ Este documento registra únicamente fuentes identificadas. No certifica disponib
 - Control de calidad: una consulta agregada del 2026-12-01 encontró 8 filas donde latitud está fuera de [-90, 90] o longitud fuera de [-180, 180]. No publicar mapas ni usar coordenadas originales hasta identificar y corregir/rechazar esos registros; validar también puntos cero y plausibilidad geográfica.
 - Estado: candidato para la primera integración; solo se publicó su ficha y enlace. No se han importado ni redistribuido filas. Pendiente limpiar/validar coordenadas, revisar privacidad, establecer versión reproducible y atribuir transformaciones. No se configura `DATABASE_URL` ni otra credencial para el acceso probado.
 - Procedencia estructurada: `data/manifests/mv2e-prx5.json` registra fuente, licencia declarada, fecha de consulta, bloqueos de calidad y privacidad y el hecho de que no se importaron filas. Puede validarse localmente con `npm run data:validate -- --input data/manifests/mv2e-prx5.json`; este chequeo no demuestra que los datos sean seguros para importar.
+- El validador solo permite marcar la ingestión `ready` o `completed` si los derechos están verificados y calidad y privacidad están aprobadas; `completed` requiere `imported: true`. Esto valida consistencia del manifiesto, no revisa evidencia ni importa datos.
 
 #### Posible acceso a API Socrata (condicional)
 
