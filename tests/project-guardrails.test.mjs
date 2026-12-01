@@ -46,3 +46,15 @@ test("the verified Divipole source cites its license and warns against unvalidat
   assert.match(page, /ocho filas con coordenadas fuera de[\s\S]*rangos geográficos válidos/);
   assert.match(page, /No se han importado ni publicado filas/);
 });
+
+test("pages expose an accessible skip-navigation target", async () => {
+  const layout = await readFile("app/layout.tsx", "utf8");
+  const home = await readFile("app/page.tsx", "utf8");
+  const sources = await readFile("app/fuentes/page.tsx", "utf8");
+
+  assert.match(layout, /href="#contenido-principal"/);
+  assert.match(layout, /Saltar al contenido principal/);
+  assert.match(home, /id="contenido-principal"/);
+  assert.match(sources, /id="contenido-principal"/);
+  assert.doesNotMatch(layout, /GEMINI_API_KEY\s*=/);
+});

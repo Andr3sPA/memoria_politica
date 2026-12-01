@@ -2,7 +2,11 @@ import Link from "next/link";
 
 export default function Home() {
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-5xl flex-col justify-center px-6 py-16 sm:px-10">
+    <main
+      id="contenido-principal"
+      tabIndex={-1}
+      className="mx-auto flex min-h-screen w-full max-w-5xl flex-col justify-center px-6 py-16 sm:px-10"
+    >
       <section className="max-w-3xl">
         <p className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-blue-700">
           Proyecto en formación

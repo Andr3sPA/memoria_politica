@@ -79,6 +79,7 @@ Las fuentes, licencias individuales de conjuntos, enlaces, fechas de consulta y 
 - Implementar listado, búsqueda y detalle.
 - Mostrar siempre fuente y fecha.
 - Añadir pruebas de accesibilidad y navegación.
+- Mantener enlace de salto al contenido, objetivo enfocable y estilos visibles de foco.
 
 ### Fase 5: Preparación de despliegue
 
