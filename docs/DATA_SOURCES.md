@@ -37,11 +37,14 @@ Este documento registra únicamente fuentes identificadas. No certifica disponib
 
 - URL histórica: https://cedae.registraduria.gov.co/datos-para-la-democracia/resultados-electorales/explora-datos
 - URL de observatorio: https://observatorio.registraduria.gov.co/views/electoral/historicos-resultados.php
+- Descarga de Congreso 2026 enlazada por el visor: https://observatorio.registraduria.gov.co/anexos/MMV_CONGRESO_2026.zip
 - Tipo: resultados y históricos electorales oficiales.
-- Uso posible: descarga de bases históricas anunciadas por la propia Registraduría.
-- Limitación: confirmar formato, esquema, fecha, cobertura y términos específicos de cada descarga antes de importar.
+- Evidencia consultada el 2026-12-01: el visor oficial describe archivos descargables de resultados y enlaza archivos ZIP; para Congreso 2026 describe CSV separados por departamento. Un GET anónimo al enlace ZIP respondió con contenido de tipo ZIP; una petición HEAD al mismo enlace respondió HTTP 500, por lo que la disponibilidad debe comprobarse mediante GET al implementar.
+- Derechos/condiciones: la página advierte que su contenido está protegido por derechos de autor y exige citar autor, título, sitio, URL y fecha de acceso. También remite a términos adicionales que no se pudieron verificar. No se encontró una licencia explícita que autorice republicar un archivo concreto.
+- Limitación: revisar términos, esquema, fecha, cobertura y posible información personal de cada descarga antes de procesarla; no presentar el preconteo como resultado con validez jurídica.
 - Credenciales: no se ha identificado una API key necesaria en la información consultada; falta revisar el conjunto y su método concreto de descarga antes de afirmarlo para una integración.
-- Estado: investigado; sin datos cargados ni credenciales requeridas confirmadas.
+- Estado: enlazada en la página `/fuentes`; sin datos cargados ni redistribuidos. Una integración de datos queda pendiente de aclarar los derechos aplicables.
+- Atribución de consulta: Registraduría Nacional del Estado Civil, “Visor histórico de resultados electorales”, Observatorio Electoral, URL del visor y fecha de consulta 2026-12-01.
 
 ## Referencias académicas e independientes
 
@@ -102,6 +105,8 @@ Este documento registra únicamente fuentes identificadas. No certifica disponib
 - No se ha definido si existirá API propia.
 - No se han probado límites de descarga de las fuentes.
 - No se han revisado términos específicos de conjuntos individuales.
+- Los términos adicionales de Registraduría no pudieron consultarse: el enlace institucional respondió HTTP 403 el 2026-12-01.
+- No se ha revisado una licencia de reutilización para un archivo electoral concreto; no redistribuir los archivos hasta hacerlo.
 - Los documentos de Socrata consultados no concuerdan sobre una cifra fija de solicitudes; verificar el límite vigente al implementar.
 - No se ha verificado un precio ni una cuota gratuita contractual para app tokens de Socrata.
 

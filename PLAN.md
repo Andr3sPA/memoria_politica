@@ -63,6 +63,12 @@ Las fuentes, licencias individuales de conjuntos, enlaces, fechas de consulta y 
 - Seleccionar un conjunto descargable cuya licencia y estructura estén verificadas.
 - Incorporar un pipeline pequeño y reproducible.
 - Mostrar únicamente datos comprobados.
+- No importar archivos del visor de Registraduría hasta confirmar condiciones de reutilización para el conjunto concreto.
+
+### Paso seguro mientras se verifica la fuente
+
+- Publicar una ficha enlazada a la fuente oficial, con formatos declarados, atribución requerida y estado de revisión.
+- No copiar ni redistribuir archivos cuya licencia de reutilización no esté clara.
 
 ### Fase 4: Interfaz pública
 
@@ -82,9 +88,10 @@ Las fuentes, licencias individuales de conjuntos, enlaces, fechas de consulta y 
 2. Crear página principal con identidad neutral.
 3. Crear `.gitignore` y `.env.example`.
 4. Documentar fuentes y dependencias.
-5. Añadir scripts de calidad.
-6. Ejecutar lint, tests y build.
-7. Crear PR a `main`.
+5. Añadir el directorio de fuentes verificadas a la página pública.
+6. Añadir scripts de calidad.
+7. Ejecutar lint, tests y build.
+8. Crear PR a `main`.
 
 ## Dependencias
 
@@ -116,7 +123,7 @@ Las fuentes, licencias individuales de conjuntos, enlaces, fechas de consulta y 
 ## Problemas pendientes
 
 - Confirmar qué conjunto oficial se incorporará primero.
-- Revisar estructura exacta y condiciones específicas de cada descarga.
+- Revisar estructura exacta y condiciones específicas de cada descarga, empezando por la fuente Registraduría enlazada en `/fuentes`.
 - Definir el esquema y completar la conexión con Neon.
 - Confirmar dominio y configuración de Vercel.
 

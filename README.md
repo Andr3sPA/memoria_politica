@@ -10,6 +10,8 @@ Fase inicial: fundación y esqueleto web.
 
 Consulta `PLAN.md` para objetivos y fases, `PROGRESS.md` para avance y `docs/DATA_SOURCES.md` para fuentes.
 
+La página `/fuentes` enlaza una fuente electoral primaria identificada y explica las condiciones de reutilización aún pendientes; no republica datos electorales.
+
 ## Desarrollo local
 
 Requisitos:
