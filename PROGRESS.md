@@ -34,6 +34,8 @@ Página de fuentes oficiales creada; la web permanece estática y no llama a Gem
 - Validación actual: `npm test` 16/16, `npm run lint`, `npm run typecheck` y `npm run build` aprobados. `.env` no cambió y no se agregaron requerimientos de variables.
 - Se añadió una página 404 personalizada con enlace principal al contenido, navegación hacia inicio, fuentes y metodología, sin datos ni variables nuevas.
 - Se añadió una página pública de estado del MVP que informa explícitamente las capacidades disponibles, los componentes pendientes y el estado de Vercel sin publicar datos ni secretos.
+- Se añadió una navegación compartida en el pie de página para mantener acceso consistente a inicio, fuentes, metodología y estado.
+- Validación de la navegación compartida: `npm test` 18/18, `npm run lint`, `npm run typecheck` y `npm run build` aprobados. No cambió el archivo real `.env` ni `.env.example`.
 
 ## Pendiente
 

@@ -84,6 +84,7 @@ Las fuentes, licencias individuales de conjuntos, enlaces, fechas de consulta y 
 - Publicar una página de metodología que explique las etapas de procedencia, revisión y publicación sin incorporar datos por sí misma.
 - Proveer una página 404 accesible que recupere navegación hacia inicio, fuentes y metodología.
 - Mantener una página pública de estado que distinga estructura disponible, integración pendiente y preparación de despliegue.
+- Mantener navegación pública compartida en el pie de página hacia inicio, fuentes, metodología y estado.
 
 ### Fase 5: Preparación de despliegue
 
