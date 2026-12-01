@@ -10,7 +10,7 @@ Fase inicial: fundación y esqueleto web.
 
 Consulta `PLAN.md` para objetivos y fases, `PROGRESS.md` para avance y `docs/DATA_SOURCES.md` para fuentes.
 
-La página `/fuentes` enlaza una fuente electoral primaria identificada y explica las condiciones de reutilización aún pendientes; no republica datos electorales. La web no llama a modelos de IA. Hay una herramienta local, manual y opcional para preparar borradores con Gemini a partir de evidencia revisada; no existe fuente de datos seleccionada ni está lista para uso editorial real.
+La página `/fuentes` enlaza fuentes primarias y documenta sus condiciones. Se identificó un conjunto de puestos de votación de 2023 con licencia CC BY-SA 4.0, pero no se importaron sus filas: hay coordenadas fuera de rango y falta revisar la privacidad antes de crear mapas. La web no llama a modelos de IA. Hay una herramienta local, manual y opcional para preparar borradores con Gemini a partir de evidencia revisada.
 
 ## Desarrollo local
 
@@ -36,9 +36,9 @@ La web estática no requiere variables de entorno. `.env.example` deja `DATABASE
 
 Neon PostgreSQL es la base de datos principal seleccionada para una siguiente fase. Cuando se implemente la conexión, se necesitará `DATABASE_URL`. Puedes preparar una conexión en Neon Console → **Connect** y copiar la cadena pooled recomendada para concurrencia serverless; todavía no la añadas a Vercel para el esqueleto actual.
 
-Guarda localmente la cadena real en `.env.local` (ignorado por Git) y, cuando se implemente la integración, configúrala en Vercel como Secret. No la compartas por chat ni la añadas a Git. La fuente de datos políticos aún está pendiente de selección; no se necesita ninguna API key de fuente ahora.
+Guarda localmente la cadena real en `.env.local` (ignorado por Git) y, cuando se implemente la integración, configúrala en Vercel como Secret. No la compartas por chat ni la añadas a Git. Hay un candidato de datos oficial documentado, pero no se ha implementado su ingestión; la consulta pública probada no necesitó API key.
 
-El usuario también indicó los nombres `DATOS_GOV_CLAVE_ID` y `DATOS_GOV_CLAVE_SECRETA`; el código no los consume y su servicio/API de destino no está verificado. Están solo como placeholders comentados en `.env.example`; no los configures en Vercel hasta confirmar una integración que los use.
+El usuario también indicó los nombres `DATOS_GOV_CLAVE_ID` y `DATOS_GOV_CLAVE_SECRETA`; el código no los consume y su servicio/API de destino no está verificado. Están solo como placeholders comentados en `.env.example`; no los configures en Vercel hasta confirmar una integración que los use. El endpoint público de Datos.gov.co probado no necesitó credenciales; no hay pipeline de datos implementado.
 
 ### Gemini (herramienta local opcional)
 

@@ -25,6 +25,13 @@
 - No se introducirán datos políticos sin URL, fecha, licencia o fuente oficial verificable.
 - Los datos reales se separarán de texto editorial y se conservará su procedencia.
 
+## Primer candidato de datos
+
+- Se documenta `mv2e-prx5`, “Divipole Elecciones Territoritoriales 2023 con georreferenciación”, atribuido por Datos.gov.co a Registraduría y marcado como oficial. La ficha declara CC BY-SA 4.0; al reutilizarla se debe atribuir, enlazar la licencia, indicar cambios y compartir adaptaciones bajo la misma licencia o una compatible.
+- El conjunto describe ubicaciones de votación de 2023, no resultados. El endpoint JSON público respondió sin autenticación en la consulta del 2026-12-01; no se añade token ni clave.
+- No importar/mapear todavía: la API devolvió ocho filas con alguna coordenada fuera de los rangos geográficos válidos. Hay direcciones de instalaciones públicas y privadas y no se ha completado una revisión registro por registro de privacidad ni calidad.
+- El portal pide conservar la fecha de actualización y prohíbe desnaturalizar o quitar metadatos; registrar la fecha de datos indicada por la ficha (2023-10-11). La marca CC no elimina posibles derechos de privacidad u otras restricciones.
+
 ## Variables de entorno
 
 - El esqueleto no requiere credenciales.
@@ -45,7 +52,7 @@
 - `GEMINI_API_KEY` es opcional, solo de uso local. `GEMINI_BILLING_MODE=free` es una confirmación humana de que el proyecto no tiene facturación activa; no altera ni verifica el nivel de Google. El código no implementa ni autoriza uso de pago.
 - Los límites dependen del proyecto y pueden cambiar; no prometer una cuota fija. Verificar límites activos en AI Studio antes de operar.
 - Los términos actuales exigen ser mayor de 18 y prohíben usar la API en un API Client dirigido a menores o probablemente accesible por ellos. El resumen no se integra al sitio público.
-- Estado: herramienta local creada para preparación; sin dataset seleccionado ni uso real habilitado hasta revisar términos de la fuente y confirmar la privacidad del texto. No leer ni cambiar el `.env` real durante la implementación.
+- Estado: herramienta local creada para preparación; existe un conjunto candidato, pero no hay fragmentos aprobados ni uso real hasta completar privacidad/calidad. No leer ni cambiar el `.env` real durante la implementación.
 
 ## Servicios
 
