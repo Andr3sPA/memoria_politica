@@ -21,7 +21,9 @@
 - El esqueleto no requiere credenciales.
 - `.env` y `.env.local` se ignorarán.
 - No se solicitarán credenciales hasta que exista una integración que las necesite.
-- Estado verificado: no se conocen variables adicionales necesarias en este momento.
+- `SOCRATA_APP_TOKEN` se documenta solo como una variable opcional futura: las consultas públicas de Socrata pueden ser anónimas y aún no se ha elegido el conjunto fuente.
+- No se ha seleccionado proveedor de base de datos; no crear credenciales de Neon ni de otro servicio todavía.
+- Estado verificado: no se necesitan variables para el código actual ni para desplegar el esqueleto estático.
 
 ## Servicios
 

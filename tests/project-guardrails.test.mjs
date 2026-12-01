@@ -11,6 +11,8 @@ test("environment files are ignored except the example", async () => {
 
 test("the environment example contains no secret variables", async () => {
   const example = await readFile(".env.example", "utf8");
+  assert.match(example, /# REQUIRED BY THE CURRENT APP: none/);
+  assert.match(example, /^# SOCRATA_APP_TOKEN=$/m);
   assert.doesNotMatch(example, /^[A-Z][A-Z0-9_]*=.+/m);
 });
 

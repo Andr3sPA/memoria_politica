@@ -13,13 +13,10 @@ Esqueleto Next.js funcional creado y verificado.
 - Esqueleto Next.js con TypeScript y Tailwind.
 - Página pública inicial sin datos políticos inventados.
 - `.gitignore`, `.env.example` y pruebas de protección de entorno.
+- Aclaración de `.env.example`: ninguna variable requerida hoy; token Socrata documentado solo como opción futura condicional.
 - `npm test`: 3 pruebas aprobadas.
 - `npm run lint`: aprobado.
 - `npm run build`: aprobado; rutas `/` y `/_not-found` generadas como estáticas.
-
-## En curso
-
-- Revisar el diff final y preparar el PR hacia `main`.
 
 ## Pendiente
 
