@@ -35,6 +35,18 @@
 - `DATOS_GOV_CLAVE_ID` y `DATOS_GOV_CLAVE_SECRETA` son nombres indicados por el usuario, pero ninguna referencia en el código los consume y no se ha verificado su servicio. No se consideran requisitos hasta confirmar una integración.
 - Estado verificado: ninguna variable es necesaria para el código actual.
 
+## Resumen editorial opcional con Gemini
+
+- La asistencia se limita a un comando local que un editor ejecuta de forma explícita; no habrá endpoint, llamada por visita ni publicación automática.
+- Modelo seleccionado: `gemini-3.1-flash-lite`, estable y de bajo costo para tareas cortas. Se usa una sola solicitud por evidencia nueva, un máximo de 1.600 caracteres de entrada y 80 tokens de salida; el resumen válido se cachea por hash del texto.
+- El modelo solo recibe el fragmento revisado. La referencia se adjunta al resultado, no se envía al modelo. Toda respuesta queda como borrador para revisión humana y se descarta si no es una sola oración de hasta 180 caracteres.
+- Se exige que el editor confirme que revisó fuente/evidencia, derechos y ausencia de contenido sensible, personal o confidencial. La comprobación de privacidad no puede automatizarse de forma fiable; elimina también nombres y contexto que permitan identificar a una persona.
+- El nivel gratuito no cobra tokens según la tabla de precios consultada, pero Google puede usar entradas y salidas para mejorar sus productos y permitir revisión humana. No enviar información sensible, confidencial, personal o identificable.
+- `GEMINI_API_KEY` es opcional, solo de uso local. `GEMINI_BILLING_MODE=free` es una confirmación humana de que el proyecto no tiene facturación activa; no altera ni verifica el nivel de Google. El código no implementa ni autoriza uso de pago.
+- Los límites dependen del proyecto y pueden cambiar; no prometer una cuota fija. Verificar límites activos en AI Studio antes de operar.
+- Los términos actuales exigen ser mayor de 18 y prohíben usar la API en un API Client dirigido a menores o probablemente accesible por ellos. El resumen no se integra al sitio público.
+- Estado: herramienta local creada para preparación; sin dataset seleccionado ni uso real habilitado hasta revisar términos de la fuente y confirmar la privacidad del texto. No leer ni cambiar el `.env` real durante la implementación.
+
 ## Servicios
 
 - Se evita cualquier servicio de pago.

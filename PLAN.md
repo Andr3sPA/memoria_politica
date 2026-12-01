@@ -27,6 +27,7 @@ Crear una plataforma pública de memoria política colombiana, neutral y verific
 - El esqueleto actual no conecta a la base de datos y no incluye autenticación.
 - Importación futura por pipelines reproducibles desde fuentes oficiales.
 - Separación explícita entre datos originales, normalizados y publicaciones.
+- Herramienta local y manual para borradores editoriales de una oración, con evidencia y derechos verificados; nunca integrada a vistas públicas ni a publicación automática.
 
 ## Fuentes priorizadas
 
@@ -82,6 +83,15 @@ Las fuentes, licencias individuales de conjuntos, enlaces, fechas de consulta y 
 - Confirmar variables necesarias.
 - Preparar revisión del PR hacia `main`.
 
+### Fase 6: Asistencia editorial opcional
+
+- Solo después de elegir un conjunto de Datos.gov.co y verificar sus derechos, preparar una entrada de evidencia corta con procedencia.
+- Ofrecer un comando local de invocación manual a Gemini 3.1 Flash-Lite, no una API pública ni generación por visita.
+- Rechazar contenido sin revisión de procedencia, derechos y privacidad; conservar la cita separada.
+- Guardar únicamente el resumen en caché local ignorada por Git; no reintentar ni publicar automáticamente.
+- Exigir que el operador confirme que el proyecto está en nivel gratuito sin facturación activa; no se autoriza el uso de pago.
+- Validar cualquier borrador manualmente antes de considerarlo contenido del sitio.
+
 ## Tareas pequeñas
 
 1. Inicializar Next.js con TypeScript.
@@ -111,6 +121,7 @@ Las fuentes, licencias individuales de conjuntos, enlaces, fechas de consulta y 
 - La documentación distingue hechos, fuentes y pendientes.
 - `npm run lint`, `npm run typecheck`, `npm test` y `npm run build` finalizan correctamente.
 - El PR contiene únicamente cambios relacionados y apunta a `main`.
+- La web no hace llamadas a Gemini; las llamadas manuales no ocurren sin confirmación explícita del nivel gratuito, evidencia revisada y clave disponible.
 
 ## Pruebas
 
@@ -136,4 +147,6 @@ Las fuentes, licencias individuales de conjuntos, enlaces, fechas de consulta y 
 - Posible `SOCRATA_APP_TOKEN`: identificado como opcional y no usado; fuente de datos aún sin elegir.
 - Neon PostgreSQL: proveedor principal seleccionado; conexión y `DATABASE_URL` pendientes de implementar.
 - `DATOS_GOV_CLAVE_ID` y `DATOS_GOV_CLAVE_SECRETA`: documentadas como no consumidas; el servicio correspondiente no está verificado.
+- Gemini: herramienta local en preparación; requiere `GEMINI_API_KEY` y confirmación manual `GEMINI_BILLING_MODE=free`, pero no hay conjunto seleccionado ni frases reales aprobadas para procesar.
+- No habilitar Gemini en el sitio público: los términos del servicio restringen API Clients dirigidos a menores o probablemente accesibles por ellos.
 - Pruebas y build: completos y aprobados.

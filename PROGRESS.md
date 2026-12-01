@@ -2,7 +2,7 @@
 
 ## Estado actual
 
-Página de fuentes oficiales creada; no se importan datos electorales hasta aclarar derechos de reutilización.
+Página de fuentes oficiales creada; no se importan datos electorales hasta aclarar derechos de reutilización. La web permanece estática y no llama a Gemini.
 
 ## Completado
 
@@ -20,6 +20,8 @@ Página de fuentes oficiales creada; no se importan datos electorales hasta acla
 - `npm run typecheck`: aprobado.
 - `npm run build`: aprobado; rutas `/`, `/fuentes` y `/_not-found` generadas como estáticas.
 - Ficha `/fuentes` con enlace y atribución al visor histórico de Registraduría; no copia cifras ni archivos.
+- Investigación oficial de Gemini y diseño de herramienta editorial local/manual; el modelo seleccionado para textos breves es Gemini 3.1 Flash-Lite por sus precios publicados inferiores frente a Gemini 3.5 Flash-Lite.
+- Herramienta interna en preparación: límites de evidencia/salida, cita separada, revisión obligatoria, caché de resúmenes y desactivación por defecto sin clave y confirmación del nivel gratuito.
 
 ## Pendiente
 
@@ -27,3 +29,7 @@ Página de fuentes oficiales creada; no se importan datos electorales hasta acla
 - Definir esquema y conectar Neon PostgreSQL mediante `DATABASE_URL`.
 - Implementar pipeline de procedencia.
 - Implementar interfaz de consulta.
+- Elegir un conjunto de Datos.gov.co y verificar sus términos antes de procesar evidencia con Gemini.
+- Aclarar las condiciones de datos del nivel gratuito de Gemini; no enviar texto sensible, confidencial, personal o identificable. La confirmación de nivel sin facturación es manual y no la impone el código.
+- Revisar por una persona cada borrador; no hay publicación automática ni uso de Gemini en rutas públicas.
+- Ejecutar pruebas, lint, typecheck y build después de los cambios de esta fase.

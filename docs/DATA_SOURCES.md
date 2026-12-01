@@ -68,6 +68,24 @@ Este documento registra únicamente fuentes identificadas. No certifica disponib
 
 ## Servicios de plataforma
 
+### Google Gemini API (asistencia editorial opcional)
+
+- Documentación del modelo: https://ai.google.dev/gemini-api/docs/models/gemini-3.1-flash-lite
+- Precios: https://ai.google.dev/gemini-api/docs/pricing
+- Cuotas: https://ai.google.dev/gemini-api/docs/rate-limits
+- Términos: https://ai.google.dev/gemini-api/docs/terms
+- Obtención de clave: https://aistudio.google.com/apikey
+- Uso previsto: una herramienta local, explícita y manual para crear un borrador editorial de una oración desde un fragmento previamente revisado. No se usa en la web, no corre por visita y no publica automáticamente.
+- Modelo verificado el 2026-12-01: `gemini-3.1-flash-lite`, estable según la ficha oficial (actualizada en mayo de 2026), adecuado para tareas ligeras de texto. La tabla consultada muestra $0 por tokens en Free Tier y, en Standard de pago, $0.25 por millón de tokens de entrada y $1.50 por millón de salida. Gemini 3.5 Flash-Lite publica $0.30 y $2.50 respectivamente; 3.1 se eligió por costo menor. Precios sujetos a cambio.
+- Cuota: Google mide por proyecto RPM/TPM/RPD; los límites cambian por modelo, nivel y estado del proyecto y la capacidad real no está garantizada. Consultar los límites vigentes del proyecto en https://aistudio.google.com/rate-limit?timeRange=last-28-days. La herramienta hace como máximo una llamada por ejecución y no reintenta; la caché evita repetir el mismo fragmento.
+- Protección de costos: el modo local solo llama con `GEMINI_API_KEY` y `GEMINI_BILLING_MODE=free`. Antes de establecer el segundo valor, el operador debe revisar que el proyecto no tenga facturación activa y confirmar el nivel gratuito. Es una condición manual, no un mecanismo técnico que impida que Google facture; ningún uso de pago está autorizado.
+- Uso de datos: los términos vigentes consultados el 2026-12-01 dicen que el nivel gratuito puede usar las entradas y respuestas para mejorar/desarrollar productos y que revisores humanos pueden leerlas; prohíben enviar información sensible, confidencial o personal. No enviar datos identificables, incluyendo frases atribuidas o contexto que identifique a una persona. La opción de pago no usa prompts/respuestas para mejorar los productos, pero no se implementa ni autoriza.
+- Edad y producto: los términos exigen que quien usa la API tenga 18 años o más y prohíben ofrecer API Clients dirigidos a menores o probablemente accesibles por ellos. Por ello, Gemini no se integra en la web pública de Memoria Política; la herramienta es únicamente editorial e interna.
+- Entrada: solo HTTPS desde `www.datos.gov.co`, con revisión declarada de fuente, derechos de reutilización y privacidad; fragmento máximo 1.600 caracteres. La herramienta no demuestra que esas revisiones sean correctas. Todavía no hay dataset seleccionado, licencia específica validada ni fragmentos aprobados, así que no debe ejecutarse con datos reales.
+- Salida: una oración de hasta 180 caracteres, cita adjunta por separado, guardado local como `draft_for_human_review`; un editor debe comprobar fidelidad y atribución antes de cualquier publicación. La caché en `.cache/gemini-summaries/` conserva solo salida, no la entrada, y está ignorada por Git.
+- Variables: `GEMINI_API_KEY` (clave privada local, no se copia al navegador ni a Git) y `GEMINI_BILLING_MODE=free` (confirmación manual; no usar si no se verificó el nivel). Ninguna es necesaria para la web estática. Sin ellas el comando informa que Gemini está deshabilitado.
+- Estado: integración manual preparada y probada con respuestas simuladas; sin conexión real, sin uso de la clave del usuario, sin llamadas a Google durante pruebas, y bloqueada para datos hasta escoger fuente y revisar derechos/privacidad.
+
 ### Vercel
 
 - URL: https://vercel.com/docs/pricing
