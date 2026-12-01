@@ -16,7 +16,11 @@ const dataTermsUrl = "https://herramientas.datos.gov.co/terminos";
 
 export default function SourcesPage() {
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-5xl flex-col px-6 py-16 sm:px-10">
+    <main
+      id="contenido-principal"
+      tabIndex={-1}
+      className="mx-auto flex min-h-screen w-full max-w-5xl flex-col px-6 py-16 sm:px-10"
+    >
       <Link
         className="mb-10 w-fit font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900"
         href="/"
