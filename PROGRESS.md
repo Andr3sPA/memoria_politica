@@ -29,6 +29,7 @@ Página de fuentes oficiales creada; la web permanece estática y no llama a Gem
 - Se añadió navegación accesible por teclado con enlace de salto al contenido en las páginas actuales.
 - El validador de procedencia ahora bloquea estados de ingestión `ready`/`completed` hasta que derechos, calidad y privacidad estén aprobados; exige `imported=true` para `completed` y tiene pruebas de aceptación/rechazo sin llamadas externas.
 - Verificación de este cambio: `npm ci` completado; `npm test` (14/14), `npm run lint`, `npm run typecheck`, `npm run build` y `npm run data:validate -- --input data/manifests/mv2e-prx5.json` aprobados. Build estático generado para `/`, `/fuentes` y `/_not-found`. No se hicieron llamadas a APIs externas durante las pruebas o el build.
+- Se añadió una página pública de metodología que explica cómo se clasifican fuentes, derechos, calidad y privacidad antes de publicar datos. Incluye enlaces desde inicio y `/fuentes`; la página no carga datos ni credenciales.
 
 ## Pendiente
 
