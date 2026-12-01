@@ -14,7 +14,7 @@ Crear una plataforma pública de memoria política colombiana, neutral y verific
 ## Fuera de alcance por ahora
 
 - Datos políticos cargados manualmente sin fuente verificable.
-- Integraciones que requieren cuentas, API keys o servicios de pago.
+- Integraciones de pago sin autorización explícita.
 - Comentarios, cuentas, sesiones, moderación o perfiles públicos.
 - Scraping sin autorización, términos claros o estrategia de actualización.
 
@@ -23,7 +23,8 @@ Crear una plataforma pública de memoria política colombiana, neutral y verific
 - Next.js con App Router y React.
 - TypeScript y CSS.
 - Contenido inicial estático.
-- Páginas públicas sin base de datos ni autenticación.
+- Neon PostgreSQL seleccionado como base de datos principal para la fase de integración.
+- El esqueleto actual no conecta a la base de datos y no incluye autenticación.
 - Importación futura por pipelines reproducibles desde fuentes oficiales.
 - Separación explícita entre datos originales, normalizados y publicaciones.
 
@@ -53,6 +54,7 @@ Las fuentes, licencias individuales de conjuntos, enlaces, fechas de consulta y 
 ### Fase 2: Modelo de datos y procedencia
 
 - Definir esquemas para fuentes, registros políticos, periodos y referencias.
+- Conectar Neon PostgreSQL con `DATABASE_URL` y aplicar migraciones/esquema.
 - Documentar versión, URL, fecha de descarga y estado de cada dato.
 - Añadir validaciones y pruebas de integridad.
 
@@ -91,7 +93,8 @@ Las fuentes, licencias individuales de conjuntos, enlaces, fechas de consulta y 
 - Despliegue: cuenta/configuración de Vercel del usuario.
 - Variables de entorno: ninguna para el esqueleto actual.
 - Posible integración Socrata: token opcional únicamente si se elige un conjunto Socrata y el acceso anónimo no basta; no obtener todavía.
-- Base de datos: proveedor no decidido; no obtener credenciales todavía.
+- Base de datos: Neon PostgreSQL está seleccionado. `DATABASE_URL` se necesita al implementar la conexión, pero no para el esqueleto; se puede preparar desde Neon Console → Connect.
+- `DATOS_GOV_CLAVE_ID` y `DATOS_GOV_CLAVE_SECRETA`: nombres reportados por el usuario, no usados por el código ni vinculados todavía a una fuente verificada.
 
 ## Criterios de aceptación
 
@@ -99,7 +102,7 @@ Las fuentes, licencias individuales de conjuntos, enlaces, fechas de consulta y 
 - `.env` y `.env.local` están ignorados.
 - No hay datos políticos inventados ni afirmaciones sin fuente.
 - La documentación distingue hechos, fuentes y pendientes.
-- `npm run lint`, `npm test` si existe y `npm run build` finalizan correctamente.
+- `npm run lint`, `npm run typecheck`, `npm test` y `npm run build` finalizan correctamente.
 - El PR contiene únicamente cambios relacionados y apunta a `main`.
 
 ## Pruebas
@@ -114,7 +117,7 @@ Las fuentes, licencias individuales de conjuntos, enlaces, fechas de consulta y 
 
 - Confirmar qué conjunto oficial se incorporará primero.
 - Revisar estructura exacta y condiciones específicas de cada descarga.
-- Confirmar si la arquitectura futura necesitará base de datos.
+- Definir el esquema y completar la conexión con Neon.
 - Confirmar dominio y configuración de Vercel.
 
 ## Estado
@@ -124,4 +127,6 @@ Las fuentes, licencias individuales de conjuntos, enlaces, fechas de consulta y 
 - Esqueleto: completo.
 - Variables de entorno: no se requieren variables para el código implementado.
 - Posible `SOCRATA_APP_TOKEN`: identificado como opcional y no usado; fuente de datos aún sin elegir.
+- Neon PostgreSQL: proveedor principal seleccionado; conexión y `DATABASE_URL` pendientes de implementar.
+- `DATOS_GOV_CLAVE_ID` y `DATOS_GOV_CLAVE_SECRETA`: documentadas como no consumidas; el servicio correspondiente no está verificado.
 - Pruebas y build: completos y aprobados.
