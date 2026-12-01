@@ -2,7 +2,7 @@
 
 ## Estado actual
 
-Esqueleto Next.js funcional creado y verificado.
+Página de fuentes oficiales creada; no se importan datos electorales hasta aclarar derechos de reutilización.
 
 ## Completado
 
@@ -15,13 +15,15 @@ Esqueleto Next.js funcional creado y verificado.
 - `.gitignore`, `.env.example` y pruebas de protección de entorno.
 - Aclaración de `.env.example`: ninguna variable requerida hoy; `DATABASE_URL` documentada como necesaria para la futura conexión Neon.
 - `DATOS_GOV_CLAVE_ID` y `DATOS_GOV_CLAVE_SECRETA` documentadas solo como placeholders comentados; no están consumidas ni verificadas.
-- `npm test`: 3 pruebas aprobadas.
+- `npm test`: 4 pruebas aprobadas.
 - `npm run lint`: aprobado.
-- `npm run build`: aprobado; rutas `/` y `/_not-found` generadas como estáticas.
+- `npm run typecheck`: aprobado.
+- `npm run build`: aprobado; rutas `/`, `/fuentes` y `/_not-found` generadas como estáticas.
+- Ficha `/fuentes` con enlace y atribución al visor histórico de Registraduría; no copia cifras ni archivos.
 
 ## Pendiente
 
-- Seleccionar un conjunto oficial real para importar.
+- Aclarar permisos de reutilización del archivo electoral concreto de Registraduría o seleccionar otro conjunto con licencia verificada.
 - Definir esquema y conectar Neon PostgreSQL mediante `DATABASE_URL`.
 - Implementar pipeline de procedencia.
 - Implementar interfaz de consulta.

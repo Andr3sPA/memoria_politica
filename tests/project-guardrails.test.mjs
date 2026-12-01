@@ -28,3 +28,10 @@ test("the initial page is honest about missing political data", async () => {
   const page = await readFile("app/page.tsx", "utf8");
   assert.match(page, /Todavía no se han integrado conjuntos[\s\S]*de datos/);
 });
+
+test("the source directory links to the official source and discloses reuse limits", async () => {
+  const page = await readFile("app/fuentes/page.tsx", "utf8");
+  assert.match(page, /https:\/\/observatorio\.registraduria\.gov\.co\/views\/electoral\/historicos-resultados\.php/);
+  assert.match(page, /protegido por derechos de autor/);
+  assert.match(page, /No hay cifras electorales importadas aquí/);
+});

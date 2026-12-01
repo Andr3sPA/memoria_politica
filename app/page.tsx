@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function Home() {
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-5xl flex-col justify-center px-6 py-16 sm:px-10">
@@ -11,6 +13,14 @@ export default function Home() {
         <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-700">
           Un espacio público para organizar y consultar información política colombiana
           sin publicar cifras ni afirmaciones antes de comprobar su procedencia.
+        </p>
+        <p className="mt-6">
+          <Link
+            className="font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900"
+            href="/fuentes"
+          >
+            Consultar fuentes oficiales
+          </Link>
         </p>
         <div className="mt-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
           <h2 className="text-lg font-semibold text-slate-950">Estado actual</h2>
