@@ -61,7 +61,8 @@ Las fuentes, licencias individuales de conjuntos, enlaces, fechas de consulta y 
 
 ### Fase 3: Primera fuente real
 
-- Seleccionar un conjunto descargable cuya licencia y estructura estén verificadas.
+- Candidato identificado: conjunto oficial de puestos de votación territoriales 2023 de Registraduría en Datos.gov.co (`mv2e-prx5`), con licencia CC BY-SA 4.0 declarada.
+- Validar calidad de coordenadas, esquema completo y privacidad antes de importar; se detectaron ocho filas con coordenadas fuera de rango en una consulta agregada.
 - Incorporar un pipeline pequeño y reproducible.
 - Mostrar únicamente datos comprobados.
 - No importar archivos del visor de Registraduría hasta confirmar condiciones de reutilización para el conjunto concreto.
@@ -106,10 +107,10 @@ Las fuentes, licencias individuales de conjuntos, enlaces, fechas de consulta y 
 ## Dependencias
 
 - Node.js y npm.
-- Próxima fuente real: confirmación de formato y licencia.
+- Fuente candidata identificada; próximo paso: revisar privacidad/calidad y fijar un método de ingestión reproducible.
 - Despliegue: cuenta/configuración de Vercel del usuario.
 - Variables de entorno: ninguna para el esqueleto actual.
-- Posible integración Socrata: token opcional únicamente si se elige un conjunto Socrata y el acceso anónimo no basta; no obtener todavía.
+- Socrata: el endpoint legado probado para `mv2e-prx5` permite una consulta GET anónima. No se requiere `SOCRATA_APP_TOKEN` para esa consulta; no generar token salvo que una integración posterior lo necesite.
 - Base de datos: Neon PostgreSQL está seleccionado. `DATABASE_URL` se necesita al implementar la conexión, pero no para el esqueleto; se puede preparar desde Neon Console → Connect.
 - `DATOS_GOV_CLAVE_ID` y `DATOS_GOV_CLAVE_SECRETA`: nombres reportados por el usuario, no usados por el código ni vinculados todavía a una fuente verificada.
 
@@ -133,7 +134,7 @@ Las fuentes, licencias individuales de conjuntos, enlaces, fechas de consulta y 
 
 ## Problemas pendientes
 
-- Confirmar qué conjunto oficial se incorporará primero.
+- Aprobar el candidato `mv2e-prx5` para ingestión solo después de comprobar y limpiar coordenadas, revisar direcciones y definir atribución/share-alike.
 - Revisar estructura exacta y condiciones específicas de cada descarga, empezando por la fuente Registraduría enlazada en `/fuentes`.
 - Definir el esquema y completar la conexión con Neon.
 - Confirmar dominio y configuración de Vercel.
@@ -141,12 +142,12 @@ Las fuentes, licencias individuales de conjuntos, enlaces, fechas de consulta y 
 ## Estado
 
 - Inspección inicial: completa.
-- Investigación de fuentes: completa a nivel documental; integración: pendiente.
+- Investigación de fuentes: candidato oficial/licencia identificado; calidad, privacidad e integración: pendientes.
 - Esqueleto: completo.
-- Variables de entorno: no se requieren variables para el código implementado.
-- Posible `SOCRATA_APP_TOKEN`: identificado como opcional y no usado; fuente de datos aún sin elegir.
+- Variables de entorno: la web estática no requiere variables; la herramienta local opcional de Gemini requiere `GEMINI_API_KEY` y la confirmación `GEMINI_BILLING_MODE=free`.
+- `SOCRATA_APP_TOKEN`: opcional y no usado; la consulta probada del candidato `mv2e-prx5` no lo requiere.
 - Neon PostgreSQL: proveedor principal seleccionado; conexión y `DATABASE_URL` pendientes de implementar.
 - `DATOS_GOV_CLAVE_ID` y `DATOS_GOV_CLAVE_SECRETA`: documentadas como no consumidas; el servicio correspondiente no está verificado.
-- Gemini: herramienta local en preparación; requiere `GEMINI_API_KEY` y confirmación manual `GEMINI_BILLING_MODE=free`, pero no hay conjunto seleccionado ni frases reales aprobadas para procesar.
+- Gemini: herramienta local en preparación; requiere `GEMINI_API_KEY` y confirmación manual `GEMINI_BILLING_MODE=free`, pero el candidato de datos no está aprobado para ingestión y no hay fragmentos reales aprobados para procesar.
 - No habilitar Gemini en el sitio público: los términos del servicio restringen API Clients dirigidos a menores o probablemente accesibles por ellos.
 - Pruebas y build: completos y aprobados.

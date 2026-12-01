@@ -9,6 +9,10 @@ export const metadata: Metadata = {
 
 const registraduriaUrl =
   "https://observatorio.registraduria.gov.co/views/electoral/historicos-resultados.php";
+const divipoleUrl = "https://www.datos.gov.co/d/mv2e-prx5";
+const divipoleApiUrl = "https://www.datos.gov.co/resource/mv2e-prx5.json";
+const ccBySaUrl = "https://creativecommons.org/licenses/by-sa/4.0/deed.es";
+const dataTermsUrl = "https://herramientas.datos.gov.co/terminos";
 
 export default function SourcesPage() {
   return (
@@ -31,6 +35,83 @@ export default function SourcesPage() {
           reproduce archivos hasta revisar las condiciones aplicables a cada conjunto.
         </p>
       </header>
+
+      <section
+        aria-labelledby="divipole-title"
+        className="mt-8 max-w-3xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
+      >
+        <p className="text-sm font-semibold uppercase tracking-wide text-emerald-800">
+          Conjunto oficial con licencia declarada
+        </p>
+        <h2
+          id="divipole-title"
+          className="mt-3 text-2xl font-semibold text-slate-950"
+        >
+          Divipole Elecciones Territoritoriales 2023 con georreferenciación
+        </h2>
+        <p className="mt-4 leading-7 text-slate-700">
+          Datos.gov.co atribuye este conjunto a la Registraduría Nacional del Estado
+          Civil y lo identifica como oficial. Describe puestos y lugares de votación
+          para las elecciones territoriales de 2023, con campos de departamento,
+          municipio, dirección y coordenadas; no contiene resultados de votación.
+        </p>
+        <p className="mt-4 leading-7 text-slate-700">
+          La ficha declara la licencia{" "}
+          <a className="underline" href={ccBySaUrl} target="_blank" rel="noreferrer">
+            Creative Commons Atribución/Reconocimiento-CompartirIgual 4.0 Internacional
+            <span className="sr-only"> (abre en una pestaña nueva)</span>
+          </a>
+          . Requiere atribuir la fuente, enlazar la licencia e indicar cambios; las
+          adaptaciones deben compartirse bajo la misma licencia o una compatible.
+          También se debe conservar la fecha de actualización indicada por el portal.
+        </p>
+        <p className="mt-4 leading-7 text-slate-700">
+          La API pública devolvió 12.922 filas en una consulta del 1 de diciembre de
+          2026. Una comprobación agregada encontró ocho filas con coordenadas fuera de
+          los rangos geográficos válidos. No se han importado ni publicado filas y no
+          se deben mostrar mapas con las coordenadas originales hasta validar su
+          calidad y revisar la privacidad de las direcciones.
+        </p>
+        <p className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
+          <a
+            className="font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900"
+            href={divipoleUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Consultar ficha en Datos.gov.co
+            <span className="sr-only"> (abre en una pestaña nueva)</span>
+          </a>
+          <a
+            className="font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900"
+            href={divipoleApiUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Ver endpoint JSON
+            <span className="sr-only"> (abre en una pestaña nueva)</span>
+          </a>
+          <a
+            className="font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900"
+            href={dataTermsUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Términos del portal
+            <span className="sr-only"> (abre en una pestaña nueva)</span>
+          </a>
+        </p>
+        <p className="mt-6 border-t border-slate-200 pt-5 text-sm leading-6 text-slate-600">
+          Atribución de consulta: Portal de Datos Abiertos, “Divipole Elecciones
+          Territoritoriales 2023 con georreferenciación”, Registraduría Nacional del
+          Estado Civil,{" "}
+          <a className="underline" href={divipoleUrl}>
+            {divipoleUrl}
+          </a>
+          , licencia CC BY-SA 4.0, última actualización de datos indicada: 11 de
+          octubre de 2023; consultado el 1 de diciembre de 2026.
+        </p>
+      </section>
 
       <section
         aria-labelledby="registraduria-title"

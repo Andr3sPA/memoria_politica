@@ -37,3 +37,12 @@ test("the source directory links to the official source and discloses reuse limi
   assert.match(page, /protegido por derechos de autor/);
   assert.match(page, /No hay cifras electorales importadas aquí/);
 });
+
+test("the verified Divipole source cites its license and warns against unvalidated map data", async () => {
+  const page = await readFile("app/fuentes/page.tsx", "utf8");
+  assert.match(page, /https:\/\/www\.datos\.gov\.co\/d\/mv2e-prx5/);
+  assert.match(page, /https:\/\/www\.datos\.gov\.co\/resource\/mv2e-prx5\.json/);
+  assert.match(page, /Creative Commons Atribución\/Reconocimiento-CompartirIgual 4\.0 Internacional/);
+  assert.match(page, /ocho filas con coordenadas fuera de[\s\S]*rangos geográficos válidos/);
+  assert.match(page, /No se han importado ni publicado filas/);
+});

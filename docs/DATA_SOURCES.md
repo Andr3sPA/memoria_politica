@@ -12,26 +12,39 @@ Este documento registra únicamente fuentes identificadas. No certifica disponib
 - Uso posible: reutilización libre con cita de fuente y fecha de actualización cuando aparezca en el dato original.
 - Limitación: las condiciones específicas pueden variar por conjunto; revisar metadatos y la entidad publicadora.
 - Tecnología observada: el portal indica que está powered by Socrata. La disponibilidad de API y su uso anónimo dependen del conjunto y endpoint que se seleccione.
-- Estado: investigado; sin conjunto ni integración seleccionados.
+- Estado: investigado; un candidato oficial se describe abajo. No hay integración de datos ni filas importadas.
+
+#### Candidato: Divipole Elecciones Territoritoriales 2023 con georreferenciación
+
+- Ficha: https://www.datos.gov.co/d/mv2e-prx5
+- Identificador Socrata: `mv2e-prx5`.
+- Entidad/atribución en metadatos: Registraduría Nacional del Estado Civil, Bogotá D.C.; publicador “datos abiertos RNEC”; procedencia marcada `official`.
+- Cobertura/contenido: conjunto de puestos e instalaciones usadas para elecciones territoriales de 2023; campos declarados incluyen departamento, municipio, puesto, comuna, dirección, latitud, longitud y tipos de elección. No son resultados electorales.
+- Fechas de metadatos revisadas el 2026-12-01: creación 2023-10-10; actualización de datos indicada 2023-10-11; metadatos actualizados 2026-05-18.
+- Licencia específica declarada por el catálogo: `CC_40_BY_SA`, mostrada como Creative Commons Atribución/Reconocimiento-CompartirIgual 4.0 Internacional. Texto legal: https://creativecommons.org/licenses/by-sa/4.0/legalcode.es. Para reutilizar: dar crédito y enlace a licencia, indicar cambios y licenciar las adaptaciones bajo CC BY-SA 4.0 o compatible. Los términos generales del portal también piden la cita “Fuente: Portal de Datos Abiertos www.datos.gov.co” y conservar la fecha de última actualización cuando exista.
+- Alcance legal: la ficha declara la licencia, pero esta no resuelve por sí sola posibles derechos de privacidad u otros derechos; el portal prohíbe conjuntos que publiquen datos personales sin autorización e información reservada. El conjunto describe instalaciones públicas y privadas, direcciones y coordenadas; falta revisión de privacidad registro por registro.
+- Acceso y formato comprobados el 2026-12-01: `https://www.datos.gov.co/resource/mv2e-prx5.json` respondió con JSON a una consulta GET sin token. Una consulta `count(*)` devolvió 12.922; el valor se fecha a esa consulta y puede cambiar si se actualiza el conjunto.
+- API/quota: la documentación vigente de Socrata describe SODA v3 en `/api/v3/views/{id}/query.json` y exige autenticación de usuario o app token para consultas v3. El endpoint legado `/resource/{id}.json` de este conjunto sí respondió anónimamente. La documentación de app tokens indica que consultas simples anónimas pueden hacerse, pero comparten un umbral más bajo basado en IP y pueden recibir HTTP 429; los límites cambian y no se afirma una cuota fija. No se obtuvo token y no se debe cargar el endpoint por visita.
+- Control de calidad: una consulta agregada del 2026-12-01 encontró 8 filas donde latitud está fuera de [-90, 90] o longitud fuera de [-180, 180]. No publicar mapas ni usar coordenadas originales hasta identificar y corregir/rechazar esos registros; validar también puntos cero y plausibilidad geográfica.
+- Estado: candidato para la primera integración; solo se publicó su ficha y enlace. No se han importado ni redistribuido filas. Pendiente limpiar/validar coordenadas, revisar privacidad, establecer versión reproducible y atribuir transformaciones. No se configura `DATABASE_URL` ni otra credencial para el acceso probado.
 
 #### Posible acceso a API Socrata (condicional)
 
-- Documentación: https://dev.socrata.com/docs/app-tokens
-- Consultas: https://dev.socrata.com/consumers/getting-started.html
-- Autenticación: la documentación permite consultas públicas sencillas sin app token; un token permite atribuir el tráfico a una aplicación y obtener un mayor margen de solicitudes.
-- Obtención: registrar un app token desde un perfil de Socrata. La guía de inicio enlaza también el registro de cuenta y menciona hasta 1.000 solicitudes por hora; la página de tokens vigente no fija una cifra y advierte que los límites pueden cambiar. Por esa diferencia, no se debe asumir una cuota estable.
-- Coste: las páginas consultadas no establecen el precio de un token ni un plan gratuito contractual. No se afirma que el servicio tenga una cuota gratuita garantizada.
-- Alternativa sin credenciales: hacer consultas públicas sencillas sin token, si el conjunto/endpoint lo permite, o evaluar una descarga pública directa cuando se elija y se compruebe el conjunto.
-- Variable prevista, todavía no utilizada: `SOCRATA_APP_TOKEN`. Solo añadirla al entorno si se selecciona una fuente Socrata, se implementa su integración y el acceso anónimo resulta insuficiente.
-- Estado: no generar ni configurar este token todavía.
+- Documentación: https://dev.socrata.com/docs/endpoints.html, https://dev.socrata.com/docs/queries/ y https://dev.socrata.com/docs/app-tokens.html
+- Autenticación/versiones: la documentación actual describe SODA v3 en `/api/v3/views/{id}/query.json`, que requiere autenticación de usuario o app token. La página de app tokens indica que consultas sencillas anónimas pueden seguirse haciendo; se someten a un umbral más bajo compartido por dirección IP.
+- Acceso observado: el endpoint legado `/resource/mv2e-prx5.json` respondió sin token a GET y agregados el 2026-12-01. No generalizar a otros conjuntos/endpoints ni asumir que la compatibilidad seguirá indefinidamente.
+- Límites: la documentación de app tokens advierte de 429 para tráfico anónimo y reserva el derecho de modificar límites. No se infiere una cuota fija o contractual del valor antiguo de otras guías.
+- Coste: la documentación consultada no establece un precio por app token. No se afirma una cuota gratuita garantizada.
+- Variable prevista pero no usada: `SOCRATA_APP_TOKEN`. No se necesita para las consultas anónimas comprobadas; solo considerar si una integración posterior usa SODA v3 o el límite anónimo resulta insuficiente, con revisión de términos/costos.
+- Estado: no generar ni configurar token ahora; evitar peticiones por visita.
 
 #### Variables de API indicadas por el usuario
 
 - Nombres: `DATOS_GOV_CLAVE_ID` y `DATOS_GOV_CLAVE_SECRETA`.
 - Verificación: una búsqueda del código fuente no encontró referencias que las lean. No se ha confirmado a qué API/servicio corresponden ni que sean necesarias para el portal Datos.gov.co.
-- Uso actual: el código fuente actual no lee variables de entorno; esos nombres no se consumen y no son necesarios para el sitio estático ni para la futura conexión Neon.
+- Uso actual: la web no las consume y no son necesarias para el sitio estático ni la consulta probada al portal; el comando Gemini usa otras variables para su modo local opcional.
 - Acción: mantener cualquier valor real en privado; no publicarlo en Git, Vercel ni chat. Solo incorporar estas variables a una integración después de confirmar el servicio y sus instrucciones oficiales.
-- Alternativa: la documentación de Socrata permite consultas públicas sencillas sin app token; la fuente política todavía no está elegida.
+- Alternativa: la consulta al conjunto candidato `mv2e-prx5` respondió sin token; esas variables siguen sin estar vinculadas a la integración.
 
 ### Registraduría Nacional del Estado Civil
 
@@ -81,7 +94,7 @@ Este documento registra únicamente fuentes identificadas. No certifica disponib
 - Protección de costos: el modo local solo llama con `GEMINI_API_KEY` y `GEMINI_BILLING_MODE=free`. Antes de establecer el segundo valor, el operador debe revisar que el proyecto no tenga facturación activa y confirmar el nivel gratuito. Es una condición manual, no un mecanismo técnico que impida que Google facture; ningún uso de pago está autorizado.
 - Uso de datos: los términos vigentes consultados el 2026-12-01 dicen que el nivel gratuito puede usar las entradas y respuestas para mejorar/desarrollar productos y que revisores humanos pueden leerlas; prohíben enviar información sensible, confidencial o personal. No enviar datos identificables, incluyendo frases atribuidas o contexto que identifique a una persona. La opción de pago no usa prompts/respuestas para mejorar los productos, pero no se implementa ni autoriza.
 - Edad y producto: los términos exigen que quien usa la API tenga 18 años o más y prohíben ofrecer API Clients dirigidos a menores o probablemente accesibles por ellos. Por ello, Gemini no se integra en la web pública de Memoria Política; la herramienta es únicamente editorial e interna.
-- Entrada: solo HTTPS desde `www.datos.gov.co`, con revisión declarada de fuente, derechos de reutilización y privacidad; fragmento máximo 1.600 caracteres. La herramienta no demuestra que esas revisiones sean correctas. Todavía no hay dataset seleccionado, licencia específica validada ni fragmentos aprobados, así que no debe ejecutarse con datos reales.
+- Entrada: solo HTTPS desde `www.datos.gov.co`, con revisión declarada de fuente, derechos de reutilización y privacidad; fragmento máximo 1.600 caracteres. La herramienta no demuestra que esas revisiones sean correctas. Hay un candidato con licencia declarada, pero no hay fragmentos aprobados; no procesar direcciones, coordenadas ni datos de personas sin completar la revisión de privacidad y calidad.
 - Salida: una oración de hasta 180 caracteres, cita adjunta por separado, guardado local como `draft_for_human_review`; un editor debe comprobar fidelidad y atribución antes de cualquier publicación. La caché en `.cache/gemini-summaries/` conserva solo salida, no la entrada, y está ignorada por Git.
 - Variables: `GEMINI_API_KEY` (clave privada local, no se copia al navegador ni a Git) y `GEMINI_BILLING_MODE=free` (confirmación manual; no usar si no se verificó el nivel). Ninguna es necesaria para la web estática. Sin ellas el comando informa que Gemini está deshabilitado.
 - Estado: integración manual preparada y probada con respuestas simuladas; sin conexión real, sin uso de la clave del usuario, sin llamadas a Google durante pruebas, y bloqueada para datos hasta escoger fuente y revisar derechos/privacidad.
@@ -119,7 +132,7 @@ Este documento registra únicamente fuentes identificadas. No certifica disponib
 
 ## Incertidumbres
 
-- No se ha confirmado el primer conjunto a importar.
+- El candidato `mv2e-prx5` tiene licencia declarada, pero no está aprobado para importación hasta verificar calidad de coordenadas y privacidad.
 - No se ha definido si existirá API propia.
 - No se han probado límites de descarga de las fuentes.
 - No se han revisado términos específicos de conjuntos individuales.
@@ -133,7 +146,8 @@ Este documento registra únicamente fuentes identificadas. No certifica disponib
 | Fase | Variable | Estado |
 | --- | --- | --- |
 | Esqueleto y despliegue estático actuales | Ninguna | No requiere credenciales |
-| Primera fuente de datos | Ninguna confirmada | Seleccionar conjunto, revisar formato/licencia y método primero |
+| Primera fuente de datos | Candidato `mv2e-prx5` identificado | Licencia declarada y endpoint anónimo comprobado; privacidad/calidad e ingestión siguen pendientes |
 | Base de datos Neon | `DATABASE_URL` | Necesaria al implementar la conexión; se puede preparar en Neon Console, pero no es necesaria para desplegar el esqueleto |
-| Posible API Socrata | Ninguna | Aún no se necesita; los conjuntos públicos pueden permitir consultas anónimas. No obtener token antes de elegir fuente |
+| Posible API Socrata | Ninguna | El endpoint legado probado respondió sin token; no obtener token salvo que la integración posterior lo requiera |
+| Herramienta local de borradores Gemini (opcional) | `GEMINI_API_KEY`, `GEMINI_BILLING_MODE=free` | Solo para uso editorial manual; verificar proyecto sin facturación y revisar privacidad. No requeridas por la web |
 | Nombres `DATOS_GOV_CLAVE_ID` y `DATOS_GOV_CLAVE_SECRETA` indicados por el usuario | Ninguna consumida | El código no los lee; el servicio de destino no está verificado. No configurar |
