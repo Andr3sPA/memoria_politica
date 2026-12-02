@@ -42,6 +42,8 @@ Página de fuentes oficiales creada; la web permanece estática y no llama a Gem
 - Se añadieron metadatos públicos compartidos en español con título templado, Open Graph, Twitter y configuración de indexación, sin inventar dominio ni variables. Validación: `npm test` 20/20, lint, typecheck y build aprobados; `.env` y `.env.example` permanecieron sin cambios.
 - Se añadió una política pública `robots.txt` que permite el rastreo de todas las rutas sin declarar dominios, sitemap absoluto ni variables nuevas. Validación: `npm test` 21/21, lint, typecheck y build aprobados; `.env` y `.env.example` permanecieron sin cambios.
 - Se configuraron cabeceras HTTP defensivas para todas las rutas públicas: MIME sniffing bloqueado, política de referencia restrictiva, framing bloqueado y permisos sensibles deshabilitados.
+- Se añadió búsqueda GET accesible en el directorio de `/fuentes`, limitada a los metadatos documentados, con coincidencia sin distinguir tildes y sin llamadas a APIs ni consulta de filas. El estado del MVP distingue este índice de fuentes de la futura consulta de registros políticos.
+- Validación de la búsqueda: `npm test` 25/25, `npm run lint`, `npm run typecheck`, `npm run build` y `git diff --check` aprobados. `/fuentes` se prerenderiza como HTML estático con resultados dinámicos bajo streaming. `.env` no cambió y esta mejora no necesita variables nuevas.
 
 ## Pendiente
 
@@ -49,6 +51,7 @@ Página de fuentes oficiales creada; la web permanece estática y no llama a Gem
 - Definir esquema y conectar Neon PostgreSQL mediante `DATABASE_URL`.
 - Implementar pipeline de procedencia.
 - Implementar interfaz de consulta.
+- La búsqueda actual solo recorre metadatos de fuentes; sigue pendiente una interfaz para consultar registros políticos aprobados.
 - Revisar valores inválidos de coordenadas y privacidad de direcciones antes de importar o mapear `mv2e-prx5`; conservar atribución y cumplir share-alike para adaptaciones.
 - Aclarar las condiciones de datos del nivel gratuito de Gemini; no enviar texto sensible, confidencial, personal o identificable. La confirmación de nivel sin facturación es manual y no la impone el código.
 - Revisar por una persona cada borrador; no hay publicación automática ni uso de Gemini en rutas públicas.

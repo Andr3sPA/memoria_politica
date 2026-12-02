@@ -35,16 +35,28 @@ test("the source directory links to the official source and discloses reuse limi
   const page = await readFile("app/fuentes/page.tsx", "utf8");
   assert.match(page, /https:\/\/observatorio\.registraduria\.gov\.co\/views\/electoral\/historicos-resultados\.php/);
   assert.match(page, /protegido por derechos de autor/);
-  assert.match(page, /No hay cifras electorales importadas aquí/);
+  assert.match(page, /No hay cifras\s+electorales\s+importadas aquí/);
 });
 
 test("the verified Divipole source cites its license and warns against unvalidated map data", async () => {
   const page = await readFile("app/fuentes/page.tsx", "utf8");
   assert.match(page, /https:\/\/www\.datos\.gov\.co\/d\/mv2e-prx5/);
   assert.match(page, /https:\/\/www\.datos\.gov\.co\/resource\/mv2e-prx5\.json/);
-  assert.match(page, /Creative Commons Atribución\/Reconocimiento-CompartirIgual 4\.0 Internacional/);
+  assert.match(page, /Creative Commons Atribución\/Reconocimiento-CompartirIgual\s+4\.0\s+Internacional/);
   assert.match(page, /ocho filas con coordenadas fuera de[\s\S]*rangos geográficos válidos/);
   assert.match(page, /No se han importado ni publicado filas/);
+});
+
+test("the source directory exposes its locally searchable metadata without querying data rows", async () => {
+  const page = await readFile("app/fuentes/page.tsx", "utf8");
+  const status = await readFile("app/estado/page.tsx", "utf8");
+
+  assert.match(page, /role="search"/);
+  assert.match(page, /name="q"/);
+  assert.match(page, /La búsqueda revisa solo las fichas documentadas/);
+  assert.match(page, /No hay fuentes que coincidan/);
+  assert.match(status, /el buscador actual solo revisa fichas de fuentes/);
+  assert.doesNotMatch(page, /fetch\(/);
 });
 
 test("pages expose an accessible skip-navigation target", async () => {

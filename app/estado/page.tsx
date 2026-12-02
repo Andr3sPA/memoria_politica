@@ -46,7 +46,10 @@ export default function StatusPage() {
             Fundación verificable
           </h2>
           <ul className="mt-3 list-disc space-y-2 pl-5 leading-7 text-slate-700">
-            <li>Páginas públicas de inicio, fuentes y metodología.</li>
+            <li>
+              Páginas públicas de inicio, fuentes y metodología, con búsqueda en el
+              directorio de fuentes.
+            </li>
             <li>Manifiestos de procedencia validados localmente.</li>
             <li>Esquema de registros normalizados validado localmente; sin registros importados.</li>
             <li>Navegación accesible y página 404 personalizada.</li>
@@ -64,9 +67,9 @@ export default function StatusPage() {
             Integración de datos
           </h2>
           <p className="mt-3 leading-7 text-slate-700">
-            No se han integrado conjuntos de datos. Falta aprobar calidad y
-            privacidad, importar registros autorizados y completar la interfaz de
-            consulta.
+            No se han integrado conjuntos de datos ni está disponible la consulta de
+            registros políticos. Falta aprobar calidad y privacidad, definir el esquema
+            y desarrollar esa consulta; el buscador actual solo revisa fichas de fuentes.
           </p>
         </section>
       </div>

@@ -79,6 +79,7 @@ Las fuentes, licencias individuales de conjuntos, enlaces, fechas de consulta y 
 ### Fase 4: Interfaz pública
 
 - Implementar listado, búsqueda y detalle.
+- Permitir buscar en el directorio por metadatos de fuente; mantener explícito que no equivale a consultar registros políticos.
 - Mostrar siempre fuente y fecha.
 - Añadir pruebas de accesibilidad y navegación.
 - Mantener enlace de salto al contenido, objetivo enfocable y estilos visibles de foco.
