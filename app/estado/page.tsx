@@ -51,6 +51,7 @@ export default function StatusPage() {
               directorio de fuentes.
             </li>
             <li>Manifiestos de procedencia validados localmente.</li>
+            <li>Esquema de registros normalizados validado localmente; sin registros importados.</li>
             <li>Navegación accesible y página 404 personalizada.</li>
           </ul>
         </section>
