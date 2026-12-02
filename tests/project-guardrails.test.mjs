@@ -147,6 +147,18 @@ test("the public status page explains deployment and pending MVP work", async ()
   assert.doesNotMatch(status, /DATABASE_URL\s*=/);
 });
 
+test("the public profiles directory is honest and approval-only", async () => {
+  const page = await readFile("app/perfiles/page.tsx", "utf8");
+  const layout = await readFile("app/layout.tsx", "utf8");
+
+  assert.match(page, /Perfiles públicos/);
+  assert.match(page, /0 perfiles públicos aprobados|result\.total/);
+  assert.match(page, /Todavía no hay perfiles aprobados disponibles/);
+  assert.match(page, /no se muestran datos\s+simulados/);
+  assert.match(page, /publishedData\.records/);
+  assert.match(layout, /href="\/perfiles"/);
+});
+
 test("the public footer links to record search", async () => {
   const layout = await readFile("app/layout.tsx", "utf8");
   assert.match(layout, /href="\/consulta"[\s\S]*Consulta/);
