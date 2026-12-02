@@ -76,6 +76,7 @@ Las fuentes, licencias individuales de conjuntos, enlaces, fechas de consulta y 
 - Incorporar un pipeline pequeño y reproducible.
 - Usar una auditoría agregada local y acotada para seguir el conteo de coordenadas inválidas sin descargar filas; esto no reemplaza la revisión registro por registro.
 - Comprobar explícitamente con el catálogo que licencia declarada, publicador y acceso público no hayan cambiado antes de cualquier integración futura; esta comprobación no descarga filas ni aprueba privacidad o calidad.
+- Validar que los campos de un snapshot JSON estén incluidos en una lista revisada `sourceFields.allowed` y que los campos `required` existan en cada registro; rechazar campos nuevos sin emitir valores ni aprobar ingestión.
 - Mostrar únicamente datos comprobados.
 - No importar archivos del visor de Registraduría hasta confirmar condiciones de reutilización para el conjunto concreto.
 
