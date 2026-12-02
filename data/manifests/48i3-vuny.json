@@ -1,0 +1,29 @@
+{
+  "id": "48i3-vuny",
+  "source": {
+    "title": "ASISTENCIA HONORABLES REPRESENTANTES SESIONES PLENARIAS",
+    "publisher": "Cámara de Representantes",
+    "catalogUrl": "https://www.datos.gov.co/d/48i3-vuny",
+    "apiUrl": "https://www.datos.gov.co/resource/48i3-vuny.json"
+  },
+  "rights": {
+    "licenseId": "CC_BY_SA_4_0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "status": "declared"
+  },
+  "verification": {
+    "checkedAt": "2026-12-02",
+    "qualityStatus": "blocked",
+    "issues": [
+      "El esquema usa columnas mensuales dinámicas y duplica una fecha en 20-07-2026.",
+      "No se aprobó una regla humana de exclusión o normalización de excusas médicas y resoluciones."
+    ]
+  },
+  "privacy": {
+    "status": "blocked"
+  },
+  "ingestion": {
+    "imported": false,
+    "status": "blocked"
+  }
+}

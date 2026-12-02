@@ -73,6 +73,7 @@ Las fuentes, licencias individuales de conjuntos, enlaces, fechas de consulta y 
 
 - Candidato identificado: conjunto oficial de puestos de votación territoriales 2023 de Registraduría en Datos.gov.co (`mv2e-prx5`), con licencia CC BY-SA 4.0 declarada.
 - Candidato identificado para perfiles: “DIRECTORIO DE SENADORES DE LA REPUBLICA” (`sjwx-dr6n`), atribuido al Senado y con licencia CC BY-SA 4.0 declarada. Sigue bloqueado: contiene datos personales e información de contacto que requieren revisión de privacidad, y su actualización de datos debe confirmarse antes de importar perfiles.
+- Candidato identificado para actividad legislativa: asistencia de Representantes a sesiones plenarias (`48i3-vuny`), atribuido a la Cámara y con licencia CC BY-SA 4.0 declarada. Sigue bloqueado para ingestión porque el esquema cambia por sesiones, duplica una fecha y contiene excusas médicas/resoluciones que deben tratarse sin publicar datos sensibles.
 - Validar calidad de coordenadas, esquema completo y privacidad antes de importar; la auditoría agregada del 2026-12-02 volvió a encontrar ocho filas con coordenadas fuera de rango.
 - Incorporar un pipeline pequeño y reproducible.
 - Usar una auditoría agregada local y acotada para seguir el conteo de coordenadas inválidas sin descargar filas; esto no reemplaza la revisión registro por registro.
