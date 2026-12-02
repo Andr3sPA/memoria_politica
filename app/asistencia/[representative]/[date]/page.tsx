@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { publishedAttendance } from "@/data/published-attendance.mjs";
 import { findAttendanceRecord } from "@/app/asistencia/attendance-utils.mjs";
 
@@ -10,7 +11,25 @@ export const metadata: Metadata = {
     "Detalle minimizado de asistencia legislativa publicado por la Cámara de Representantes.",
 };
 
-export default async function AttendanceDetailPage({
+export default function AttendanceDetailPage({
+  params,
+}: {
+  params: Promise<{ representative: string; date: string }>;
+}) {
+  return (
+    <Suspense
+      fallback={
+        <p role="status" className="mx-auto mt-16 max-w-3xl px-6 text-sm text-slate-700">
+          Cargando detalle de asistencia…
+        </p>
+      }
+    >
+      <AttendanceDetail params={params} />
+    </Suspense>
+  );
+}
+
+async function AttendanceDetail({
   params,
 }: {
   params: Promise<{ representative: string; date: string }>;

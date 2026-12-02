@@ -28,3 +28,9 @@ export function queryPoliticalRecords(
   manifests: readonly PublishedManifest[],
   filters?: PoliticalRecordQueryFilters,
 ): PoliticalRecordQueryResult;
+
+export function findPoliticalRecordById(
+  records: readonly PublishedRecord[],
+  manifests: readonly PublishedManifest[],
+  recordId: string,
+): ValidatedPublishedRecord | undefined;
