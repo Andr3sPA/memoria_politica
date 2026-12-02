@@ -9,6 +9,7 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "node --test tests/*.test.mjs",
+    "db:seed-attendance": "node scripts/seed-published-attendance.mjs",
     "ai:summary": "node scripts/summarize-evidence.mjs",
     "data:validate": "node scripts/data-provenance.mjs",
     "data:fingerprint": "node scripts/source-snapshot-fingerprint.mjs",
@@ -23,6 +24,7 @@
   },
   "dependencies": {
     "@next/env": "16.4.6",
+    "@neondatabase/serverless": "1.2.2",
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0"

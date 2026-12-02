@@ -141,7 +141,7 @@ Este documento registra únicamente fuentes identificadas. No certifica disponib
 
 ### Base de datos
 
-- Proveedor principal seleccionado: Neon PostgreSQL. La integración no está implementada.
+- Proveedor principal: Neon PostgreSQL. El endpoint de lectura de asistencia está implementado como función dinámica opcional; las páginas estáticas no se conectan durante el build.
 - Documentación: https://neon.com/docs/connect/connect-from-any-app
 - Precios y límites: https://neon.com/pricing
 - Verificación: documentación consultada el 2026-11-30; la página de precios indica última actualización 2026-11-04. Los límites y precios pueden cambiar; verificar antes de crear el proyecto.
@@ -149,8 +149,11 @@ Este documento registra únicamente fuentes identificadas. No certifica disponib
 - Pago: la página publica Launch pay-as-you-go; entre sus cargos indica $0.106/CU-hour y $0.35/GB-month de almacenamiento. El uso del plan de pago requiere autorización explícita y no está configurado.
 - Limitaciones: las cuotas del plan Free son límites reales para prototipos y pueden cambiar; verificar la página oficial antes de crear el proyecto y durante el uso. Una app serverless puede agotar CU-hours/transferencia o sufrir pausas por scale-to-zero.
 - Obtener conexión: Neon Console → **Connect**; seleccionar branch, compute, database y role. La consola muestra la cadena de conexión. Neon ofrece pooled por defecto; se recomienda la conexión pooled para más concurrencia serverless. Usar cadena directa solo si el driver/operación lo requiere.
-- Variable para la futura integración: `DATABASE_URL`, cadena completa con credenciales, requerida cuando se implemente la conexión. En local, guardar en `.env.local`; en Vercel, crear como Secret al habilitar la integración. No pegarla en issues/chat ni versionarla.
-- Estado: proveedor seleccionado; base, driver, esquema y conexión aún no implementados. Ningún código lee `DATABASE_URL` actualmente; no es necesaria para el esqueleto estático.
+- Esquema: aplica manualmente `db/migrations/0001_attendance_records.sql` desde Neon SQL Editor. Crea de forma aditiva la tabla `public.attendance_records` y su índice; no ejecuta migraciones automáticamente.
+- Carga opcional: `npm run db:seed-attendance` inserta los registros ya minimizados de `data/published-attendance.mjs`; los conflictos se omiten, no se actualizan ni eliminan filas.
+- Consulta: `GET /api/asistencia` devuelve hasta 50 registros (máximo 100 por `?limit=`). Si falta `DATABASE_URL`, responde `503` con `database_not_configured`; un fallo de consulta responde `503` con `database_unavailable`, sin incluir detalles de conexión.
+- Variables: solo se requiere `DATABASE_URL`. Configúrala localmente en `.env.local` o como secreto del entorno de ejecución; no se necesita para build ni para las páginas estáticas.
+- Estado: integración implementada; no se ejecuta migración ni carga automáticamente. Validar conexión y aplicar los pasos manuales antes de habilitar un despliegue conectado.
 
 ## Reglas para futuras incorporaciones
 
@@ -185,7 +188,7 @@ Para confirmar que un archivo local sigue siendo exactamente la versión registr
 | --- | --- | --- |
 | Esqueleto y despliegue estático actuales | Ninguna | No requiere credenciales |
 | Primera fuente de datos | Candidato `mv2e-prx5` identificado | Licencia declarada y endpoint anónimo comprobado; privacidad/calidad e ingestión siguen pendientes |
-| Base de datos Neon | `DATABASE_URL` | Necesaria al implementar la conexión; se puede preparar en Neon Console, pero no es necesaria para desplegar el esqueleto |
+| Base de datos Neon | `DATABASE_URL` | Opcional para el endpoint dinámico; no requerida por las páginas estáticas ni por el build |
 | Posible API Socrata | Ninguna | El endpoint legado probado respondió sin token; no obtener token salvo que la integración posterior lo requiera |
 | Herramienta local de borradores Gemini (opcional) | `GEMINI_API_KEY`, `GEMINI_BILLING_MODE=free` | Solo para uso editorial manual; verificar proyecto sin facturación y revisar privacidad. No requeridas por la web |
 | Nombres `DATOS_GOV_CLAVE_ID` y `DATOS_GOV_CLAVE_SECRETA` indicados por el usuario | Ninguna consumida | El código no los lee; el servicio de destino no está verificado. No configurar |

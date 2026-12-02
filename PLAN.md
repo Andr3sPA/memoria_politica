@@ -141,7 +141,7 @@ Las fuentes, licencias individuales de conjuntos, enlaces, fechas de consulta y 
 - Despliegue: cuenta/configuración de Vercel del usuario.
 - Variables de entorno: ninguna para el esqueleto actual.
 - Socrata: el endpoint legado probado para `mv2e-prx5` permite una consulta GET anónima. No se requiere `SOCRATA_APP_TOKEN` para esa consulta; no generar token salvo que una integración posterior lo necesite.
-- Base de datos: Neon PostgreSQL está seleccionado. `DATABASE_URL` se necesita al implementar la conexión, pero no para el esqueleto; se puede preparar desde Neon Console → Connect.
+- Base de datos: Neon PostgreSQL tiene un endpoint dinámico opcional para asistencia. Requiere `DATABASE_URL` solo en ejecución; no se necesita para páginas estáticas ni build. Aplicar manualmente la migración antes de usarlo.
 - `DATOS_GOV_CLAVE_ID` y `DATOS_GOV_CLAVE_SECRETA`: nombres reportados por el usuario, no usados por el código ni vinculados todavía a una fuente verificada.
 
 ## Criterios de aceptación
@@ -178,7 +178,7 @@ Las fuentes, licencias individuales de conjuntos, enlaces, fechas de consulta y 
 - Esqueleto: completo.
 - Variables de entorno: la web estática no requiere variables; la herramienta local opcional de Gemini requiere `GEMINI_API_KEY` y la confirmación `GEMINI_BILLING_MODE=free`.
 - `SOCRATA_APP_TOKEN`: opcional y no usado; la consulta probada del candidato `mv2e-prx5` no lo requiere.
-- Neon PostgreSQL: proveedor principal seleccionado; conexión y `DATABASE_URL` pendientes de implementar.
+- Neon PostgreSQL: endpoint opcional y esquema mínimo implementados; verificar conexión real y aplicar migración manualmente antes de habilitar un despliegue conectado.
 - `DATOS_GOV_CLAVE_ID` y `DATOS_GOV_CLAVE_SECRETA`: documentadas como no consumidas; el servicio correspondiente no está verificado.
 - `npm run data:audit:coordinates`: una petición agregada al recurso oficial, sin filas ni credenciales; no cambia el estado bloqueado de calidad o privacidad.
 - `npm run data:audit:coordinates -- --input <snapshot-json-local>`: auditoría local de un archivo autorizado (máximo 32 MiB), con salida agregada y fingerprint; no descarga, importa, revisa privacidad ni aprueba datos.

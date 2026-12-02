@@ -39,13 +39,13 @@ npm test
 npm run build
 ```
 
-## Variables de entorno
+## Neon PostgreSQL
 
-La web estática no requiere variables de entorno. `.env.example` deja `DATABASE_URL=` vacío para mostrar la futura configuración. No conectes Neon ni añadas esta variable a Vercel para desplegar el sitio actual.
+Las páginas públicas y el build estático funcionan sin conexión a la base de datos. El endpoint dinámico `GET /api/asistencia` consulta hasta 50 registros minimizados (máximo 100) y responde con `database_not_configured` o `database_unavailable` cuando no puede consultar. No se conecta durante el build.
 
-Neon PostgreSQL es la base de datos principal seleccionada para una siguiente fase. Cuando se implemente la conexión, se necesitará `DATABASE_URL`. Puedes preparar una conexión en Neon Console → **Connect** y copiar la cadena pooled recomendada para concurrencia serverless; todavía no la añadas a Vercel para el esqueleto actual.
+Para habilitarlo, configura solo `DATABASE_URL` en `.env.local` (local) o como secreto del entorno donde se ejecute el servidor. En el SQL Editor de Neon, aplica `db/migrations/0001_attendance_records.sql`; luego, si quieres añadir los registros minimizados ya publicados, ejecuta `npm run db:seed-attendance`. La migración solo crea la tabla y el índice si faltan; la carga solo inserta filas nuevas y no actualiza ni elimina las existentes. No copies credenciales a Git, documentación, issues o chat.
 
-Guarda localmente la cadena real en `.env.local` (ignorado por Git) y, cuando se implemente la integración, configúrala en Vercel como Secret. No la compartas por chat ni la añadas a Git. Hay un candidato de datos oficial documentado, pero no se ha implementado su ingestión; la consulta pública probada no necesitó API key. El comando de auditoría local hace una única consulta agregada, no importa datos ni requiere credenciales.
+El endpoint es de lectura; no aplica migraciones ni importa datos automáticamente. La integración con Neon es opcional y no es requisito para generar o servir las páginas estáticas.
 
 El usuario también indicó los nombres `DATOS_GOV_CLAVE_ID` y `DATOS_GOV_CLAVE_SECRETA`; el código no los consume y su servicio/API de destino no está verificado. Están solo como placeholders comentados en `.env.example`; no los configures en Vercel hasta confirmar una integración que los use. El endpoint público de Datos.gov.co probado no necesitó credenciales; no hay pipeline de ingestión implementado.
 

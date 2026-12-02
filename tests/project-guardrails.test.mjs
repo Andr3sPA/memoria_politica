@@ -17,7 +17,7 @@ test("environment files are ignored except the example", async () => {
 
 test("the environment example contains no secret variables", async () => {
   const example = await readFile(".env.example", "utf8");
-  assert.match(example, /Variables necesarias para la aplicación estática actual: ninguna/);
+  assert.match(example, /Las páginas estáticas y el build no requieren esta variable/);
   assert.match(example, /^DATABASE_URL=$/m);
   assert.match(example, /^# DATOS_GOV_CLAVE_ID=$/m);
   assert.match(example, /^# DATOS_GOV_CLAVE_SECRETA=$/m);
