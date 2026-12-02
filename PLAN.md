@@ -164,7 +164,7 @@ Las fuentes, licencias individuales de conjuntos, enlaces, fechas de consulta y 
 
 ## Problemas pendientes
 
-- Aprobar el candidato `mv2e-prx5` para ingestión solo después de comprobar y limpiar coordenadas, revisar direcciones y definir atribución/share-alike.
+- Aprobar el candidato `mv2e-prx5` para ingestión solo después de documentar revisión de privacidad registro por registro para direcciones/coordenadas, fijar una regla autorizada y reproducible para coordenadas inválidas, confirmar esquema y versión, y cumplir atribución/share-alike.
 - Revisar estructura exacta y condiciones específicas de cada descarga, empezando por la fuente Registraduría enlazada en `/fuentes`.
 - Definir el esquema y completar la conexión con Neon.
 - Confirmar dominio y configuración de Vercel.
@@ -181,6 +181,7 @@ Las fuentes, licencias individuales de conjuntos, enlaces, fechas de consulta y 
 - Neon PostgreSQL: proveedor principal seleccionado; conexión y `DATABASE_URL` pendientes de implementar.
 - `DATOS_GOV_CLAVE_ID` y `DATOS_GOV_CLAVE_SECRETA`: documentadas como no consumidas; el servicio correspondiente no está verificado.
 - `npm run data:audit:coordinates`: una petición agregada al recurso oficial, sin filas ni credenciales; no cambia el estado bloqueado de calidad o privacidad.
+- `npm run data:audit:coordinates -- --input <snapshot-json-local>`: auditoría local de un archivo autorizado (máximo 32 MiB), con salida agregada y fingerprint; no descarga, importa, revisa privacidad ni aprueba datos.
 - Gemini: herramienta local en preparación; requiere `GEMINI_API_KEY` y confirmación manual `GEMINI_BILLING_MODE=free`, pero el candidato de datos no está aprobado para ingestión y no hay fragmentos reales aprobados para procesar.
 - No habilitar Gemini en el sitio público: los términos del servicio restringen API Clients dirigidos a menores o probablemente accesibles por ellos.
 - `.env`: no se leyó ni modificó para implementar la consulta pública; no hay variables nuevas requeridas.

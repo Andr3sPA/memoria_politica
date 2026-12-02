@@ -75,6 +75,8 @@ Página de fuentes oficiales creada; la web permanece estática y no llama a Gem
 - Implementar pipeline de procedencia.
 - Integrar un almacenamiento de datos aprobado y un proceso de ingestión reproducible; la consulta permanece vacía hasta entonces.
 - No publicar registros ni habilitar consultas con datos hasta completar la revisión de fuente, derechos, calidad y privacidad e importar registros autorizados.
-- Revisar valores inválidos de coordenadas y privacidad de direcciones antes de importar o mapear `mv2e-prx5`; conservar atribución y cumplir share-alike para adaptaciones.
+- Revisar por registro si las direcciones/coordenadas corresponden a espacios públicos o privados y documentar el fundamento para publicar campos y filas.
+- Acordar y documentar un tratamiento reproducible y autorizado para las coordenadas inválidas; el conteo agregado no identifica registros ni permite inferir correcciones.
+- Confirmar esquema y versión del snapshot obtenido por método autorizado, conservar trazabilidad y cumplir atribución y share-alike para adaptaciones antes de importar o mapear `mv2e-prx5`.
 - Aclarar las condiciones de datos del nivel gratuito de Gemini; no enviar texto sensible, confidencial, personal o identificable. La confirmación de nivel sin facturación es manual y no la impone el código.
 - Revisar por una persona cada borrador; no hay publicación automática ni uso de Gemini en rutas públicas.
