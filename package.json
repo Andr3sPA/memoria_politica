@@ -12,7 +12,8 @@
     "ai:summary": "node scripts/summarize-evidence.mjs",
     "data:validate": "node scripts/data-provenance.mjs",
     "data:audit:coordinates": "node scripts/audit-coordinate-quality.mjs",
-    "record:validate": "node scripts/political-record.mjs"
+    "record:validate": "node scripts/political-record.mjs",
+    "records:validate": "node scripts/political-record-batch.mjs"
   },
   "dependencies": {
     "@next/env": "16.4.6",
