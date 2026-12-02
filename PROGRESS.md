@@ -18,6 +18,7 @@ Página de fuentes oficiales creada; la web permanece estática y no llama a Gem
 - Validación de paginación: `npm test` (38/38), `npm run lint`, `npm run typecheck`, `npm run build` y `git diff --check` aprobados. Se conservan el estado vacío y el tope de consulta existente.
 - El validador del modelo ahora rechaza campos no declarados en registros normalizados y en referencias de fuente, para impedir que futuras importaciones acepten atributos personales no revisados. Añadidas pruebas para campos adicionales en ambos niveles; no se consultó la API externa ni se modificó `.env`.
 - La consulta local rechaza IDs normalizados duplicados aun cuando las filas de origen sean distintas, evitando identidades ambiguas al cargar futuros registros aprobados. `npm test` pasa 40/40 y `git diff --check` pasa; lint/typecheck/build esperan la restauración de dependencias en curso. No se consultó ninguna fuente ni se modificó `.env`.
+- Se añadió `npm run records:validate` como preflight manual de lotes JSON locales: exige un manifiesto aprobado, valida cada registro, rechaza listas vacías e identificadores o referencias duplicados y solo emite el manifiesto y el conteo. `npm test` pasa 45/45 y `git diff --check` pasa. Lint/typecheck/build esperan que termine la instalación compartida; faltan los ejecutables locales. No importa ni imprime filas; el manifiesto Divipole sigue bloqueado y no se usó para importar datos.
 
 - Inspección del repositorio vacío.
 - Verificación de Node.js disponible.
