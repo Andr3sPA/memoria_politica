@@ -181,7 +181,9 @@ async function AttendanceDirectory({
 
       <p className="mt-6 max-w-3xl text-sm leading-6 text-slate-600">
         Fuente: Cámara de Representantes, “ASISTENCIA HONORABLES REPRESENTANTES
-        SESIONES PLENARIAS”, Datos.gov.co, licencia CC BY-SA 4.0 declarada.{" "}
+        SESIONES PLENARIAS”, Datos.gov.co. Esta publicación usa una adaptación
+        minimizada: conserva nombre público, partido, departamento, fecha y estado
+        general, y excluye excusas y resoluciones originales.{" "}
         <a
           className="underline"
           href="https://www.datos.gov.co/d/48i3-vuny"
@@ -191,6 +193,18 @@ async function AttendanceDirectory({
           Consultar la ficha oficial
           <span className="sr-only"> (abre en una pestaña nueva)</span>
         </a>
+        {" "}
+        <a
+          className="underline"
+          href="https://creativecommons.org/licenses/by-sa/4.0/deed.es"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Licencia CC BY-SA 4.0
+          <span className="sr-only"> (abre en una pestaña nueva)</span>
+        </a>
+        . Citar fuente y entidad, indicar esta adaptación y compartir la adaptación
+        bajo CC BY-SA 4.0 o una licencia compatible.
       </p>
     </>
   );

@@ -155,6 +155,9 @@ test("the attendance route uses static minimised publication and source attribut
   assert.match(page, /publishedAttendance\.records/);
   assert.match(page, /motivos médicos|texto médico|medic/i);
   assert.match(page, /48i3-vuny/);
+  assert.match(page, /https:\/\/creativecommons\.org\/licenses\/by-sa\/4\.0\/deed\.es/);
+  assert.match(page, /adaptación[\s\S]*minimizada/);
+  assert.match(page, /compartir la adaptación[\s\S]*CC BY-SA 4\.0/);
   assert.match(layout, /href="\/asistencia"/);
   assert.doesNotMatch(publication, /INCAPACIDAD|MEDICA|RESOLUCION|COMUNICADO|FUERZA MAYOR/i);
 });
