@@ -14,6 +14,7 @@
     "data:fingerprint": "node scripts/source-snapshot-fingerprint.mjs",
     "data:verify-snapshot": "node scripts/verify-snapshot-manifest.mjs",
     "data:audit:coordinates": "node scripts/audit-coordinate-quality.mjs",
+    "data:check-source-metadata": "node scripts/check-source-metadata.mjs",
     "record:validate": "node scripts/political-record.mjs",
     "records:validate": "node scripts/political-record-batch.mjs"
   },
