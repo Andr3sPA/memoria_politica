@@ -13,6 +13,8 @@ Consulta `PLAN.md` para objetivos y fases, `PROGRESS.md` para avance y `docs/DAT
 La página `/fuentes` enlaza fuentes primarias y documenta sus condiciones. Se identificó un conjunto de puestos de votación de 2023 con licencia CC BY-SA 4.0, pero no se importaron sus filas: hay coordenadas fuera de rango y falta revisar la privacidad antes de crear mapas. La web no llama a modelos de IA. Hay una herramienta local, manual y opcional para preparar borradores con Gemini a partir de evidencia revisada.
 Los candidatos de datos también pueden registrar su procedencia en `data/manifests/`. El manifiesto de `mv2e-prx5` muestra por qué sigue bloqueada la importación y puede validarse con `npm run data:validate -- --input data/manifests/mv2e-prx5.json`. El validador no descarga ni importa filas.
 
+La auditoría opcional `npm run data:audit:coordinates` hace una sola consulta agregada al endpoint oficial para contar coordenadas fuera de rango. No descarga ni muestra filas, no requiere credenciales y no aprueba la calidad o privacidad del conjunto.
+
 El esquema de registros normalizados se puede validar sin publicar datos con `npm run record:validate -- --record <registro.json> --manifest <manifiesto.json>`. Solo acepta registros ligados a un manifiesto con derechos, calidad, privacidad e ingestión aprobados. El comando no descarga ni importa datos; el candidato actual permanece bloqueado y no se incluye ningún registro político.
 
 La función `queryPoliticalRecords` de `scripts/political-record-query.mjs` permite filtrar registros ya normalizados por texto, tipo y fechas, con límite y paginación acotados. Solo admite registros con manifiestos completados e importados; no hay registros de producción.
@@ -43,9 +45,9 @@ La web estática no requiere variables de entorno. `.env.example` deja `DATABASE
 
 Neon PostgreSQL es la base de datos principal seleccionada para una siguiente fase. Cuando se implemente la conexión, se necesitará `DATABASE_URL`. Puedes preparar una conexión en Neon Console → **Connect** y copiar la cadena pooled recomendada para concurrencia serverless; todavía no la añadas a Vercel para el esqueleto actual.
 
-Guarda localmente la cadena real en `.env.local` (ignorado por Git) y, cuando se implemente la integración, configúrala en Vercel como Secret. No la compartas por chat ni la añadas a Git. Hay un candidato de datos oficial documentado, pero no se ha implementado su ingestión; la consulta pública probada no necesitó API key.
+Guarda localmente la cadena real en `.env.local` (ignorado por Git) y, cuando se implemente la integración, configúrala en Vercel como Secret. No la compartas por chat ni la añadas a Git. Hay un candidato de datos oficial documentado, pero no se ha implementado su ingestión; la consulta pública probada no necesitó API key. El comando de auditoría local hace una única consulta agregada, no importa datos ni requiere credenciales.
 
-El usuario también indicó los nombres `DATOS_GOV_CLAVE_ID` y `DATOS_GOV_CLAVE_SECRETA`; el código no los consume y su servicio/API de destino no está verificado. Están solo como placeholders comentados en `.env.example`; no los configures en Vercel hasta confirmar una integración que los use. El endpoint público de Datos.gov.co probado no necesitó credenciales; no hay pipeline de datos implementado.
+El usuario también indicó los nombres `DATOS_GOV_CLAVE_ID` y `DATOS_GOV_CLAVE_SECRETA`; el código no los consume y su servicio/API de destino no está verificado. Están solo como placeholders comentados en `.env.example`; no los configures en Vercel hasta confirmar una integración que los use. El endpoint público de Datos.gov.co probado no necesitó credenciales; no hay pipeline de ingestión implementado.
 
 ### Gemini (herramienta local opcional)
 

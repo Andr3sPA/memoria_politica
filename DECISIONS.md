@@ -31,8 +31,9 @@
 ## Primer candidato de datos
 
 - Se documenta `mv2e-prx5`, “Divipole Elecciones Territoritoriales 2023 con georreferenciación”, atribuido por Datos.gov.co a Registraduría y marcado como oficial. La ficha declara CC BY-SA 4.0; al reutilizarla se debe atribuir, enlazar la licencia, indicar cambios y compartir adaptaciones bajo la misma licencia o una compatible.
-- El conjunto describe ubicaciones de votación de 2023, no resultados. El endpoint JSON público respondió sin autenticación en la consulta del 2026-12-01; no se añade token ni clave.
+- El conjunto describe ubicaciones de votación de 2023, no resultados. El endpoint JSON público respondió sin autenticación a la consulta agregada del 2026-12-02; no se añade token ni clave.
 - No importar/mapear todavía: la API devolvió ocho filas con alguna coordenada fuera de los rangos geográficos válidos. Hay direcciones de instalaciones públicas y privadas y no se ha completado una revisión registro por registro de privacidad ni calidad.
+- La herramienta local `npm run data:audit:coordinates` consulta una vez el endpoint oficial con una agregación fija de coordenadas fuera de rango. Solo devuelve el ID de la fuente, fecha de consulta y conteo; no descarga ni revela filas, no modifica el manifiesto y no equivale a aprobación de calidad o privacidad.
 - Se conserva un manifiesto JSON bajo `data/manifests/` con fuente, derechos declarados, controles y estado de ingestión. El validador rechaza estados internos inconsistentes, pero no convierte por sí solo una fuente en aprobada para importar.
 - Los manifiestos solo pueden usar `ready` o `completed` después de que derechos estén verificados y calidad/privacidad aprobadas; `completed` requiere `imported=true`. La validación reduce errores de estado, pero no sustituye la revisión ni implementa la ingestión.
 - El portal pide conservar la fecha de actualización y prohíbe desnaturalizar o quitar metadatos; registrar la fecha de datos indicada por la ficha (2023-10-11). La marca CC no elimina posibles derechos de privacidad u otras restricciones.
