@@ -62,6 +62,37 @@ function requireRecord(value, field) {
   return value;
 }
 
+function requireSnapshot(value) {
+  if (value === undefined) {
+    return undefined;
+  }
+  const snapshot = requireRecord(value, "snapshot");
+  const algorithm = requireText(snapshot.algorithm, "snapshot.algorithm", 20);
+  if (algorithm !== "sha256") {
+    throw new Error("snapshot.algorithm debe ser sha256.");
+  }
+
+  const digest = requireText(snapshot.digest, "snapshot.digest", 64);
+  if (!/^[a-f0-9]{64}$/i.test(digest)) {
+    throw new Error("snapshot.digest debe contener un SHA-256 hexadecimal de 64 caracteres.");
+  }
+  if (
+    !Number.isSafeInteger(snapshot.byteLength) ||
+    snapshot.byteLength <= 0 ||
+    snapshot.byteLength > 32 * 1024 * 1024
+  ) {
+    throw new Error("snapshot.byteLength debe ser entero positivo de hasta 32 MiB.");
+  }
+  const observedAt = requireDate(snapshot.observedAt, "snapshot.observedAt");
+
+  return {
+    algorithm,
+    digest: digest.toLowerCase(),
+    byteLength: snapshot.byteLength,
+    observedAt,
+  };
+}
+
 export function validateDataManifest(value) {
   const manifest = requireRecord(value, "manifiesto");
 
@@ -132,6 +163,8 @@ export function validateDataManifest(value) {
     throw new Error("No se puede marcar imported=true sin ingestion.status=completed.");
   }
 
+  const snapshot = requireSnapshot(manifest.snapshot);
+
   return {
     id,
     source: { title, publisher, catalogUrl, apiUrl },
@@ -139,6 +172,7 @@ export function validateDataManifest(value) {
     verification: { checkedAt, qualityStatus, issues },
     privacy: { status: privacyStatus },
     ingestion: { imported: ingestion.imported, status: ingestionStatus },
+    ...(snapshot ? { snapshot } : {}),
   };
 }
 
