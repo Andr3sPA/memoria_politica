@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { publishedData } from "@/data/published-records.mjs";
+import { summarizeRecordFilters } from "./filter-summary.mjs";
 import {
   DEFAULT_QUERY_LIMIT,
   MAX_QUERY_OFFSET,
@@ -159,6 +160,13 @@ async function PublishedRecordSearch({ searchParams }: { searchParams: SearchPar
           : invalidPage
             ? `La página debe ser un entero entre 1 y ${MAX_PAGE}.`
           : undefined;
+  const filterSummary = summarizeRecordFilters({
+    q: query,
+    type,
+    fromDate,
+    throughDate,
+    page,
+  });
 
   return (
     <>
@@ -235,6 +243,21 @@ async function PublishedRecordSearch({ searchParams }: { searchParams: SearchPar
           Buscar registros
         </button>
       </form>
+
+      <div
+        aria-live="polite"
+        className="mt-4 max-w-3xl flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700"
+      >
+        <p>{filterSummary.text}</p>
+        {filterSummary.hasActiveFilters && (
+          <Link
+            className="font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4"
+            href="/consulta"
+          >
+            Limpiar todos los filtros
+          </Link>
+        )}
+      </div>
 
       {filterError ? (
         <p role="alert" className="mt-6 max-w-3xl rounded-lg border border-amber-300 bg-amber-50 p-4 text-slate-800">
