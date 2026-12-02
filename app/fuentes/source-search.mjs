@@ -1,0 +1,43 @@
+export const sourceCatalog = [
+  {
+    id: "divipole",
+    searchableText: [
+      "Divipole Elecciones Territoritoriales 2023 con georreferenciación",
+      "Registraduría Nacional del Estado Civil",
+      "puestos e instalaciones de votación, departamentos, municipios, direcciones y coordenadas",
+      "Datos.gov.co JSON",
+      "licencia declarada Creative Commons Atribución CompartirIgual CC BY-SA 4.0",
+      "revisión pendiente de calidad y privacidad, filas no importadas",
+    ].join(" "),
+  },
+  {
+    id: "registraduria",
+    searchableText: [
+      "Registraduría Nacional del Estado Civil",
+      "visor histórico de resultados electorales",
+      "resultados electorales, archivos CSV y ZIP",
+      "derechos de autor, términos de reutilización pendientes de revisión",
+      "sin datos importados ni redistribuidos",
+    ].join(" "),
+  },
+];
+
+function normalizeSearchText(value) {
+  return value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+}
+
+export function searchSources(query) {
+  const terms = normalizeSearchText(query).trim().split(/\s+/).filter(Boolean);
+
+  if (terms.length === 0) {
+    return sourceCatalog;
+  }
+
+  return sourceCatalog.filter((source) => {
+    const searchableText = normalizeSearchText(source.searchableText);
+    return terms.every((term) => searchableText.includes(term));
+  });
+}

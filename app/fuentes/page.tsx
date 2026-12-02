@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
+import { searchSources, sourceCatalog } from "./source-search.mjs";
 
 export const metadata: Metadata = {
   title: "Fuentes oficiales",
@@ -14,7 +16,11 @@ const divipoleApiUrl = "https://www.datos.gov.co/resource/mv2e-prx5.json";
 const ccBySaUrl = "https://creativecommons.org/licenses/by-sa/4.0/deed.es";
 const dataTermsUrl = "https://herramientas.datos.gov.co/terminos";
 
-export default function SourcesPage() {
+export default function SourcesPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ q?: string | string[] }>;
+}) {
   return (
     <main
       id="contenido-principal"
@@ -52,131 +58,218 @@ export default function SourcesPage() {
         </p>
       </header>
 
-      <section
-        aria-labelledby="divipole-title"
-        className="mt-8 max-w-3xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
+      <Suspense
+        fallback={
+          <p role="status" className="mt-8 max-w-3xl text-slate-700">
+            Cargando el directorio de fuentes.
+          </p>
+        }
       >
-        <p className="text-sm font-semibold uppercase tracking-wide text-emerald-800">
-          Conjunto oficial con licencia declarada
-        </p>
-        <h2
-          id="divipole-title"
-          className="mt-3 text-2xl font-semibold text-slate-950"
-        >
-          Divipole Elecciones Territoritoriales 2023 con georreferenciación
-        </h2>
-        <p className="mt-4 leading-7 text-slate-700">
-          Datos.gov.co atribuye este conjunto a la Registraduría Nacional del Estado
-          Civil y lo identifica como oficial. Describe puestos y lugares de votación
-          para las elecciones territoriales de 2023, con campos de departamento,
-          municipio, dirección y coordenadas; no contiene resultados de votación.
-        </p>
-        <p className="mt-4 leading-7 text-slate-700">
-          La ficha declara la licencia{" "}
-          <a className="underline" href={ccBySaUrl} target="_blank" rel="noreferrer">
-            Creative Commons Atribución/Reconocimiento-CompartirIgual 4.0 Internacional
-            <span className="sr-only"> (abre en una pestaña nueva)</span>
-          </a>
-          . Requiere atribuir la fuente, enlazar la licencia e indicar cambios; las
-          adaptaciones deben compartirse bajo la misma licencia o una compatible.
-          También se debe conservar la fecha de actualización indicada por el portal.
-        </p>
-        <p className="mt-4 leading-7 text-slate-700">
-          La API pública devolvió 12.922 filas en una consulta del 1 de diciembre de
-          2026. Una comprobación agregada encontró ocho filas con coordenadas fuera de
-          los rangos geográficos válidos. No se han importado ni publicado filas y no
-          se deben mostrar mapas con las coordenadas originales hasta validar su
-          calidad y revisar la privacidad de las direcciones.
-        </p>
-        <p className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
-          <a
-            className="font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900"
-            href={divipoleUrl}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Consultar ficha en Datos.gov.co
-            <span className="sr-only"> (abre en una pestaña nueva)</span>
-          </a>
-          <a
-            className="font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900"
-            href={divipoleApiUrl}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Ver endpoint JSON
-            <span className="sr-only"> (abre en una pestaña nueva)</span>
-          </a>
-          <a
-            className="font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900"
-            href={dataTermsUrl}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Términos del portal
-            <span className="sr-only"> (abre en una pestaña nueva)</span>
-          </a>
-        </p>
-        <p className="mt-6 border-t border-slate-200 pt-5 text-sm leading-6 text-slate-600">
-          Atribución de consulta: Portal de Datos Abiertos, “Divipole Elecciones
-          Territoritoriales 2023 con georreferenciación”, Registraduría Nacional del
-          Estado Civil,{" "}
-          <a className="underline" href={divipoleUrl}>
-            {divipoleUrl}
-          </a>
-          , licencia CC BY-SA 4.0, última actualización de datos indicada: 11 de
-          octubre de 2023; consultado el 1 de diciembre de 2026.
-        </p>
-      </section>
-
-      <section
-        aria-labelledby="registraduria-title"
-        className="mt-10 max-w-3xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
-      >
-        <p className="text-sm font-semibold uppercase tracking-wide text-emerald-800">
-          Fuente oficial identificada
-        </p>
-        <h2
-          id="registraduria-title"
-          className="mt-3 text-2xl font-semibold text-slate-950"
-        >
-          Registraduría Nacional del Estado Civil
-        </h2>
-        <p className="mt-4 leading-7 text-slate-700">
-          El visor histórico oficial describe archivos descargables de resultados
-          electorales, con formatos que incluyen ZIP y CSV según el proceso. La ficha
-          pública fue consultada el 1 de diciembre de 2026.
-        </p>
-        <p className="mt-4 leading-7 text-slate-700">
-          La página indica que su contenido está protegido por derechos de autor y exige
-          citar autor, título, sitio, URL y fecha de acceso. No se encontró una licencia
-          explícita que autorice en concreto la republicación de esos archivos, por lo
-          que esta aplicación no descarga ni redistribuye los datos.
-        </p>
-        <p className="mt-4 leading-7 text-slate-700">
-          Estado: fuente y descarga pública identificadas; reutilización de los archivos
-          pendiente de revisión de términos. No hay cifras electorales importadas aquí.
-        </p>
-        <p className="mt-6">
-          <a
-            className="font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900"
-            href={registraduriaUrl}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Consultar el visor histórico en Registraduría
-            <span className="sr-only"> (abre en una pestaña nueva)</span>
-          </a>
-        </p>
-        <p className="mt-6 border-t border-slate-200 pt-5 text-sm leading-6 text-slate-600">
-          Atribución de consulta: Registraduría Nacional del Estado Civil, “Visor
-          histórico de resultados electorales”, Observatorio Electoral,{" "}
-          <a className="underline" href={registraduriaUrl}>
-            {registraduriaUrl}
-          </a>
-          , consultado el 1 de diciembre de 2026.
-        </p>
-      </section>
+        <SourceDirectory searchParams={searchParams} />
+      </Suspense>
     </main>
+  );
+}
+
+async function SourceDirectory({
+  searchParams,
+}: {
+  searchParams: Promise<{ q?: string | string[] }>;
+}) {
+  const params = await searchParams;
+  const query = typeof params.q === "string" ? params.q.trim().slice(0, 120) : "";
+  const matchingSources = searchSources(query);
+  const matchingSourceIds = new Set(matchingSources.map((source) => source.id));
+
+  return (
+    <>
+      <form
+        action="/fuentes"
+        method="get"
+        role="search"
+        aria-label="Buscar en el directorio de fuentes"
+        className="mt-8 max-w-3xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+      >
+        <label
+          htmlFor="source-query"
+          className="block font-semibold text-slate-950"
+        >
+          Buscar por entidad, conjunto, formato, licencia o estado
+        </label>
+        <div className="mt-3 flex flex-wrap gap-3">
+          <input
+            id="source-query"
+            name="q"
+            type="search"
+            maxLength={120}
+            autoComplete="off"
+            defaultValue={query}
+            className="min-w-0 flex-1 rounded-lg border border-slate-300 px-3 py-2 text-slate-950"
+          />
+          <button
+            type="submit"
+            className="rounded-lg bg-blue-700 px-4 py-2 font-semibold text-white hover:bg-blue-900"
+          >
+            Buscar fuentes
+          </button>
+          {query && (
+            <Link
+              className="self-center font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900"
+              href="/fuentes"
+            >
+              Limpiar búsqueda
+            </Link>
+          )}
+        </div>
+        <p role="status" aria-live="polite" className="mt-4 text-sm text-slate-700">
+          {query
+            ? `Se encontraron ${matchingSources.length} de ${sourceCatalog.length} fuentes.`
+            : `Directorio de ${sourceCatalog.length} fuentes identificadas.`}
+        </p>
+        <p className="mt-2 text-sm leading-6 text-slate-600">
+          La búsqueda revisa solo las fichas documentadas; no consulta filas de datos
+          ni servicios externos.
+        </p>
+      </form>
+
+      {matchingSourceIds.has("divipole") && (
+        <section
+          aria-labelledby="divipole-title"
+          className="mt-8 max-w-3xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
+        >
+          <p className="text-sm font-semibold uppercase tracking-wide text-emerald-800">
+            Conjunto oficial con licencia declarada
+          </p>
+          <h2
+            id="divipole-title"
+            className="mt-3 text-2xl font-semibold text-slate-950"
+          >
+            Divipole Elecciones Territoritoriales 2023 con georreferenciación
+          </h2>
+          <p className="mt-4 leading-7 text-slate-700">
+            Datos.gov.co atribuye este conjunto a la Registraduría Nacional del Estado
+            Civil y lo identifica como oficial. Describe puestos y lugares de votación
+            para las elecciones territoriales de 2023, con campos de departamento,
+            municipio, dirección y coordenadas; no contiene resultados de votación.
+          </p>
+          <p className="mt-4 leading-7 text-slate-700">
+            La ficha declara la licencia{" "}
+            <a className="underline" href={ccBySaUrl} target="_blank" rel="noreferrer">
+              Creative Commons Atribución/Reconocimiento-CompartirIgual 4.0
+              Internacional
+              <span className="sr-only"> (abre en una pestaña nueva)</span>
+            </a>
+            . Requiere atribuir la fuente, enlazar la licencia e indicar cambios; las
+            adaptaciones deben compartirse bajo la misma licencia o una compatible.
+            También se debe conservar la fecha de actualización indicada por el portal.
+          </p>
+          <p className="mt-4 leading-7 text-slate-700">
+            La API pública devolvió 12.922 filas en una consulta del 1 de diciembre de
+            2026. Una comprobación agregada encontró ocho filas con coordenadas fuera de
+            los rangos geográficos válidos. No se han importado ni publicado filas y no
+            se deben mostrar mapas con las coordenadas originales hasta validar su
+            calidad y revisar la privacidad de las direcciones.
+          </p>
+          <p className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
+            <a
+              className="font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900"
+              href={divipoleUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Consultar ficha en Datos.gov.co
+              <span className="sr-only"> (abre en una pestaña nueva)</span>
+            </a>
+            <a
+              className="font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900"
+              href={divipoleApiUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Ver endpoint JSON
+              <span className="sr-only"> (abre en una pestaña nueva)</span>
+            </a>
+            <a
+              className="font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900"
+              href={dataTermsUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Términos del portal
+              <span className="sr-only"> (abre en una pestaña nueva)</span>
+            </a>
+          </p>
+          <p className="mt-6 border-t border-slate-200 pt-5 text-sm leading-6 text-slate-600">
+            Atribución de consulta: Portal de Datos Abiertos, “Divipole Elecciones
+            Territoritoriales 2023 con georreferenciación”, Registraduría Nacional del
+            Estado Civil,{" "}
+            <a className="underline" href={divipoleUrl}>
+              {divipoleUrl}
+            </a>
+            , licencia CC BY-SA 4.0, última actualización de datos indicada: 11 de
+            octubre de 2023; consultado el 1 de diciembre de 2026.
+          </p>
+        </section>
+      )}
+
+      {matchingSourceIds.has("registraduria") && (
+        <section
+          aria-labelledby="registraduria-title"
+          className="mt-10 max-w-3xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
+        >
+          <p className="text-sm font-semibold uppercase tracking-wide text-emerald-800">
+            Fuente oficial identificada
+          </p>
+          <h2
+            id="registraduria-title"
+            className="mt-3 text-2xl font-semibold text-slate-950"
+          >
+            Registraduría Nacional del Estado Civil
+          </h2>
+          <p className="mt-4 leading-7 text-slate-700">
+            El visor histórico oficial describe archivos descargables de resultados
+            electorales, con formatos que incluyen ZIP y CSV según el proceso. La ficha
+            pública fue consultada el 1 de diciembre de 2026.
+          </p>
+          <p className="mt-4 leading-7 text-slate-700">
+            La página indica que su contenido está protegido por derechos de autor y
+            exige citar autor, título, sitio, URL y fecha de acceso. No se encontró una
+            licencia explícita que autorice en concreto la republicación de esos
+            archivos, por lo que esta aplicación no descarga ni redistribuye los datos.
+          </p>
+          <p className="mt-4 leading-7 text-slate-700">
+            Estado: fuente y descarga pública identificadas; reutilización de los
+            archivos pendiente de revisión de términos. No hay cifras electorales
+            importadas aquí.
+          </p>
+          <p className="mt-6">
+            <a
+              className="font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900"
+              href={registraduriaUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Consultar el visor histórico en Registraduría
+              <span className="sr-only"> (abre en una pestaña nueva)</span>
+            </a>
+          </p>
+          <p className="mt-6 border-t border-slate-200 pt-5 text-sm leading-6 text-slate-600">
+            Atribución de consulta: Registraduría Nacional del Estado Civil, “Visor
+            histórico de resultados electorales”, Observatorio Electoral,{" "}
+            <a className="underline" href={registraduriaUrl}>
+              {registraduriaUrl}
+            </a>
+            , consultado el 1 de diciembre de 2026.
+          </p>
+        </section>
+      )}
+
+      {matchingSources.length === 0 && (
+        <p className="mt-8 max-w-3xl rounded-lg border border-slate-200 bg-white p-5 text-slate-700">
+          No hay fuentes que coincidan. Prueba con el nombre de una entidad, un formato
+          o una condición de reutilización.
+        </p>
+      )}
+    </>
   );
 }
