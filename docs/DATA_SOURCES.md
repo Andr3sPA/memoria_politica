@@ -71,7 +71,8 @@ Este documento registra únicamente fuentes identificadas. No certifica disponib
 - Acceso probado: el endpoint `https://www.datos.gov.co/resource/48i3-vuny.json` respondió JSON anónimamente a una consulta limitada. No se descargó ni publicó el conjunto completo.
 - Calidad: el esquema cambia por columnas y una fecha aparece repetida con identificadores similares. Falta fijar el esquema de sesión normalizado y revisar duplicados.
 - Privacidad: los valores incluyen excusas médicas, incapacidad y fuerza mayor. Estas razones no deben publicarse sin una revisión explícita. El normalizador local convierte estados a categorías generales (`asistio`, `no_asistio`, `excusa`, `no_reportado`) y descarta el texto original, pero no decide por sí solo que la ingestión sea aprobada.
-- Estado: no aprobado para ingestión ni publicación. Derechos están declarados, pero calidad y privacidad continúan bloqueadas; `npm run data:normalize-attendance` solo puede usarse localmente con snapshots para generar conteos sintéticos/normalizados sin guardar ni imprimir registros reales.
+- Estado: ingestión estática minimizada aprobada el 2026-12-02. Se descargaron 181 representantes públicos y se generaron 1.440 registros por sesiones disponibles, omitiendo una fila sin departamento. El archivo publicado contiene nombre público, partido, departamento, fecha y categorías generales; no contiene texto médico, resoluciones, incapacidades ni excusas detalladas.
+- Comando: `npm run data:import-attendance` verifica licencia/publicador/acceso público, normaliza el dataset y actualiza `data/published-attendance.mjs` y el manifiesto. No lee `.env`, no requiere Neon y no hace llamadas desde la web pública.
 
 ### Registraduría Nacional del Estado Civil
 

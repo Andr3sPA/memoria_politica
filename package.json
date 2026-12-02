@@ -17,6 +17,7 @@
     "data:check-source-metadata": "node scripts/check-source-metadata.mjs",
     "data:check-source-schema": "node scripts/check-source-schema.mjs",
     "data:normalize-attendance": "node scripts/normalize-plenary-attendance.mjs",
+    "data:import-attendance": "node scripts/import-plenary-attendance.mjs",
     "record:validate": "node scripts/political-record.mjs",
     "records:validate": "node scripts/political-record-batch.mjs"
   },

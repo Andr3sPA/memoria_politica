@@ -147,6 +147,18 @@ test("the public status page explains deployment and pending MVP work", async ()
   assert.doesNotMatch(status, /DATABASE_URL\s*=/);
 });
 
+test("the attendance route uses static minimised publication and source attribution", async () => {
+  const page = await readFile("app/asistencia/page.tsx", "utf8");
+  const layout = await readFile("app/layout.tsx", "utf8");
+  const publication = await readFile("data/published-attendance.mjs", "utf8");
+
+  assert.match(page, /publishedAttendance\.records/);
+  assert.match(page, /motivos médicos|texto médico|medic/i);
+  assert.match(page, /48i3-vuny/);
+  assert.match(layout, /href="\/asistencia"/);
+  assert.doesNotMatch(publication, /INCAPACIDAD|MEDICA|RESOLUCION|COMUNICADO|FUERZA MAYOR/i);
+});
+
 test("record search exposes an active-filter summary and reset link", async () => {
   const page = await readFile("app/consulta/page.tsx", "utf8");
   const summary = await readFile("app/consulta/filter-summary.mjs", "utf8");
