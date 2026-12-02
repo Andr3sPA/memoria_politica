@@ -61,6 +61,18 @@ Este documento registra únicamente fuentes identificadas. No certifica disponib
 - API: el endpoint JSON fue identificado como `https://www.datos.gov.co/resource/sjwx-dr6n.json`. No se consultaron ni importaron filas en esta revisión; no se debe publicar el conjunto hasta completar calidad, privacidad y aprobación de ingestión.
 - Manifiesto: `data/manifests/sjwx-dr6n.json` registra derechos declarados, calidad bloqueada, privacidad bloqueada e ingestión bloqueada. El validador no convierte esta fuente en aprobada.
 
+#### Candidato adicional: asistencia de Representantes a sesiones plenarias
+
+- Ficha: https://www.datos.gov.co/d/48i3-vuny
+- Identificador Socrata: `48i3-vuny`.
+- Entidad/atribución: Cámara de Representantes, Bogotá D.C. Procedencia oficial marcada por el catálogo.
+- Licencia declarada: CC BY-SA 4.0. La reutilización comercial requiere atribución, enlace a licencia e indicación de cambios; no se concluye aprobación de privacidad por la licencia.
+- Formato: tabla JSON/Socrata con una fila por representante y una columna por sesión. Las columnas incluyen nombre, partido, departamento y estados variables por fecha.
+- Acceso probado: el endpoint `https://www.datos.gov.co/resource/48i3-vuny.json` respondió JSON anónimamente a una consulta limitada. No se descargó ni publicó el conjunto completo.
+- Calidad: el esquema cambia por columnas y una fecha aparece repetida con identificadores similares. Falta fijar el esquema de sesión normalizado y revisar duplicados.
+- Privacidad: los valores incluyen excusas médicas, incapacidad y fuerza mayor. Estas razones no deben publicarse sin una revisión explícita. El normalizador local convierte estados a categorías generales (`asistio`, `no_asistio`, `excusa`, `no_reportado`) y descarta el texto original, pero no decide por sí solo que la ingestión sea aprobada.
+- Estado: no aprobado para ingestión ni publicación. Derechos están declarados, pero calidad y privacidad continúan bloqueadas; `npm run data:normalize-attendance` solo puede usarse localmente con snapshots para generar conteos sintéticos/normalizados sin guardar ni imprimir registros reales.
+
 ### Registraduría Nacional del Estado Civil
 
 - URL histórica: https://cedae.registraduria.gov.co/datos-para-la-democracia/resultados-electorales/explora-datos

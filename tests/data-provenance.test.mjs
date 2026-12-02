@@ -33,6 +33,21 @@ test("validates the senators directory as blocked without importing profiles", a
   assert.equal(result.ingestion.status, "blocked");
 });
 
+test("validates the representatives attendance source as blocked without importing rows", async () => {
+  const manifest = JSON.parse(
+    await readFile("data/manifests/48i3-vuny.json", "utf8"),
+  );
+  const result = validateDataManifest(manifest);
+
+  assert.equal(result.id, "48i3-vuny");
+  assert.equal(result.source.publisher, "Cámara de Representantes");
+  assert.equal(result.rights.status, "declared");
+  assert.equal(result.verification.qualityStatus, "blocked");
+  assert.equal(result.privacy.status, "blocked");
+  assert.equal(result.ingestion.imported, false);
+  assert.equal(result.ingestion.status, "blocked");
+});
+
 test("rejects unapproved or inconsistent ingestion state", () => {
   const manifest = JSON.parse(
     readFileSync("data/manifests/mv2e-prx5.json", "utf8"),
