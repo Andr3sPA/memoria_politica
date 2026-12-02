@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { publishedData } from "@/data/published-records.mjs";
-import { queryPoliticalRecords } from "@/scripts/political-record-query.mjs";
+import {
+  DEFAULT_QUERY_LIMIT,
+  MAX_QUERY_OFFSET,
+  queryPoliticalRecords,
+} from "@/scripts/political-record-query.mjs";
 
 export const metadata: Metadata = {
   title: "Consultar registros",
@@ -14,9 +18,11 @@ type SearchParams = Promise<{
   q?: string | string[];
   fromDate?: string | string[];
   throughDate?: string | string[];
+  page?: string | string[];
 }>;
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+const MAX_PAGE = Math.floor(MAX_QUERY_OFFSET / DEFAULT_QUERY_LIMIT) + 1;
 
 function isValidDate(value: string) {
   if (!DATE_PATTERN.test(value)) {
@@ -28,6 +34,29 @@ function isValidDate(value: string) {
 
 function getSingleValue(value: string | string[] | undefined) {
   return typeof value === "string" ? value : "";
+}
+
+function buildRecordsHref(
+  query: string,
+  fromDate: string,
+  throughDate: string,
+  page: number,
+) {
+  const params = new URLSearchParams();
+  if (query) {
+    params.set("q", query);
+  }
+  if (fromDate) {
+    params.set("fromDate", fromDate);
+  }
+  if (throughDate) {
+    params.set("throughDate", throughDate);
+  }
+  if (page > 1) {
+    params.set("page", String(page));
+  }
+  const search = params.toString();
+  return search ? `/consulta?${search}` : "/consulta";
 }
 
 export default function RecordsPage({
@@ -88,10 +117,19 @@ async function PublishedRecordSearch({ searchParams }: { searchParams: SearchPar
   const query = rawQuery.slice(0, 120);
   const fromDate = getSingleValue(params.fromDate);
   const throughDate = getSingleValue(params.throughDate);
+  const rawPage = getSingleValue(params.page);
+  const invalidPage =
+    rawPage !== "" &&
+    (!/^\d+$/.test(rawPage) ||
+      !Number.isSafeInteger(Number(rawPage)) ||
+      Number(rawPage) < 1 ||
+      Number(rawPage) > MAX_PAGE);
+  const page = rawPage === "" || invalidPage ? 1 : Number(rawPage);
   const repeatedParameter =
     Array.isArray(params.q) ||
     Array.isArray(params.fromDate) ||
-    Array.isArray(params.throughDate);
+    Array.isArray(params.throughDate) ||
+    Array.isArray(params.page);
   const invalidDate =
     (fromDate !== "" && !isValidDate(fromDate)) ||
     (throughDate !== "" && !isValidDate(throughDate));
@@ -105,6 +143,8 @@ async function PublishedRecordSearch({ searchParams }: { searchParams: SearchPar
         ? "Introduce fechas válidas en el formato AAAA-MM-DD."
         : reversedDateRange
           ? "La fecha inicial no puede ser posterior a la fecha final."
+          : invalidPage
+            ? `La página debe ser un entero entre 1 y ${MAX_PAGE}.`
           : undefined;
 
   return (
@@ -171,6 +211,7 @@ async function PublishedRecordSearch({ searchParams }: { searchParams: SearchPar
           query={query}
           fromDate={fromDate}
           throughDate={throughDate}
+          page={page}
         />
       )}
     </>
@@ -181,11 +222,14 @@ function PublishedResults({
   query,
   fromDate,
   throughDate,
+  page,
 }: {
   query: string;
   fromDate: string;
   throughDate: string;
+  page: number;
 }) {
+  const offset = (page - 1) * DEFAULT_QUERY_LIMIT;
   const result = queryPoliticalRecords(
     publishedData.records,
     publishedData.manifests,
@@ -193,8 +237,15 @@ function PublishedResults({
       q: query,
       ...(fromDate ? { fromDate } : {}),
       ...(throughDate ? { throughDate } : {}),
+      limit: DEFAULT_QUERY_LIMIT,
+      offset,
     },
   );
+  const totalPages = Math.ceil(result.total / result.limit);
+  const pageOutOfRange = page > 1 && offset >= result.total;
+  const lastAvailablePage = Math.max(1, Math.min(totalPages, MAX_PAGE));
+  const hasPreviousPage = page > 1;
+  const hasNextPage = page < MAX_PAGE && offset + result.limit < result.total;
 
   return (
     <section
@@ -203,15 +254,22 @@ function PublishedResults({
       className="mt-8 max-w-3xl"
     >
       <p role="status" className="text-sm text-slate-700">
-        {result.total === 1
-          ? "1 registro verificado."
-          : `${result.total} registros verificados.`}
+        {pageOutOfRange
+          ? `No hay registros en la página ${page}; hay ${result.total} registros en total.`
+          : result.total === 0
+            ? "0 registros verificados."
+            : `Mostrando ${offset + 1}–${Math.min(offset + result.items.length, result.total)} de ${result.total} registros verificados.`}
       </p>
       {result.items.length === 0 && publishedData.records.length === 0 ? (
         <p className="mt-4 rounded-2xl border border-amber-200 bg-amber-50 p-6 leading-7 text-slate-800">
           Todavía no hay registros aprobados disponibles para consulta. El conjunto
           candidato sigue pendiente de revisión de calidad y privacidad; no se muestran
           datos sin aprobar.
+        </p>
+      ) : pageOutOfRange ? (
+        <p className="mt-4 rounded-2xl border border-slate-200 bg-white p-6 leading-7 text-slate-700">
+          Esa página está fuera del rango de resultados. Vuelve a la última página
+          disponible para estos filtros.
         </p>
       ) : result.items.length === 0 ? (
         <p className="mt-4 rounded-2xl border border-slate-200 bg-white p-6 leading-7 text-slate-700">
@@ -268,6 +326,45 @@ function PublishedResults({
             );
           })}
         </ul>
+      )}
+      {result.total > 0 && (
+        <nav
+          aria-label="Paginación de resultados"
+          className="mt-6 flex flex-wrap items-center gap-4 text-sm"
+        >
+          {hasPreviousPage && (
+            <Link
+              className="font-semibold text-blue-700 underline underline-offset-4"
+              href={buildRecordsHref(
+                query,
+                fromDate,
+                throughDate,
+                pageOutOfRange ? lastAvailablePage : page - 1,
+              )}
+            >
+              {pageOutOfRange ? "Última página disponible" : "Anterior"}
+            </Link>
+          )}
+          {!pageOutOfRange && (
+            <span aria-current="page">
+              Página {page} de {totalPages}
+            </span>
+          )}
+          {hasNextPage && (
+            <Link
+              className="font-semibold text-blue-700 underline underline-offset-4"
+              href={buildRecordsHref(query, fromDate, throughDate, page + 1)}
+            >
+              Siguiente
+            </Link>
+          )}
+          {result.total > MAX_QUERY_OFFSET + result.limit && page === MAX_PAGE && (
+            <p className="basis-full text-slate-700">
+              Se alcanzó el límite de consulta; ajusta los filtros para acotar los
+              resultados.
+            </p>
+          )}
+        </nav>
       )}
     </section>
   );

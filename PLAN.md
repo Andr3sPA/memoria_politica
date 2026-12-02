@@ -82,7 +82,7 @@ Las fuentes, licencias individuales de conjuntos, enlaces, fechas de consulta y 
 - Implementar listado, búsqueda y detalle.
 - Permitir buscar en el directorio por metadatos de fuente; mantener explícito que no equivale a consultar registros políticos.
 - Añadir una lógica local de consulta con filtros y paginación acotada; exponerla públicamente solo cuando haya registros importados con manifiestos completados.
-- Publicar la ruta `/consulta` con búsqueda por texto y fechas, manteniendo un estado vacío hasta que haya registros autorizados con procedencia visible. (Implementado; el registro de publicaciones sigue vacío.)
+- Publicar la ruta `/consulta` con búsqueda por texto y fechas, paginación acotada y un estado vacío hasta que haya registros autorizados con procedencia visible. (Implementado; el registro de publicaciones sigue vacío.)
 - Mostrar siempre fuente y fecha.
 - Añadir pruebas de accesibilidad y navegación.
 - Mantener enlace de salto al contenido, objetivo enfocable y estilos visibles de foco.
@@ -159,8 +159,8 @@ Las fuentes, licencias individuales de conjuntos, enlaces, fechas de consulta y 
 
 - Inspección inicial: completa.
 - Investigación de fuentes: candidato oficial/licencia identificado; calidad, privacidad e integración: pendientes.
-- Interfaz pública `/consulta`: implementada con filtros locales, validación de parámetros y procedencia visible; no muestra registros hasta contar con publicaciones aprobadas.
-- Validación de la interfaz: `npm test` (35/35), lint, typecheck, build y `git diff --check` aprobados.
+- Interfaz pública `/consulta`: implementada con filtros locales, validación de parámetros, paginación acotada y procedencia visible; no muestra registros hasta contar con publicaciones aprobadas.
+- Validación de la interfaz y paginación: `npm test` (38/38), lint, typecheck, build y `git diff --check` aprobados.
 - Esqueleto: completo.
 - Variables de entorno: la web estática no requiere variables; la herramienta local opcional de Gemini requiere `GEMINI_API_KEY` y la confirmación `GEMINI_BILLING_MODE=free`.
 - `SOCRATA_APP_TOKEN`: opcional y no usado; la consulta probada del candidato `mv2e-prx5` no lo requiere.

@@ -27,6 +27,7 @@
 - El modelo de registro normalizado requiere id, tipo, título, fecha y una referencia al manifiesto y registro original; su validación solo procede después de aprobar derechos, calidad, privacidad e ingestión. El validador es una salvaguarda estructural, no importa datos, no verifica afirmaciones y no sustituye la revisión humana.
 - La lógica de consulta opera sobre registros ya normalizados en memoria, aplica filtros y límites explícitos y solo acepta manifiestos `completed` con `imported=true`. No crea una ruta pública, no conecta a una base de datos ni hace consultable el candidato actual mientras siga bloqueado.
 - La ruta pública de consulta solo lee `data/published-records.mjs`, que contiene registros y manifiestos expresamente publicados. El registro empieza vacío y congelado; el tipo asociado solo admite manifiestos con derechos, calidad, privacidad e ingestión aprobados. No se descargan ni muestran candidatos bloqueados, y la página conserva enlaces de procedencia en cada resultado.
+- La interfaz pública pagina los resultados locales en bloques de 20, conserva los filtros en los enlaces y limita el desplazamiento a 10.000 registros, consistente con la cota del helper. No hace consultas remotas y muestra cuándo se alcanza el límite.
 
 ## Primer candidato de datos
 

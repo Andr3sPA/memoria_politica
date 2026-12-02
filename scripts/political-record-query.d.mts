@@ -20,6 +20,9 @@ export interface PoliticalRecordQueryResult {
   items: ValidatedPublishedRecord[];
 }
 
+export const DEFAULT_QUERY_LIMIT: 20;
+export const MAX_QUERY_OFFSET: 10_000;
+
 export function queryPoliticalRecords(
   records: readonly PublishedRecord[],
   manifests: readonly PublishedManifest[],

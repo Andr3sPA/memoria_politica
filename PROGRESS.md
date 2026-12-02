@@ -6,12 +6,14 @@ Página de fuentes oficiales creada; la web permanece estática y no llama a Gem
 
 ## Completado
 
-- Se publicó la ruta `/consulta` con búsqueda y rango de fechas, alimentada solo por el registro local tipado de publicaciones aprobadas. El registro está vacío porque `mv2e-prx5` sigue bloqueado por calidad/privacidad; la página explica el estado sin inventar resultados y enlaza cada registro a su fuente si se aprueba su publicación. No se conectó una API ni base de datos a la ruta pública.
+- Se publicó la ruta `/consulta` con búsqueda, rango de fechas y paginación acotada, alimentada solo por el registro local tipado de publicaciones aprobadas. El registro está vacío porque `mv2e-prx5` sigue bloqueado por calidad/privacidad; la página explica el estado sin inventar resultados y enlaza cada registro a su fuente si se aprueba su publicación. No se conectó una API ni base de datos a la ruta pública.
 - Se añadió lógica local de consulta para registros normalizados, con búsqueda de texto sin distinguir tildes, filtro por tipo/rango de fechas y paginación acotada. Rechaza referencias sin manifiesto y manifiestos que no estén completados/importados. No contiene registros de producción.
 - Se definió un esquema validable para registros normalizados: identificador, tipo, título, fecha y referencia a fuente/manifiesto. El validador exige un manifiesto aprobado en derechos, calidad, privacidad e ingestión, y restringe las referencias HTTPS al dominio de esa fuente. El comando valida registros locales sin acceder a APIs ni publicar contenido; no se añadieron datos reales. La página de estado mantiene explícito que aún no hay registros importados y que no se debe desplegar todavía.
 - Validación de la interfaz pública de consulta: `npm test` (35/35), `npm run lint`, `npm run typecheck`, `npm run build` y `git diff --check` aprobados. El build genera `/consulta` con renderizado parcial y no requiere variables nuevas; `.env` no se leyó ni modificó.
 - Se añadió `npm run data:audit:coordinates`, una sola solicitud agregada al endpoint oficial para contar coordenadas fuera de rango. La verificación oficial del 2026-12-02 devolvió 8; la herramienta no descarga registros ni cambia la aprobación bloqueada de calidad/privacidad. No requiere credenciales.
 - Validación de la auditoría: `npm test` (38/38), lint, typecheck, build y `git diff --check` aprobados; la ejecución real del comando devolvió un conteo agregado de 8. `.env` no se leyó ni modificó.
+- La interfaz `/consulta` ahora expone la paginación ya disponible en la consulta local: 20 resultados por página, filtros preservados y tope de desplazamiento de 10.000; no genera peticiones externas ni agrega datos.
+- Validación de paginación: `npm test` (38/38), `npm run lint`, `npm run typecheck`, `npm run build` y `git diff --check` aprobados. Se conservan el estado vacío y el tope de consulta existente.
 
 - Inspección del repositorio vacío.
 - Verificación de Node.js disponible.
