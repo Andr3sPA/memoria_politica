@@ -110,6 +110,23 @@ test("rejects duplicated source records", async () => {
   );
 });
 
+test("rejects duplicated normalized record identifiers", async () => {
+  const manifest = await createCompletedManifest();
+  const records = [
+    createTestRecord(manifest, {
+      source: { manifestId: manifest.id, recordId: "source-row-1", url: manifest.source.apiUrl },
+    }),
+    createTestRecord(manifest, {
+      source: { manifestId: manifest.id, recordId: "source-row-2", url: manifest.source.apiUrl },
+    }),
+  ];
+
+  assert.throws(
+    () => queryPoliticalRecords(records, [manifest]),
+    /identificador normalizado sample-record aparece más de una vez/,
+  );
+});
+
 test("rejects missing manifests, invalid dates, reversed ranges, and unbounded pagination", async () => {
   const manifest = await createCompletedManifest();
   const record = createTestRecord(manifest);

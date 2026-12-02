@@ -94,6 +94,7 @@ export function queryPoliticalRecords(recordsValue, manifestsValue, filters = {}
   );
   const offset = validateBoundedInteger(filters.offset, "offset", 0, 0, MAX_QUERY_OFFSET);
 
+  const recordIds = new Set();
   const sourceRecordKeys = new Set();
   const validatedRecords = records.map((record) => {
     if (
@@ -118,6 +119,11 @@ export function queryPoliticalRecords(recordsValue, manifestsValue, filters = {}
       );
     }
     const validatedRecord = validatePoliticalRecord(record, manifest);
+    if (recordIds.has(validatedRecord.id)) {
+      throw new Error(`El identificador normalizado ${validatedRecord.id} aparece más de una vez.`);
+    }
+    recordIds.add(validatedRecord.id);
+
     const sourceRecordKey = `${validatedRecord.source.manifestId}\0${validatedRecord.source.recordId}`;
     if (sourceRecordKeys.has(sourceRecordKey)) {
       throw new Error(

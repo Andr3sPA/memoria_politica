@@ -56,6 +56,7 @@ Las fuentes, licencias individuales de conjuntos, enlaces, fechas de consulta y 
 
 - Definir esquemas para fuentes, registros políticos, periodos y referencias.
 - Mantener una lista explícita de campos permitidos en registros normalizados y sus referencias; rechazar atributos no revisados para evitar incorporar información personal por accidente.
+- Exigir que cada identificador normalizado sea único en el conjunto publicado antes de habilitar consulta.
 - Mantener un manifiesto JSON validado por código para fuente, derechos, calidad, privacidad y estado de ingestión.
 - Validar registros normalizados contra un manifiesto aprobado, con fecha, tipo y referencia al registro de origen.
 - Permitir estados `ready` o `completed` solo cuando derechos, calidad y privacidad estén aprobados; `completed` debe corresponder a datos importados.
