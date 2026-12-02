@@ -136,6 +136,8 @@ La huella solo identifica el contenido exacto del archivo local; no demuestra qu
 
 El validador de manifiestos acepta opcionalmente metadatos técnicos `snapshot.algorithm=sha256`, `snapshot.digest`, `snapshot.byteLength` y `snapshot.observedAt`. Comprueba el formato, un digest hexadecimal de 64 caracteres, un tamaño positivo de hasta 32 MiB y una fecha válida. Esto permite registrar una versión local sin aprobar procedencia, derechos, calidad, privacidad o ingestión.
 
+Para confirmar que un archivo local sigue siendo exactamente la versión registrada, `npm run data:verify-snapshot -- --input <snapshot-local> --manifest <manifiesto.json>` compara por streaming el SHA-256 y el tamaño. Rechaza metadatos ausentes, archivos `.env`, cambios de bytes y archivos demasiado grandes. No demuestra procedencia ni revisión humana y no cambia el estado de ingestión.
+
 ## Incertidumbres
 
 - El candidato `mv2e-prx5` tiene licencia declarada, pero no está aprobado para importación hasta verificar calidad de coordenadas y privacidad.
