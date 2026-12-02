@@ -12,7 +12,12 @@
     "ai:summary": "node scripts/summarize-evidence.mjs",
     "data:validate": "node scripts/data-provenance.mjs",
     "data:fingerprint": "node scripts/source-snapshot-fingerprint.mjs",
+    "data:verify-snapshot": "node scripts/verify-snapshot-manifest.mjs",
     "data:audit:coordinates": "node scripts/audit-coordinate-quality.mjs",
+    "data:check-source-metadata": "node scripts/check-source-metadata.mjs",
+    "data:check-source-schema": "node scripts/check-source-schema.mjs",
+    "data:normalize-attendance": "node scripts/normalize-plenary-attendance.mjs",
+    "data:import-attendance": "node scripts/import-plenary-attendance.mjs",
     "record:validate": "node scripts/political-record.mjs",
     "records:validate": "node scripts/political-record-batch.mjs"
   },

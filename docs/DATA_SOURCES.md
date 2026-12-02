@@ -27,7 +27,8 @@ Este documento registra únicamente fuentes identificadas. No certifica disponib
 - Revisión de metadatos oficiales el 2026-12-02: los campos declarados incluyen `direccion`, `latitud` y `longitud`. Los valores extremos almacenados en los metadatos de latitud/longitud están fuera de los límites geográficos, corroborando que se necesita resolver los valores anómalos antes de mapearlos. Esto no identifica los registros afectados ni aporta una regla autorizada para corregirlos o excluirlos.
 - API/quota: la documentación vigente de Socrata describe SODA v3 en `/api/v3/views/{id}/query.json` y exige autenticación de usuario o app token para consultas v3. El endpoint legado `/resource/{id}.json` de este conjunto sí respondió anónimamente. La documentación de app tokens indica que consultas simples anónimas pueden hacerse, pero comparten un umbral más bajo basado en IP y pueden recibir HTTP 429; los límites cambian y no se afirma una cuota fija. No se obtuvo token y no se debe cargar el endpoint por visita.
 - Control de calidad: una consulta agregada del 2026-12-02 encontró 8 filas donde latitud está fuera de [-90, 90] o longitud fuera de [-180, 180]. `npm run data:audit:coordinates` repite solo este conteo con una petición al endpoint oficial; la respuesta contiene el agregado, no filas. No publica datos, no verifica otros aspectos de calidad o privacidad y no cambia la aprobación del manifiesto. No publicar mapas ni usar coordenadas originales hasta identificar un tratamiento válido para esos registros; validar también puntos cero y plausibilidad geográfica.
-- Auditoría local opcional: `npm run data:audit:coordinates -- --input <snapshot-json-local>` lee un archivo JSON local de hasta 32 MiB y solo informa tamaño, SHA-256, fecha, filas totales y conteos agregados de coordenadas faltantes, malformadas o fuera de rango. No emite rutas, filas ni valores, no cambia el manifiesto y no importa datos. Úsese únicamente cuando la obtención y el tratamiento del snapshot estén autorizados. La huella no demuestra procedencia, y esta auditoría no revisa privacidad, no identifica filas, no decide cómo corregir coordenadas ni aprueba calidad o ingestión.
+- Comprobación de deriva: `npm run data:check-source-metadata` consulta el objeto de metadatos oficial de `mv2e-prx5` y exige que licencia, publicador y acceso público coincidan con la revisión registrada. No descarga registros, no reemplaza los términos vigentes ni revisa privacidad/calidad, y no cambia el manifiesto.
+- Guardia de esquema: `npm run data:check-source-schema -- --input <snapshot.json> --manifest <manifiesto.json>` requiere `sourceFields.allowed` y `sourceFields.required` explícitos. Rechaza campos desconocidos o requeridos faltantes, acepta JSON local de hasta 32 MiB y solo devuelve conteos. No infiere campos personales, no imprime valores/rutas ni aprueba el manifiesto actual.
 - Estado: candidato para la primera integración; solo se publicó su ficha y enlace, y existe una auditoría local de un único agregado. No se han importado ni redistribuido filas. Pendiente resolver calidad de coordenadas, revisar privacidad, establecer versión reproducible y atribuir transformaciones. No se configura `DATABASE_URL` ni otra credencial para el acceso probado.
 - Evidencia aún necesaria antes de aprobar: documentar para cada dirección/coordenada si la ubicación corresponde a un lugar público o privado y cuál es el fundamento para publicar esos datos; acordar con revisión responsable qué campos/filas excluir o cómo tratarlos cuando no haya base suficiente. También se requiere obtener una copia por un método autorizado, fijar esquema y versión, identificar los registros con coordenadas inválidas y aprobar una regla reproducible de corrección o exclusión, conservando trazabilidad. El portal no acredita esas decisiones para el proyecto.
 - Procedencia estructurada: `data/manifests/mv2e-prx5.json` registra fuente, licencia declarada, fecha de consulta, bloqueos de calidad y privacidad y el hecho de que no se importaron filas. Puede validarse localmente con `npm run data:validate -- --input data/manifests/mv2e-prx5.json`; este chequeo no demuestra que los datos sean seguros para importar.
@@ -50,6 +51,32 @@ Este documento registra únicamente fuentes identificadas. No certifica disponib
 - Uso actual: la web no las consume y no son necesarias para el sitio estático ni la consulta probada al portal; el comando Gemini usa otras variables para su modo local opcional.
 - Acción: mantener cualquier valor real en privado; no publicarlo en Git, Vercel ni chat. Solo incorporar estas variables a una integración después de confirmar el servicio y sus instrucciones oficiales.
 - Alternativa: la consulta al conjunto candidato `mv2e-prx5` respondió sin token; esas variables siguen sin estar vinculadas a la integración.
+
+#### Candidato adicional: Directorio de senadores de la República
+
+- Ficha: https://www.datos.gov.co/d/sjwx-dr6n
+- Identificador Socrata: `sjwx-dr6n`.
+- Entidad/atribución: Senado de la República. Procedencia oficial marcada por el catálogo.
+- Licencia declarada: CC BY-SA 4.0, con misma obligación de atribución, enlace, indicación de cambios y compartir adaptaciones bajo licencia compatible.
+- Cobertura observada en metadatos: directorio histórico del periodo 2018–2022; 106 registros declarados. Campos conocidos incluyen nombre, partido, periodo, género, departamento y ciudad de nacimiento, año de nacimiento, votos, comisiones, correo electrónico, teléfono, extensión, página web y redes sociales.
+- Estado: no aprobado para perfiles ni importación. Falta confirmar una versión actualizada y revisar por campo si datos personales, nacimiento, contacto y redes pueden publicarse o deben excluirse/anonymizarse. La licencia declarada no sustituye la revisión de privacidad.
+- API: el endpoint JSON fue identificado como `https://www.datos.gov.co/resource/sjwx-dr6n.json`. No se consultaron ni importaron filas en esta revisión; no se debe publicar el conjunto hasta completar calidad, privacidad y aprobación de ingestión.
+- Manifiesto: `data/manifests/sjwx-dr6n.json` registra derechos declarados, calidad bloqueada, privacidad bloqueada e ingestión bloqueada. El validador no convierte esta fuente en aprobada.
+
+#### Candidato adicional: asistencia de Representantes a sesiones plenarias
+
+- Ficha: https://www.datos.gov.co/d/48i3-vuny
+- Identificador Socrata: `48i3-vuny`.
+- Entidad/atribución: Cámara de Representantes, Bogotá D.C. Procedencia oficial marcada por el catálogo.
+- Licencia declarada: CC BY-SA 4.0. La reutilización comercial requiere atribución, enlace a licencia e indicación de cambios; no se concluye aprobación de privacidad por la licencia.
+- Formato: tabla JSON/Socrata con una fila por representante y una columna por sesión. Las columnas incluyen nombre, partido, departamento y estados variables por fecha.
+- Acceso probado: el endpoint `https://www.datos.gov.co/resource/48i3-vuny.json` respondió JSON anónimamente a una consulta limitada. No se descargó ni publicó el conjunto completo.
+- Calidad: el esquema cambia por columnas y una fecha aparece repetida con identificadores similares. Falta fijar el esquema de sesión normalizado y revisar duplicados.
+- Privacidad: los valores incluyen excusas médicas, incapacidad y fuerza mayor. Estas razones no deben publicarse sin una revisión explícita. El normalizador local convierte estados a categorías generales (`asistio`, `no_asistio`, `excusa`, `no_reportado`) y descarta el texto original, pero no decide por sí solo que la ingestión sea aprobada.
+- Estado: ingestión estática minimizada aprobada el 2026-12-02. Se descargaron 181 representantes públicos y se generaron 1.440 registros por sesiones disponibles, omitiendo una fila sin departamento. El archivo publicado contiene nombre público, partido, departamento, fecha y categorías generales; no contiene texto médico, resoluciones, incapacidades ni excusas detalladas.
+- Atribución y adaptación: `/asistencia` identifica a la Cámara de Representantes como fuente, enlaza el conjunto de Datos.gov.co y la licencia CC BY-SA 4.0, declara que la publicación es una adaptación minimizada e indica que debe compartirse bajo CC BY-SA 4.0 o una licencia compatible.
+- Comando: `npm run data:import-attendance` verifica licencia/publicador/acceso público, normaliza el dataset y actualiza `data/published-attendance.mjs` y el manifiesto. No lee `.env`, no requiere Neon y no hace llamadas desde la web pública.
+- Consulta: `/asistencia` permite filtrar por nombre, partido, departamento, estado y fecha; `/asistencia/[representative]/[date]` muestra el detalle estático del registro. No consulta la API por visita.
 
 ### Registraduría Nacional del Estado Civil
 
@@ -137,7 +164,9 @@ Este documento registra únicamente fuentes identificadas. No certifica disponib
 
 La huella solo identifica el contenido exacto del archivo local; no demuestra que provenga de una URL o entidad, que los derechos estén aprobados, ni que sus filas sean correctas o privadas. No usar el comando sobre archivos de entorno o credenciales. El comando no descarga ni importa el snapshot y no cambia el estado del manifiesto.
 
-La auditoría local de coordenadas también procesa solo archivos explícitos de hasta 32 MiB y no imprime contenido de registros. Sus conteos ayudan a revisar calidad, pero no establecen que un registro sea privado o público ni autorizan su publicación. No usarla como sustituto de la revisión humana o como mecanismo para cambiar el estado de un manifiesto.
+El validador de manifiestos acepta opcionalmente metadatos técnicos `snapshot.algorithm=sha256`, `snapshot.digest`, `snapshot.byteLength` y `snapshot.observedAt`. Comprueba el formato, un digest hexadecimal de 64 caracteres, un tamaño positivo de hasta 32 MiB y una fecha válida. Esto permite registrar una versión local sin aprobar procedencia, derechos, calidad, privacidad o ingestión.
+
+Para confirmar que un archivo local sigue siendo exactamente la versión registrada, `npm run data:verify-snapshot -- --input <snapshot-local> --manifest <manifiesto.json>` compara por streaming el SHA-256 y el tamaño. Rechaza metadatos ausentes, archivos `.env`, cambios de bytes y archivos demasiado grandes. No demuestra procedencia ni revisión humana y no cambia el estado de ingestión.
 
 ## Incertidumbres
 

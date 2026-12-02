@@ -47,6 +47,16 @@ test("the verified Divipole source cites its license and warns against unvalidat
   assert.match(page, /No se han importado ni publicado filas/);
 });
 
+test("the senators directory is documented as official but not approved for profiles", async () => {
+  const page = await readFile("app/fuentes/page.tsx", "utf8");
+
+  assert.match(page, /https:\/\/www\.datos\.gov\.co\/d\/sjwx-dr6n/);
+  assert.match(page, /https:\/\/www\.datos\.gov\.co\/resource\/sjwx-dr6n\.json/);
+  assert.match(page, /DIRECTORIO DE SENADORES DE LA REPUBLICA/);
+  assert.match(page, /privacidad no ha sido aprobada/);
+  assert.match(page, /No se han importado ni publicado perfiles/);
+});
+
 test("the source directory exposes its locally searchable metadata without querying data rows", async () => {
   const page = await readFile("app/fuentes/page.tsx", "utf8");
   const status = await readFile("app/estado/page.tsx", "utf8");
@@ -137,6 +147,58 @@ test("the public status page explains deployment and pending MVP work", async ()
   assert.doesNotMatch(status, /DATABASE_URL\s*=/);
 });
 
+test("the attendance route uses static minimised publication and source attribution", async () => {
+  const page = await readFile("app/asistencia/page.tsx", "utf8");
+  const layout = await readFile("app/layout.tsx", "utf8");
+  const publication = await readFile("data/published-attendance.mjs", "utf8");
+
+  assert.match(page, /publishedAttendance\.records/);
+  assert.match(page, /motivos médicos|texto médico|medic/i);
+  assert.match(page, /48i3-vuny/);
+  assert.match(page, /https:\/\/creativecommons\.org\/licenses\/by-sa\/4\.0\/deed\.es/);
+  assert.match(page, /adaptación[\s\S]*minimizada/);
+  assert.match(page, /compartir la adaptación[\s\S]*CC BY-SA 4\.0/);
+  assert.match(layout, /href="\/asistencia"/);
+  assert.doesNotMatch(publication, /INCAPACIDAD|MEDICA|RESOLUCION|COMUNICADO|FUERZA MAYOR/i);
+});
+
+test("attendance records have date and representative detail navigation", async () => {
+  const page = await readFile("app/asistencia/page.tsx", "utf8");
+  const detail = await readFile(
+    "app/asistencia/[representative]/[date]/page.tsx",
+    "utf8",
+  );
+
+  assert.match(page, /name="date"/);
+  assert.match(page, /Abrir detalle/);
+  assert.match(page, /slugifyRepresentative/);
+  assert.match(detail, /findAttendanceRecord/);
+  assert.match(detail, /notFound\(\)/);
+  assert.match(detail, /CC BY-SA 4\.0/);
+});
+
+test("record search exposes an active-filter summary and reset link", async () => {
+  const page = await readFile("app/consulta/page.tsx", "utf8");
+  const summary = await readFile("app/consulta/filter-summary.mjs", "utf8");
+
+  assert.match(page, /summarizeRecordFilters/);
+  assert.match(summary, /Filtros activos/);
+  assert.match(summary, /Sin filtros activos/);
+  assert.match(page, /Limpiar todos los filtros/);
+});
+
+test("the public profiles directory is honest and approval-only", async () => {
+  const page = await readFile("app/perfiles/page.tsx", "utf8");
+  const layout = await readFile("app/layout.tsx", "utf8");
+
+  assert.match(page, /Perfiles públicos/);
+  assert.match(page, /0 perfiles públicos aprobados|result\.total/);
+  assert.match(page, /Todavía no hay perfiles aprobados disponibles/);
+  assert.match(page, /no se muestran datos\s+simulados/);
+  assert.match(page, /publishedData\.records/);
+  assert.match(layout, /href="\/perfiles"/);
+});
+
 test("the public footer links to record search", async () => {
   const layout = await readFile("app/layout.tsx", "utf8");
   assert.match(layout, /href="\/consulta"[\s\S]*Consulta/);
@@ -163,6 +225,17 @@ test("the shared metadata is neutral and locale-specific", async () => {
   assert.match(layout, /card:\s*"summary"/);
   assert.match(layout, /robots:/);
   assert.doesNotMatch(layout, /metadataBase:/);
+});
+
+test("the record detail route uses approved published data and honest 404 behavior", async () => {
+  const detail = await readFile("app/consulta/[id]/page.tsx", "utf8");
+  const search = await readFile("app/consulta/page.tsx", "utf8");
+
+  assert.match(detail, /findPoliticalRecordById/);
+  assert.match(detail, /publishedData\.records/);
+  assert.match(detail, /notFound\(\)/);
+  assert.match(detail, /Consultar registro original/);
+  assert.match(search, /Abrir detalle/);
 });
 
 test("the public robots policy exposes all public routes", async () => {

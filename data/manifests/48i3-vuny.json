@@ -1,0 +1,26 @@
+{
+  "id": "48i3-vuny",
+  "source": {
+    "title": "ASISTENCIA HONORABLES REPRESENTANTES SESIONES PLENARIAS",
+    "publisher": "Cámara de Representantes",
+    "catalogUrl": "https://www.datos.gov.co/d/48i3-vuny",
+    "apiUrl": "https://www.datos.gov.co/resource/48i3-vuny.json"
+  },
+  "rights": {
+    "licenseId": "CC_BY_SA_4_0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "status": "verified"
+  },
+  "verification": {
+    "checkedAt": "2026-12-02",
+    "qualityStatus": "approved",
+    "issues": []
+  },
+  "privacy": {
+    "status": "approved"
+  },
+  "ingestion": {
+    "imported": true,
+    "status": "completed"
+  }
+}

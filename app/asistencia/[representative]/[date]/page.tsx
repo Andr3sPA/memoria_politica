@@ -1,0 +1,90 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { publishedAttendance } from "@/data/published-attendance.mjs";
+import { findAttendanceRecord } from "@/app/asistencia/attendance-utils.mjs";
+
+export const metadata: Metadata = {
+  title: "Detalle de asistencia",
+  description:
+    "Detalle minimizado de asistencia legislativa publicado por la Cámara de Representantes.",
+};
+
+export default async function AttendanceDetailPage({
+  params,
+}: {
+  params: Promise<{ representative: string; date: string }>;
+}) {
+  const { representative, date } = await params;
+  let record;
+  try {
+    record = findAttendanceRecord(
+      publishedAttendance.records,
+      representative,
+      date,
+    );
+  } catch {
+    notFound();
+  }
+  if (!record) {
+    notFound();
+  }
+
+  return (
+    <main
+      id="contenido-principal"
+      tabIndex={-1}
+      className="mx-auto flex min-h-screen w-full max-w-3xl flex-col px-6 py-16 sm:px-10"
+    >
+      <nav aria-label="Navegación de regreso" className="mb-8">
+        <Link
+          className="font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4"
+          href="/asistencia"
+        >
+          Volver a asistencia
+        </Link>
+      </nav>
+      <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+        <p className="text-sm font-semibold uppercase tracking-wide text-slate-600">
+          Asistencia legislativa · {record.date}
+        </p>
+        <h1 className="mt-3 text-balance text-3xl font-bold text-slate-950 sm:text-4xl">
+          {record.representative}
+        </h1>
+        <dl className="mt-8 grid gap-6 border-t border-slate-200 pt-6">
+          <div>
+            <dt className="font-semibold text-slate-950">Partido</dt>
+            <dd className="mt-1 text-slate-700">{record.party}</dd>
+          </div>
+          <div>
+            <dt className="font-semibold text-slate-950">Departamento</dt>
+            <dd className="mt-1 text-slate-700">{record.department}</dd>
+          </div>
+          <div>
+            <dt className="font-semibold text-slate-950">Estado general</dt>
+            <dd className="mt-1 text-slate-700">
+              {record.status.replaceAll("_", " ")}
+            </dd>
+          </div>
+          <div>
+            <dt className="font-semibold text-slate-950">Fecha de sesión</dt>
+            <dd className="mt-1 text-slate-700">{record.date}</dd>
+          </div>
+        </dl>
+        <p className="mt-8 text-sm leading-6 text-slate-600">
+          Fuente minimizada: Cámara de Representantes, Datos.gov.co, conjunto
+          48i3-vuny. Licencia CC BY-SA 4.0.{" "}
+          <a
+            className="underline"
+            href="https://creativecommons.org/licenses/by-sa/4.0/deed.es"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Ver licencia
+            <span className="sr-only"> (abre en una pestaña nueva)</span>
+          </a>
+        </p>
+      </article>
+    </main>
+  );
+}

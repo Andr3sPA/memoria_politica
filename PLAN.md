@@ -61,7 +61,8 @@ Las fuentes, licencias individuales de conjuntos, enlaces, fechas de consulta y 
 - Validar registros normalizados contra un manifiesto aprobado, con fecha, tipo y referencia al registro de origen.
 - Validar lotes locales completos de registros antes de cualquier persistencia, rechazando referencias o identificadores duplicados y sin emitir el contenido del lote.
 - Calcular una huella SHA-256 reproducible de snapshots locales para registrar su versión sin exponer filas; el fingerprint no aprueba derechos, calidad, privacidad ni ingestión.
-- Auditar snapshots JSON locales de coordenadas con límite de tamaño y salida agregada solamente; no usar esta auditoría como decisión de privacidad, procedencia o aprobación del manifiesto.
+- Registrar opcionalmente en el manifiesto la huella SHA-256, tamaño, fecha y algoritmo de un snapshot autorizado; su presencia es evidencia técnica y no modifica derechos, calidad, privacidad ni ingestión.
+- Verificar contra el manifiesto que un snapshot local conserva el digest SHA-256 y el tamaño registrados, sin imprimir filas ni rutas ni aprobar ingestión.
 - Permitir estados `ready` o `completed` solo cuando derechos, calidad y privacidad estén aprobados; `completed` debe corresponder a datos importados.
 - El manifiesto no reemplaza la revisión humana ni permite importar datos por sí solo.
 - Conectar Neon PostgreSQL con `DATABASE_URL` y aplicar migraciones/esquema.
@@ -71,9 +72,13 @@ Las fuentes, licencias individuales de conjuntos, enlaces, fechas de consulta y 
 ### Fase 3: Primera fuente real
 
 - Candidato identificado: conjunto oficial de puestos de votación territoriales 2023 de Registraduría en Datos.gov.co (`mv2e-prx5`), con licencia CC BY-SA 4.0 declarada.
-- Validar calidad de coordenadas, esquema completo y privacidad antes de importar. La auditoría agregada del 2026-12-02 encontró ocho filas con coordenadas fuera de rango; los metadatos oficiales muestran extremos inválidos, pero no identifican los registros ni autorizan cómo tratarlos.
+- Candidato identificado para perfiles: “DIRECTORIO DE SENADORES DE LA REPUBLICA” (`sjwx-dr6n`), atribuido al Senado y con licencia CC BY-SA 4.0 declarada. Sigue bloqueado: contiene datos personales e información de contacto que requieren revisión de privacidad, y su actualización de datos debe confirmarse antes de importar perfiles.
+- Primera integración real aprobada para actividad legislativa: asistencia de Representantes a sesiones plenarias (`48i3-vuny`), atribuido a la Cámara y con licencia CC BY-SA 4.0 declarada. El importador minimiza a nombre público, partido, departamento, fecha y estado general; excluye textos médicos/resoluciones y omite filas incompletas. Se importaron 1.440 registros estáticos sin Neon ni llamadas por visita.
+- Validar calidad de coordenadas, esquema completo y privacidad antes de importar; la auditoría agregada del 2026-12-02 volvió a encontrar ocho filas con coordenadas fuera de rango.
 - Incorporar un pipeline pequeño y reproducible.
-- Usar una auditoría agregada en línea o sobre un snapshot local autorizado para seguir faltantes, valores malformados y coordenadas fuera de rango sin publicar filas; esto no reemplaza la revisión registro por registro.
+- Usar una auditoría agregada local y acotada para seguir el conteo de coordenadas inválidas sin descargar filas; esto no reemplaza la revisión registro por registro.
+- Comprobar explícitamente con el catálogo que licencia declarada, publicador y acceso público no hayan cambiado antes de cualquier integración futura; esta comprobación no descarga filas ni aprueba privacidad o calidad.
+- Validar que los campos de un snapshot JSON estén incluidos en una lista revisada `sourceFields.allowed` y que los campos `required` existan en cada registro; rechazar campos nuevos sin emitir valores ni aprobar ingestión.
 - Mostrar únicamente datos comprobados.
 - No importar archivos del visor de Registraduría hasta confirmar condiciones de reutilización para el conjunto concreto.
 
@@ -88,6 +93,10 @@ Las fuentes, licencias individuales de conjuntos, enlaces, fechas de consulta y 
 - Permitir buscar en el directorio por metadatos de fuente; mantener explícito que no equivale a consultar registros políticos.
 - Añadir una lógica local de consulta con filtros y paginación acotada; exponerla públicamente solo cuando haya registros importados con manifiestos completados.
 - Publicar la ruta `/consulta` con búsqueda por texto, tipo y fechas, paginación acotada y un estado vacío hasta que haya registros autorizados con procedencia visible. El filtro por tipo solo ofrece valores derivados del registro publicado aprobado. (Implementado; el registro de publicaciones sigue vacío.)
+- Añadir una vista individual `/consulta/[id]` que encuentre el registro exclusivamente en publicaciones aprobadas y use 404 cuando no exista. Mostrar fuente, fecha, identificador de origen y enlace al registro original sin datos simulados ni llamadas externas.
+- Resumir los filtros activos de `/consulta` en texto accesible y ofrecer un enlace único para limpiar consulta, tipo, fechas y página.
+- Implementar `/perfiles` como directorio público vacío de perfiles aprobados, con búsqueda local, estado vacío y enlaces a consulta/fuentes; no crear datos simulados ni consumir APIs por visita.
+- Permitir filtrar `/asistencia` por fecha y abrir el detalle de una asistencia por representante y fecha usando exclusivamente los registros minimizados publicados.
 - Mostrar siempre fuente y fecha.
 - Añadir pruebas de accesibilidad y navegación.
 - Mantener enlace de salto al contenido, objetivo enfocable y estilos visibles de foco.
