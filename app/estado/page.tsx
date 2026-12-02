@@ -48,6 +48,7 @@ export default function StatusPage() {
           <ul className="mt-3 list-disc space-y-2 pl-5 leading-7 text-slate-700">
             <li>Páginas públicas de inicio, fuentes y metodología.</li>
             <li>Manifiestos de procedencia validados localmente.</li>
+            <li>Esquema de registros normalizados validado localmente; sin registros importados.</li>
             <li>Navegación accesible y página 404 personalizada.</li>
           </ul>
         </section>
@@ -64,7 +65,8 @@ export default function StatusPage() {
           </h2>
           <p className="mt-3 leading-7 text-slate-700">
             No se han integrado conjuntos de datos. Falta aprobar calidad y
-            privacidad, definir el esquema y completar la interfaz de consulta.
+            privacidad, importar registros autorizados y completar la interfaz de
+            consulta.
           </p>
         </section>
       </div>

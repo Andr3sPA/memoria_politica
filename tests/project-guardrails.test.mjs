@@ -93,6 +93,9 @@ test("the public status page explains deployment and pending MVP work", async ()
   assert.match(status, /id="contenido-principal"/);
   assert.match(status, /No desplegar todavía/);
   assert.match(status, /No se han integrado conjuntos de datos/);
+  assert.match(status, /Esquema de registros normalizados validado localmente/);
+  assert.match(status, /sin registros importados/);
+  assert.match(status, /importar registros autorizados/);
   assert.match(status, /No se modificó el archivo real[\s\S]*de variables de entorno/);
   assert.doesNotMatch(status, /DATABASE_URL\s*=/);
 });
