@@ -176,3 +176,28 @@ export function queryPoliticalRecords(recordsValue, manifestsValue, filters = {}
     items: matchingRecords.slice(offset, offset + limit),
   };
 }
+
+export function findPoliticalRecordById(recordsValue, manifestsValue, recordId) {
+  if (
+    typeof recordId !== "string" ||
+    !SLUG_PATTERN.test(recordId) ||
+    recordId.length > 80
+  ) {
+    throw new Error("recordId debe ser un identificador válido.");
+  }
+
+  for (let offset = 0; offset <= MAX_QUERY_OFFSET; offset += 50) {
+    const page = queryPoliticalRecords(recordsValue, manifestsValue, {
+      limit: 50,
+      offset,
+    });
+    const match = page.items.find((record) => record.id === recordId);
+    if (match) {
+      return match;
+    }
+    if (offset + page.limit >= page.total) {
+      return undefined;
+    }
+  }
+  return undefined;
+}

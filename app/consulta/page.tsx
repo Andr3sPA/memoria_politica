@@ -344,6 +344,12 @@ function PublishedResults({
                     origen: {record.source.recordId}.
                   </p>
                   <p className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+                    <Link
+                      className="font-semibold text-blue-700 underline underline-offset-4"
+                      href={`/consulta/${encodeURIComponent(record.id)}`}
+                    >
+                      Abrir detalle
+                    </Link>
                     <a
                       className="font-semibold text-blue-700 underline underline-offset-4"
                       href={record.source.url}
