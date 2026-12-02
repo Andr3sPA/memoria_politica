@@ -127,10 +127,12 @@ Este documento registra únicamente fuentes identificadas. No certifica disponib
 1. Registrar fuente primaria y URL exacta.
 2. Registrar entidad responsable y fecha.
 3. Revisar licencia o términos específicos.
-4. Conservar archivo original o método reproducible de descarga.
+4. Después de aprobar su obtención y tratamiento, conservar el archivo original o método reproducible de descarga; `npm run data:fingerprint -- --input <snapshot-local>` puede registrar SHA-256 y tamaño en bytes sin imprimir las filas.
 5. Registrar transformaciones y validaciones.
 6. Marcar incertidumbre o calidad desconocida.
 7. No presentar preconteos como resultados jurídicamente válidos.
+
+La huella solo identifica el contenido exacto del archivo local; no demuestra que provenga de una URL o entidad, que los derechos estén aprobados, ni que sus filas sean correctas o privadas. No usar el comando sobre archivos de entorno o credenciales. El comando no descarga ni importa el snapshot y no cambia el estado del manifiesto.
 
 ## Incertidumbres
 

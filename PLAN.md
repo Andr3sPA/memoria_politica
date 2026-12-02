@@ -60,6 +60,7 @@ Las fuentes, licencias individuales de conjuntos, enlaces, fechas de consulta y 
 - Mantener un manifiesto JSON validado por código para fuente, derechos, calidad, privacidad y estado de ingestión.
 - Validar registros normalizados contra un manifiesto aprobado, con fecha, tipo y referencia al registro de origen.
 - Validar lotes locales completos de registros antes de cualquier persistencia, rechazando referencias o identificadores duplicados y sin emitir el contenido del lote.
+- Calcular una huella SHA-256 reproducible de snapshots locales para registrar su versión sin exponer filas; el fingerprint no aprueba derechos, calidad, privacidad ni ingestión.
 - Permitir estados `ready` o `completed` solo cuando derechos, calidad y privacidad estén aprobados; `completed` debe corresponder a datos importados.
 - El manifiesto no reemplaza la revisión humana ni permite importar datos por sí solo.
 - Conectar Neon PostgreSQL con `DATABASE_URL` y aplicar migraciones/esquema.
