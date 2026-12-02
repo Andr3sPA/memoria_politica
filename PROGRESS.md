@@ -22,6 +22,7 @@ Página de fuentes oficiales creada; la web permanece estática y no llama a Gem
 - Se añadió `npm run data:fingerprint` para calcular por streaming una huella SHA-256 y tamaño de un snapshot local, devolviendo solo el digest; rechaza archivos `.env` y no acredita fuente/licencia/calidad ni habilita ingestión. `npm test` pasa 48/48; `git diff --check`, chequeos de sintaxis de Node y parseo de `package.json` pasan. Lint/typecheck/build no pudieron ejecutarse: fallan con `eslint`, `tsc` y `next` no reconocidos, respectivamente; no se inició otra instalación de dependencias.
 - Se amplió el validador de manifiestos con metadatos opcionales de snapshot (algoritmo SHA-256, digest, tamaño máximo de 32 MiB y fecha) sin importar filas ni modificar aprobaciones. Esta validación no prueba procedencia ni aprueba privacidad/calidad/derechos.
 - Se añadió el chequeo local `npm run data:verify-snapshot` para comparar por streaming un snapshot con digest/tamaño registrados en su manifiesto. Rechaza cambios, metadatos ausentes y archivos `.env`, sin imprimir filas ni rutas ni aprobar ingestión.
+- Se añadió `npm run data:check-source-metadata` para detectar cambios de licencia, publicador o acceso público en los metadatos oficiales de `mv2e-prx5` sin descargar filas ni aprobar derechos, calidad, privacidad o ingestión.
 
 - Inspección del repositorio vacío.
 - Verificación de Node.js disponible.
