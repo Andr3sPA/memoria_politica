@@ -1,0 +1,29 @@
+{
+  "id": "sjwx-dr6n",
+  "source": {
+    "title": "DIRECTORIO DE SENADORES DE LA REPUBLICA",
+    "publisher": "Senado de la República",
+    "catalogUrl": "https://www.datos.gov.co/d/sjwx-dr6n",
+    "apiUrl": "https://www.datos.gov.co/resource/sjwx-dr6n.json"
+  },
+  "rights": {
+    "licenseId": "CC_BY_SA_4_0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "status": "declared"
+  },
+  "verification": {
+    "checkedAt": "2026-12-02",
+    "qualityStatus": "blocked",
+    "issues": [
+      "La actualización de datos declarada corresponde al 2021-07-14 y no se verificó una versión parlamentaria más reciente.",
+      "No se aprobó un tratamiento reproducible de votos, periodos y campos históricos."
+    ]
+  },
+  "privacy": {
+    "status": "blocked"
+  },
+  "ingestion": {
+    "imported": false,
+    "status": "blocked"
+  }
+}

@@ -50,6 +50,17 @@ Este documento registra únicamente fuentes identificadas. No certifica disponib
 - Acción: mantener cualquier valor real en privado; no publicarlo en Git, Vercel ni chat. Solo incorporar estas variables a una integración después de confirmar el servicio y sus instrucciones oficiales.
 - Alternativa: la consulta al conjunto candidato `mv2e-prx5` respondió sin token; esas variables siguen sin estar vinculadas a la integración.
 
+#### Candidato adicional: Directorio de senadores de la República
+
+- Ficha: https://www.datos.gov.co/d/sjwx-dr6n
+- Identificador Socrata: `sjwx-dr6n`.
+- Entidad/atribución: Senado de la República. Procedencia oficial marcada por el catálogo.
+- Licencia declarada: CC BY-SA 4.0, con misma obligación de atribución, enlace, indicación de cambios y compartir adaptaciones bajo licencia compatible.
+- Cobertura observada en metadatos: directorio histórico del periodo 2018–2022; 106 registros declarados. Campos conocidos incluyen nombre, partido, periodo, género, departamento y ciudad de nacimiento, año de nacimiento, votos, comisiones, correo electrónico, teléfono, extensión, página web y redes sociales.
+- Estado: no aprobado para perfiles ni importación. Falta confirmar una versión actualizada y revisar por campo si datos personales, nacimiento, contacto y redes pueden publicarse o deben excluirse/anonymizarse. La licencia declarada no sustituye la revisión de privacidad.
+- API: el endpoint JSON fue identificado como `https://www.datos.gov.co/resource/sjwx-dr6n.json`. No se consultaron ni importaron filas en esta revisión; no se debe publicar el conjunto hasta completar calidad, privacidad y aprobación de ingestión.
+- Manifiesto: `data/manifests/sjwx-dr6n.json` registra derechos declarados, calidad bloqueada, privacidad bloqueada e ingestión bloqueada. El validador no convierte esta fuente en aprobada.
+
 ### Registraduría Nacional del Estado Civil
 
 - URL histórica: https://cedae.registraduria.gov.co/datos-para-la-democracia/resultados-electorales/explora-datos

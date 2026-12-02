@@ -39,6 +39,7 @@
 ## Primer candidato de datos
 
 - Se documenta `mv2e-prx5`, “Divipole Elecciones Territoritoriales 2023 con georreferenciación”, atribuido por Datos.gov.co a Registraduría y marcado como oficial. La ficha declara CC BY-SA 4.0; al reutilizarla se debe atribuir, enlazar la licencia, indicar cambios y compartir adaptaciones bajo la misma licencia o una compatible.
+- Se registra `sjwx-dr6n`, “DIRECTORIO DE SENADORES DE LA REPUBLICA”, atribuido al Senado de la República y marcado como oficial. El catálogo declara CC BY-SA 4.0, pero el manifiesto permanece bloqueado porque el conjunto incluye datos personales y de contacto, su calidad/actualidad no está aprobada y no existe una allowlist de publicación humana y legalmente revisada.
 - El conjunto describe ubicaciones de votación de 2023, no resultados. El endpoint JSON público respondió sin autenticación a la consulta agregada del 2026-12-02; no se añade token ni clave.
 - No importar/mapear todavía: la API devolvió ocho filas con alguna coordenada fuera de los rangos geográficos válidos. Hay direcciones de instalaciones públicas y privadas y no se ha completado una revisión registro por registro de privacidad ni calidad.
 - La herramienta local `npm run data:audit:coordinates` consulta una vez el endpoint oficial con una agregación fija de coordenadas fuera de rango. Solo devuelve el ID de la fuente, fecha de consulta y conteo; no descarga ni revela filas, no modifica el manifiesto y no equivale a aprobación de calidad o privacidad.

@@ -24,6 +24,7 @@ Página de fuentes oficiales creada; la web permanece estática y no llama a Gem
 - Se añadió el chequeo local `npm run data:verify-snapshot` para comparar por streaming un snapshot con digest/tamaño registrados en su manifiesto. Rechaza cambios, metadatos ausentes y archivos `.env`, sin imprimir filas ni rutas ni aprobar ingestión.
 - Se añadió `npm run data:check-source-metadata` para detectar cambios de licencia, publicador o acceso público en los metadatos oficiales de `mv2e-prx5` sin descargar filas ni aprobar derechos, calidad, privacidad o ingestión.
 - Se añadió `npm run data:check-source-schema` para exigir una allowlist fuente explícita y campos requeridos antes de aceptar snapshots JSON. Rechaza campos desconocidos/faltantes sin imprimir valores ni aprobar el manifiesto actual.
+- Se añadió el candidato oficial de perfiles `sjwx-dr6n` al directorio de procedencia y como manifiesto bloqueado. El catálogo atribuye el conjunto al Senado, declara CC BY-SA 4.0 y contiene 106 registros en metadatos históricos con nombres, partidos, comisiones y datos personales/contacto. No se importaron ni publicaron perfiles; calidad, privacidad e ingestión siguen bloqueadas.
 
 - Inspección del repositorio vacío.
 - Verificación de Node.js disponible.

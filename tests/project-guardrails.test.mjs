@@ -47,6 +47,16 @@ test("the verified Divipole source cites its license and warns against unvalidat
   assert.match(page, /No se han importado ni publicado filas/);
 });
 
+test("the senators directory is documented as official but not approved for profiles", async () => {
+  const page = await readFile("app/fuentes/page.tsx", "utf8");
+
+  assert.match(page, /https:\/\/www\.datos\.gov\.co\/d\/sjwx-dr6n/);
+  assert.match(page, /https:\/\/www\.datos\.gov\.co\/resource\/sjwx-dr6n\.json/);
+  assert.match(page, /DIRECTORIO DE SENADORES DE LA REPUBLICA/);
+  assert.match(page, /privacidad no ha sido aprobada/);
+  assert.match(page, /No se han importado ni publicado perfiles/);
+});
+
 test("the source directory exposes its locally searchable metadata without querying data rows", async () => {
   const page = await readFile("app/fuentes/page.tsx", "utf8");
   const status = await readFile("app/estado/page.tsx", "utf8");
