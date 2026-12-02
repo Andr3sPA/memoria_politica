@@ -81,6 +81,7 @@ Las fuentes, licencias individuales de conjuntos, enlaces, fechas de consulta y 
 - Implementar listado, búsqueda y detalle.
 - Permitir buscar en el directorio por metadatos de fuente; mantener explícito que no equivale a consultar registros políticos.
 - Añadir una lógica local de consulta con filtros y paginación acotada; exponerla públicamente solo cuando haya registros importados con manifiestos completados.
+- Publicar la ruta `/consulta` con búsqueda por texto y fechas, manteniendo un estado vacío hasta que haya registros autorizados con procedencia visible. (Implementado; el registro de publicaciones sigue vacío.)
 - Mostrar siempre fuente y fecha.
 - Añadir pruebas de accesibilidad y navegación.
 - Mantener enlace de salto al contenido, objetivo enfocable y estilos visibles de foco.
@@ -157,6 +158,8 @@ Las fuentes, licencias individuales de conjuntos, enlaces, fechas de consulta y 
 
 - Inspección inicial: completa.
 - Investigación de fuentes: candidato oficial/licencia identificado; calidad, privacidad e integración: pendientes.
+- Interfaz pública `/consulta`: implementada con filtros locales, validación de parámetros y procedencia visible; no muestra registros hasta contar con publicaciones aprobadas.
+- Validación de la interfaz: `npm test` (35/35), lint, typecheck, build y `git diff --check` aprobados.
 - Esqueleto: completo.
 - Variables de entorno: la web estática no requiere variables; la herramienta local opcional de Gemini requiere `GEMINI_API_KEY` y la confirmación `GEMINI_BILLING_MODE=free`.
 - `SOCRATA_APP_TOKEN`: opcional y no usado; la consulta probada del candidato `mv2e-prx5` no lo requiere.
@@ -164,4 +167,6 @@ Las fuentes, licencias individuales de conjuntos, enlaces, fechas de consulta y 
 - `DATOS_GOV_CLAVE_ID` y `DATOS_GOV_CLAVE_SECRETA`: documentadas como no consumidas; el servicio correspondiente no está verificado.
 - Gemini: herramienta local en preparación; requiere `GEMINI_API_KEY` y confirmación manual `GEMINI_BILLING_MODE=free`, pero el candidato de datos no está aprobado para ingestión y no hay fragmentos reales aprobados para procesar.
 - No habilitar Gemini en el sitio público: los términos del servicio restringen API Clients dirigidos a menores o probablemente accesibles por ellos.
+- `.env`: no se leyó ni modificó para implementar la consulta pública; no hay variables nuevas requeridas.
+- Despliegue: no desplegar todavía; faltan registros autorizados, ingestión e integración de almacenamiento/consulta con datos reales.
 - Pruebas y build: completos y aprobados.

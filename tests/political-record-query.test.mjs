@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { queryPoliticalRecords } from "../scripts/political-record-query.mjs";
+import { publishedData } from "../data/published-records.mjs";
 
 async function createCompletedManifest() {
   const manifest = JSON.parse(await readFile("data/manifests/mv2e-prx5.json", "utf8"));
@@ -88,6 +89,14 @@ test("refuses records without a completed imported manifest", async () => {
   assert.throws(
     () => queryPoliticalRecords([createTestRecord(manifest)], [pendingManifest]),
     /solo admite registros de manifiestos completed e imported/,
+  );
+});
+
+test("an empty published dataset produces a valid empty result", async () => {
+  assert.deepEqual(publishedData, { manifests: [], records: [] });
+  assert.deepEqual(
+    queryPoliticalRecords(publishedData.records, publishedData.manifests),
+    { total: 0, limit: 20, offset: 0, items: [] },
   );
 });
 

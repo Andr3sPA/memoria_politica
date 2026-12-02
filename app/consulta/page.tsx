@@ -1,0 +1,274 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Suspense } from "react";
+import { publishedData } from "@/data/published-records.mjs";
+import { queryPoliticalRecords } from "@/scripts/political-record-query.mjs";
+
+export const metadata: Metadata = {
+  title: "Consultar registros",
+  description:
+    "Consulta registros políticos publicados únicamente después de verificar fuente, derechos, calidad y privacidad.",
+};
+
+type SearchParams = Promise<{
+  q?: string | string[];
+  fromDate?: string | string[];
+  throughDate?: string | string[];
+}>;
+
+const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+
+function isValidDate(value: string) {
+  if (!DATE_PATTERN.test(value)) {
+    return false;
+  }
+  const parsed = new Date(`${value}T00:00:00.000Z`);
+  return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
+}
+
+function getSingleValue(value: string | string[] | undefined) {
+  return typeof value === "string" ? value : "";
+}
+
+export default function RecordsPage({
+  searchParams,
+}: {
+  searchParams: SearchParams;
+}) {
+  return (
+    <main
+      id="contenido-principal"
+      tabIndex={-1}
+      className="mx-auto flex min-h-screen w-full max-w-5xl flex-col px-6 py-16 sm:px-10"
+    >
+      <header className="max-w-3xl">
+        <p className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-blue-700">
+          Consulta pública
+        </p>
+        <h1 className="text-balance text-4xl font-bold tracking-tight text-slate-950 sm:text-5xl">
+          Registros políticos
+        </h1>
+        <p className="mt-6 text-lg leading-8 text-slate-700">
+          Busca solo registros cuya fuente, derechos, calidad y privacidad hayan sido
+          aprobados. Cada resultado muestra su procedencia.
+        </p>
+      </header>
+
+      <Suspense
+        fallback={
+          <p role="status" className="mt-8 max-w-3xl text-slate-700">
+            Preparando la consulta.
+          </p>
+        }
+      >
+        <PublishedRecordSearch searchParams={searchParams} />
+      </Suspense>
+
+      <nav aria-label="Páginas relacionadas" className="mt-8 flex flex-wrap gap-x-6 gap-y-3">
+        <Link
+          className="font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900"
+          href="/fuentes"
+        >
+          Revisar el directorio de fuentes
+        </Link>
+        <Link
+          className="font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900"
+          href="/estado"
+        >
+          Consultar el estado del proyecto
+        </Link>
+      </nav>
+    </main>
+  );
+}
+
+async function PublishedRecordSearch({ searchParams }: { searchParams: SearchParams }) {
+  const params = await searchParams;
+  const rawQuery = getSingleValue(params.q).trim();
+  const query = rawQuery.slice(0, 120);
+  const fromDate = getSingleValue(params.fromDate);
+  const throughDate = getSingleValue(params.throughDate);
+  const repeatedParameter =
+    Array.isArray(params.q) ||
+    Array.isArray(params.fromDate) ||
+    Array.isArray(params.throughDate);
+  const invalidDate =
+    (fromDate !== "" && !isValidDate(fromDate)) ||
+    (throughDate !== "" && !isValidDate(throughDate));
+  const reversedDateRange =
+    !invalidDate && fromDate !== "" && throughDate !== "" && fromDate > throughDate;
+  const filterError = repeatedParameter
+    ? "Usa un solo valor para cada filtro."
+    : rawQuery.length > 120
+      ? "La búsqueda admite hasta 120 caracteres."
+      : invalidDate
+        ? "Introduce fechas válidas en el formato AAAA-MM-DD."
+        : reversedDateRange
+          ? "La fecha inicial no puede ser posterior a la fecha final."
+          : undefined;
+
+  return (
+    <>
+      <form
+        action="/consulta"
+        method="get"
+        role="search"
+        aria-label="Buscar registros políticos"
+        className="mt-8 max-w-3xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+      >
+        <label htmlFor="record-query" className="block font-semibold text-slate-950">
+          Palabras clave
+        </label>
+        <input
+          id="record-query"
+          name="q"
+          type="search"
+          maxLength={120}
+          autoComplete="off"
+          defaultValue={query}
+          className="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-950"
+        />
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <div>
+            <label htmlFor="record-from-date" className="block font-semibold text-slate-950">
+              Desde
+            </label>
+            <input
+              id="record-from-date"
+              name="fromDate"
+              type="date"
+              defaultValue={fromDate}
+              className="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-950"
+            />
+          </div>
+          <div>
+            <label htmlFor="record-through-date" className="block font-semibold text-slate-950">
+              Hasta
+            </label>
+            <input
+              id="record-through-date"
+              name="throughDate"
+              type="date"
+              defaultValue={throughDate}
+              className="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-950"
+            />
+          </div>
+        </div>
+        <button
+          type="submit"
+          className="mt-4 rounded-lg bg-blue-700 px-4 py-2 font-semibold text-white hover:bg-blue-900"
+        >
+          Buscar registros
+        </button>
+      </form>
+
+      {filterError ? (
+        <p role="alert" className="mt-6 max-w-3xl rounded-lg border border-amber-300 bg-amber-50 p-4 text-slate-800">
+          {filterError}
+        </p>
+      ) : (
+        <PublishedResults
+          query={query}
+          fromDate={fromDate}
+          throughDate={throughDate}
+        />
+      )}
+    </>
+  );
+}
+
+function PublishedResults({
+  query,
+  fromDate,
+  throughDate,
+}: {
+  query: string;
+  fromDate: string;
+  throughDate: string;
+}) {
+  const result = queryPoliticalRecords(
+    publishedData.records,
+    publishedData.manifests,
+    {
+      q: query,
+      ...(fromDate ? { fromDate } : {}),
+      ...(throughDate ? { throughDate } : {}),
+    },
+  );
+
+  return (
+    <section
+      aria-label="Resultados de la consulta"
+      aria-live="polite"
+      className="mt-8 max-w-3xl"
+    >
+      <p role="status" className="text-sm text-slate-700">
+        {result.total === 1
+          ? "1 registro verificado."
+          : `${result.total} registros verificados.`}
+      </p>
+      {result.items.length === 0 && publishedData.records.length === 0 ? (
+        <p className="mt-4 rounded-2xl border border-amber-200 bg-amber-50 p-6 leading-7 text-slate-800">
+          Todavía no hay registros aprobados disponibles para consulta. El conjunto
+          candidato sigue pendiente de revisión de calidad y privacidad; no se muestran
+          datos sin aprobar.
+        </p>
+      ) : result.items.length === 0 ? (
+        <p className="mt-4 rounded-2xl border border-slate-200 bg-white p-6 leading-7 text-slate-700">
+          No hay registros aprobados que coincidan con estos filtros. Puedes modificar
+          la búsqueda o revisar el directorio de fuentes.
+        </p>
+      ) : (
+        <ul className="mt-4 space-y-4">
+          {result.items.map((record) => {
+            const manifest = publishedData.manifests.find(
+              (entry) => entry.id === record.source.manifestId,
+            );
+            if (!manifest) {
+              throw new Error(
+                `No se encontró el manifiesto ${record.source.manifestId} para mostrar su procedencia.`,
+              );
+            }
+
+            return (
+              <li
+                key={`${record.source.manifestId}:${record.source.recordId}`}
+                className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+              >
+                <article>
+                  <p className="text-sm font-semibold uppercase tracking-wide text-slate-600">
+                    {record.type} · {record.date}
+                  </p>
+                  <h2 className="mt-2 text-xl font-semibold text-slate-950">
+                    {record.title}
+                  </h2>
+                  <p className="mt-4 text-sm leading-6 text-slate-700">
+                    Fuente: {manifest.source.publisher}, “{manifest.source.title}”.
+                    Consulta verificada el {record.source.checkedAt}. Registro de
+                    origen: {record.source.recordId}.
+                  </p>
+                  <p className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+                    <a
+                      className="font-semibold text-blue-700 underline underline-offset-4"
+                      href={record.source.url}
+                      rel="noreferrer"
+                    >
+                      Consultar registro original
+                    </a>
+                    <a
+                      className="font-semibold text-blue-700 underline underline-offset-4"
+                      href={manifest.source.catalogUrl}
+                      rel="noreferrer"
+                    >
+                      Ficha de la fuente y licencia
+                    </a>
+                  </p>
+                </article>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </section>
+  );
+}
