@@ -3,9 +3,9 @@ import { validatePoliticalRecord } from "./political-record.mjs";
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const SLUG_PATTERN = /^[a-z0-9][a-z0-9._-]*$/;
-const DEFAULT_LIMIT = 20;
+export const DEFAULT_QUERY_LIMIT = 20;
 const MAX_LIMIT = 50;
-const MAX_OFFSET = 10_000;
+export const MAX_QUERY_OFFSET = 10_000;
 
 function requireArray(value, field) {
   if (!Array.isArray(value)) {
@@ -85,8 +85,14 @@ export function queryPoliticalRecords(recordsValue, manifestsValue, filters = {}
     throw new Error("fromDate no puede ser posterior a throughDate.");
   }
 
-  const limit = validateBoundedInteger(filters.limit, "limit", DEFAULT_LIMIT, 1, MAX_LIMIT);
-  const offset = validateBoundedInteger(filters.offset, "offset", 0, 0, MAX_OFFSET);
+  const limit = validateBoundedInteger(
+    filters.limit,
+    "limit",
+    DEFAULT_QUERY_LIMIT,
+    1,
+    MAX_LIMIT,
+  );
+  const offset = validateBoundedInteger(filters.offset, "offset", 0, 0, MAX_QUERY_OFFSET);
 
   const sourceRecordKeys = new Set();
   const validatedRecords = records.map((record) => {

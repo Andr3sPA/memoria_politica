@@ -19,7 +19,7 @@ El esquema de registros normalizados se puede validar sin publicar datos con `np
 
 La función `queryPoliticalRecords` de `scripts/political-record-query.mjs` permite filtrar registros ya normalizados por texto, tipo y fechas, con límite y paginación acotados. Solo admite registros con manifiestos completados e importados; no hay registros de producción.
 
-La ruta `/consulta` presenta la interfaz pública para buscar registros aprobados. Lee únicamente `data/published-records.mjs`, que se mantiene vacío hasta que derechos, calidad y privacidad estén aprobados; no consulta fuentes externas ni muestra el conjunto candidato bloqueado.
+La ruta `/consulta` presenta la interfaz pública para buscar registros aprobados con filtros y paginación acotada. Lee únicamente `data/published-records.mjs`, que se mantiene vacío hasta que derechos, calidad y privacidad estén aprobados; no consulta fuentes externas ni muestra el conjunto candidato bloqueado.
 
 ## Desarrollo local
 
