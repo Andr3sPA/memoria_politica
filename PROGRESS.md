@@ -27,6 +27,7 @@ Página de fuentes oficiales creada; la web permanece estática y no llama a Gem
 - Se añadió el candidato oficial de perfiles `sjwx-dr6n` al directorio de procedencia y como manifiesto bloqueado. El catálogo atribuye el conjunto al Senado, declara CC BY-SA 4.0 y contiene 106 registros en metadatos históricos con nombres, partidos, comisiones y datos personales/contacto. No se importaron ni publicaron perfiles; calidad, privacidad e ingestión siguen bloqueadas.
 - Se añadió una vista individual accesible `/consulta/[id]` enlazada desde los resultados, basada exclusivamente en registros publicados aprobados. Devuelve 404 para IDs inválidos o inexistentes y no agrega datos simulados ni llamadas externas.
 - Se añadió el esqueleto público `/perfiles`, limitado a registros publicados con `type=profile` y manifiestos completed/imported. Conserva búsqueda y estado vacío sin datos simulados, enlaces externos de fuente solo en registros reales o enlaces locales a consulta/fuentes.
+- Se añadió un resumen accesible de filtros activos en `/consulta` y un enlace único para limpiar búsqueda, tipo, fechas y página sin hacer solicitudes externas.
 
 - Inspección del repositorio vacío.
 - Verificación de Node.js disponible.
