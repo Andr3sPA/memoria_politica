@@ -25,6 +25,7 @@
 - No se introducirán datos políticos sin URL, fecha, licencia o fuente oficial verificable.
 - Los datos reales se separarán de texto editorial y se conservará su procedencia.
 - El modelo de registro normalizado requiere id, tipo, título, fecha y una referencia al manifiesto y registro original; su validación solo procede después de aprobar derechos, calidad, privacidad e ingestión. El validador es una salvaguarda estructural, no importa datos, no verifica afirmaciones y no sustituye la revisión humana.
+- La lógica de consulta opera sobre registros ya normalizados en memoria, aplica filtros y límites explícitos y solo acepta manifiestos `completed` con `imported=true`. No crea una ruta pública, no conecta a una base de datos ni hace consultable el candidato actual mientras siga bloqueado.
 
 ## Primer candidato de datos
 

@@ -15,6 +15,8 @@ Los candidatos de datos también pueden registrar su procedencia en `data/manife
 
 El esquema de registros normalizados se puede validar sin publicar datos con `npm run record:validate -- --record <registro.json> --manifest <manifiesto.json>`. Solo acepta registros ligados a un manifiesto con derechos, calidad, privacidad e ingestión aprobados. El comando no descarga ni importa datos; el candidato actual permanece bloqueado y no se incluye ningún registro político.
 
+La función `queryPoliticalRecords` de `scripts/political-record-query.mjs` permite filtrar registros ya normalizados por texto, tipo y fechas, con límite y paginación acotados. Solo admite registros con manifiestos completados e importados; aún no existe una ruta pública ni hay registros de producción.
+
 ## Desarrollo local
 
 Requisitos:
