@@ -13,6 +13,8 @@ Página de fuentes oficiales creada; la web permanece estática y no llama a Gem
 - Se añadió `npm run data:audit:coordinates`, una sola solicitud agregada al endpoint oficial para contar coordenadas fuera de rango. La verificación oficial del 2026-12-02 devolvió 8; la herramienta no descarga registros ni cambia la aprobación bloqueada de calidad/privacidad. No requiere credenciales.
 - Validación de la auditoría: `npm test` (38/38), lint, typecheck, build y `git diff --check` aprobados; la ejecución real del comando devolvió un conteo agregado de 8. `.env` no se leyó ni modificó.
 - La interfaz `/consulta` ahora expone la paginación ya disponible en la consulta local: 20 resultados por página, filtros preservados y tope de desplazamiento de 10.000; no genera peticiones externas ni agrega datos.
+- La consulta pública permite filtrar por tipo usando únicamente los tipos presentes en el registro publicado aprobado; rechaza valores repetidos o no disponibles y conserva el tipo al paginar. El registro continúa vacío y no se agregó una taxonomía ni datos.
+- Validación del filtro por tipo: `npm test` (38/38), `npm run lint`, `npm run typecheck`, `npm run build` y `git diff --check` aprobados. `.env` no se leyó ni modificó; no se requieren variables nuevas.
 - Validación de paginación: `npm test` (38/38), `npm run lint`, `npm run typecheck`, `npm run build` y `git diff --check` aprobados. Se conservan el estado vacío y el tope de consulta existente.
 
 - Inspección del repositorio vacío.

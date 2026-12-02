@@ -16,6 +16,7 @@ export const metadata: Metadata = {
 
 type SearchParams = Promise<{
   q?: string | string[];
+  type?: string | string[];
   fromDate?: string | string[];
   throughDate?: string | string[];
   page?: string | string[];
@@ -23,6 +24,9 @@ type SearchParams = Promise<{
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const MAX_PAGE = Math.floor(MAX_QUERY_OFFSET / DEFAULT_QUERY_LIMIT) + 1;
+const publishedRecordTypes = [
+  ...new Set(publishedData.records.map((record) => record.type)),
+].sort();
 
 function isValidDate(value: string) {
   if (!DATE_PATTERN.test(value)) {
@@ -38,6 +42,7 @@ function getSingleValue(value: string | string[] | undefined) {
 
 function buildRecordsHref(
   query: string,
+  type: string,
   fromDate: string,
   throughDate: string,
   page: number,
@@ -45,6 +50,9 @@ function buildRecordsHref(
   const params = new URLSearchParams();
   if (query) {
     params.set("q", query);
+  }
+  if (type) {
+    params.set("type", type);
   }
   if (fromDate) {
     params.set("fromDate", fromDate);
@@ -115,6 +123,7 @@ async function PublishedRecordSearch({ searchParams }: { searchParams: SearchPar
   const params = await searchParams;
   const rawQuery = getSingleValue(params.q).trim();
   const query = rawQuery.slice(0, 120);
+  const type = getSingleValue(params.type);
   const fromDate = getSingleValue(params.fromDate);
   const throughDate = getSingleValue(params.throughDate);
   const rawPage = getSingleValue(params.page);
@@ -127,6 +136,7 @@ async function PublishedRecordSearch({ searchParams }: { searchParams: SearchPar
   const page = rawPage === "" || invalidPage ? 1 : Number(rawPage);
   const repeatedParameter =
     Array.isArray(params.q) ||
+    Array.isArray(params.type) ||
     Array.isArray(params.fromDate) ||
     Array.isArray(params.throughDate) ||
     Array.isArray(params.page);
@@ -135,10 +145,13 @@ async function PublishedRecordSearch({ searchParams }: { searchParams: SearchPar
     (throughDate !== "" && !isValidDate(throughDate));
   const reversedDateRange =
     !invalidDate && fromDate !== "" && throughDate !== "" && fromDate > throughDate;
+  const unavailableType = type !== "" && !publishedRecordTypes.includes(type);
   const filterError = repeatedParameter
     ? "Usa un solo valor para cada filtro."
     : rawQuery.length > 120
       ? "La búsqueda admite hasta 120 caracteres."
+      : unavailableType
+        ? "El tipo seleccionado no está disponible en los registros aprobados."
       : invalidDate
         ? "Introduce fechas válidas en el formato AAAA-MM-DD."
         : reversedDateRange
@@ -168,7 +181,28 @@ async function PublishedRecordSearch({ searchParams }: { searchParams: SearchPar
           defaultValue={query}
           className="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-950"
         />
-        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+        <div className="mt-4 grid gap-4 sm:grid-cols-3">
+          <div>
+            <label htmlFor="record-type" className="block font-semibold text-slate-950">
+              Tipo de registro
+            </label>
+            <select
+              id="record-type"
+              name="type"
+              defaultValue={type}
+              className="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-950"
+            >
+              <option value="">Todos los tipos</option>
+              {publishedRecordTypes.map((recordType) => (
+                <option key={recordType} value={recordType}>
+                  {recordType}
+                </option>
+              ))}
+            </select>
+            <p className="mt-1 text-sm text-slate-600">
+              Las opciones provienen únicamente de registros aprobados.
+            </p>
+          </div>
           <div>
             <label htmlFor="record-from-date" className="block font-semibold text-slate-950">
               Desde
@@ -209,6 +243,7 @@ async function PublishedRecordSearch({ searchParams }: { searchParams: SearchPar
       ) : (
         <PublishedResults
           query={query}
+          type={type}
           fromDate={fromDate}
           throughDate={throughDate}
           page={page}
@@ -220,11 +255,13 @@ async function PublishedRecordSearch({ searchParams }: { searchParams: SearchPar
 
 function PublishedResults({
   query,
+  type,
   fromDate,
   throughDate,
   page,
 }: {
   query: string;
+  type: string;
   fromDate: string;
   throughDate: string;
   page: number;
@@ -235,6 +272,7 @@ function PublishedResults({
     publishedData.manifests,
     {
       q: query,
+      ...(type ? { type } : {}),
       ...(fromDate ? { fromDate } : {}),
       ...(throughDate ? { throughDate } : {}),
       limit: DEFAULT_QUERY_LIMIT,
@@ -337,6 +375,7 @@ function PublishedResults({
               className="font-semibold text-blue-700 underline underline-offset-4"
               href={buildRecordsHref(
                 query,
+                type,
                 fromDate,
                 throughDate,
                 pageOutOfRange ? lastAvailablePage : page - 1,
@@ -353,7 +392,7 @@ function PublishedResults({
           {hasNextPage && (
             <Link
               className="font-semibold text-blue-700 underline underline-offset-4"
-              href={buildRecordsHref(query, fromDate, throughDate, page + 1)}
+              href={buildRecordsHref(query, type, fromDate, throughDate, page + 1)}
             >
               Siguiente
             </Link>
