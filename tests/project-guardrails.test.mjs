@@ -162,6 +162,21 @@ test("the attendance route uses static minimised publication and source attribut
   assert.doesNotMatch(publication, /INCAPACIDAD|MEDICA|RESOLUCION|COMUNICADO|FUERZA MAYOR/i);
 });
 
+test("attendance records have date and representative detail navigation", async () => {
+  const page = await readFile("app/asistencia/page.tsx", "utf8");
+  const detail = await readFile(
+    "app/asistencia/[representative]/[date]/page.tsx",
+    "utf8",
+  );
+
+  assert.match(page, /name="date"/);
+  assert.match(page, /Abrir detalle/);
+  assert.match(page, /slugifyRepresentative/);
+  assert.match(detail, /findAttendanceRecord/);
+  assert.match(detail, /notFound\(\)/);
+  assert.match(detail, /CC BY-SA 4\.0/);
+});
+
 test("record search exposes an active-filter summary and reset link", async () => {
   const page = await readFile("app/consulta/page.tsx", "utf8");
   const summary = await readFile("app/consulta/filter-summary.mjs", "utf8");

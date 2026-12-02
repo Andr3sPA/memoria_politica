@@ -96,6 +96,7 @@ Las fuentes, licencias individuales de conjuntos, enlaces, fechas de consulta y 
 - Añadir una vista individual `/consulta/[id]` que encuentre el registro exclusivamente en publicaciones aprobadas y use 404 cuando no exista. Mostrar fuente, fecha, identificador de origen y enlace al registro original sin datos simulados ni llamadas externas.
 - Resumir los filtros activos de `/consulta` en texto accesible y ofrecer un enlace único para limpiar consulta, tipo, fechas y página.
 - Implementar `/perfiles` como directorio público vacío de perfiles aprobados, con búsqueda local, estado vacío y enlaces a consulta/fuentes; no crear datos simulados ni consumir APIs por visita.
+- Permitir filtrar `/asistencia` por fecha y abrir el detalle de una asistencia por representante y fecha usando exclusivamente los registros minimizados publicados.
 - Mostrar siempre fuente y fecha.
 - Añadir pruebas de accesibilidad y navegación.
 - Mantener enlace de salto al contenido, objetivo enfocable y estilos visibles de foco.

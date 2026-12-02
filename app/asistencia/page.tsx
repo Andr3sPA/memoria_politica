@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { publishedAttendance } from "@/data/published-attendance.mjs";
+import { slugifyRepresentative } from "./attendance-utils.mjs";
 
 export const metadata: Metadata = {
   title: "Asistencia legislativa",
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
 type SearchParams = Promise<{
   q?: string | string[];
   status?: string | string[];
+  date?: string | string[];
 }>;
 
 function getSingleValue(value: string | string[] | undefined) {
@@ -76,18 +78,31 @@ async function AttendanceDirectory({
   const params = await searchParams;
   const query = getSingleValue(params.q).trim().slice(0, 120);
   const status = getSingleValue(params.status);
+  const date = getSingleValue(params.date).trim();
   const validStatuses = ["asistio", "no_asistio", "excusa", "no_reportado"];
-  const repeatedParameter = Array.isArray(params.q) || Array.isArray(params.status);
+  const repeatedParameter =
+    Array.isArray(params.q) ||
+    Array.isArray(params.status) ||
+    Array.isArray(params.date);
   const invalidStatus = status !== "" && !validStatuses.includes(status);
+  const validDate =
+    date === "" ||
+    (/^\d{4}-\d{2}-\d{2}$/.test(date) &&
+      !Number.isNaN(new Date(`${date}T00:00:00.000Z`).getTime()));
   const filterError = repeatedParameter
     ? "Usa un solo valor para cada filtro."
     : invalidStatus
       ? "El estado seleccionado no está disponible."
-      : undefined;
+      : !validDate
+        ? "La fecha debe usar el formato AAAA-MM-DD."
+        : undefined;
 
   const normalizedQuery = normalize(query);
   const records = publishedAttendance.records.filter((record) => {
     if (status && record.status !== status) {
+      return false;
+    }
+    if (date && record.date !== date) {
       return false;
     }
     if (!normalizedQuery) {
@@ -119,6 +134,16 @@ async function AttendanceDirectory({
           type="search"
           maxLength={120}
           defaultValue={query}
+          className="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-950"
+        />
+        <label htmlFor="attendance-date" className="mt-4 block font-semibold text-slate-950">
+          Fecha de sesión
+        </label>
+        <input
+          id="attendance-date"
+          name="date"
+          type="date"
+          defaultValue={date}
           className="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-950"
         />
         <label htmlFor="attendance-status" className="mt-4 block font-semibold text-slate-950">
@@ -172,6 +197,12 @@ async function AttendanceDirectory({
                   <p className="mt-2 text-sm text-slate-700">
                     {record.date} · {record.status.replaceAll("_", " ")}
                   </p>
+                  <Link
+                    className="mt-3 inline-block font-semibold text-blue-700 underline underline-offset-4"
+                    href={`/asistencia/${encodeURIComponent(slugifyRepresentative(record.representative))}/${encodeURIComponent(record.date)}`}
+                  >
+                    Abrir detalle
+                  </Link>
                 </li>
               ))}
             </ul>
