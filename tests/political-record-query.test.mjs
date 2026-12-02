@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { queryPoliticalRecords } from "../scripts/political-record-query.mjs";
+import {
+  findPoliticalRecordById,
+  queryPoliticalRecords,
+} from "../scripts/political-record-query.mjs";
 import { publishedData } from "../data/published-records.mjs";
 
 async function createCompletedManifest() {
@@ -154,5 +157,23 @@ test("rejects missing manifests, invalid dates, reversed ranges, and unbounded p
   assert.throws(
     () => queryPoliticalRecords([], [manifest], { offset: 10_001 }),
     /offset debe ser un entero entre 0 y 10000/,
+  );
+});
+
+test("finds an approved record by id and rejects missing or malformed ids", async () => {
+  const manifest = await createCompletedManifest();
+  const record = createTestRecord(manifest, { id: "approved-record" });
+
+  assert.equal(
+    findPoliticalRecordById([record], [manifest], "approved-record")?.id,
+    "approved-record",
+  );
+  assert.equal(
+    findPoliticalRecordById([record], [manifest], "missing-record"),
+    undefined,
+  );
+  assert.throws(
+    () => findPoliticalRecordById([record], [manifest], "../secret"),
+    /identificador válido/,
   );
 });

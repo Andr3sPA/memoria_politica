@@ -92,6 +92,7 @@ Las fuentes, licencias individuales de conjuntos, enlaces, fechas de consulta y 
 - Permitir buscar en el directorio por metadatos de fuente; mantener explícito que no equivale a consultar registros políticos.
 - Añadir una lógica local de consulta con filtros y paginación acotada; exponerla públicamente solo cuando haya registros importados con manifiestos completados.
 - Publicar la ruta `/consulta` con búsqueda por texto, tipo y fechas, paginación acotada y un estado vacío hasta que haya registros autorizados con procedencia visible. El filtro por tipo solo ofrece valores derivados del registro publicado aprobado. (Implementado; el registro de publicaciones sigue vacío.)
+- Añadir una vista individual `/consulta/[id]` que encuentre el registro exclusivamente en publicaciones aprobadas y use 404 cuando no exista. Mostrar fuente, fecha, identificador de origen y enlace al registro original sin datos simulados ni llamadas externas.
 - Mostrar siempre fuente y fecha.
 - Añadir pruebas de accesibilidad y navegación.
 - Mantener enlace de salto al contenido, objetivo enfocable y estilos visibles de foco.

@@ -175,6 +175,17 @@ test("the shared metadata is neutral and locale-specific", async () => {
   assert.doesNotMatch(layout, /metadataBase:/);
 });
 
+test("the record detail route uses approved published data and honest 404 behavior", async () => {
+  const detail = await readFile("app/consulta/[id]/page.tsx", "utf8");
+  const search = await readFile("app/consulta/page.tsx", "utf8");
+
+  assert.match(detail, /findPoliticalRecordById/);
+  assert.match(detail, /publishedData\.records/);
+  assert.match(detail, /notFound\(\)/);
+  assert.match(detail, /Consultar registro original/);
+  assert.match(search, /Abrir detalle/);
+});
+
 test("the public robots policy exposes all public routes", async () => {
   const robots = await readFile("public/robots.txt", "utf8");
 
