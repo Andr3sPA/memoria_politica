@@ -52,6 +52,7 @@ export default function StatusPage() {
             </li>
             <li>Manifiestos de procedencia validados localmente.</li>
             <li>Esquema de registros normalizados validado localmente; sin registros importados.</li>
+            <li>Lógica de consulta local con filtros y paginación; todavía sin registros consultables.</li>
             <li>Navegación accesible y página 404 personalizada.</li>
           </ul>
         </section>
@@ -67,9 +68,10 @@ export default function StatusPage() {
             Integración de datos
           </h2>
           <p className="mt-3 leading-7 text-slate-700">
-            No se han integrado conjuntos de datos ni está disponible la consulta de
-            registros políticos. Falta aprobar calidad y privacidad, definir el esquema
-            y desarrollar esa consulta; el buscador actual solo revisa fichas de fuentes.
+            No se han integrado conjuntos de datos ni hay registros disponibles para
+            consulta pública. Falta aprobar calidad y privacidad, importar registros
+            autorizados y desarrollar la interfaz de consulta; el buscador de fuentes
+            solo revisa fichas documentadas.
           </p>
         </section>
       </div>

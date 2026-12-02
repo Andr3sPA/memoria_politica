@@ -55,7 +55,7 @@ test("the source directory exposes its locally searchable metadata without query
   assert.match(page, /name="q"/);
   assert.match(page, /La búsqueda revisa solo las fichas documentadas/);
   assert.match(page, /No hay fuentes que coincidan/);
-  assert.match(status, /el buscador actual solo revisa fichas de fuentes/);
+  assert.match(status, /el buscador de fuentes\s+solo revisa fichas documentadas/);
   assert.doesNotMatch(page, /fetch\(/);
 });
 
@@ -107,7 +107,9 @@ test("the public status page explains deployment and pending MVP work", async ()
   assert.match(status, /No se han integrado conjuntos de datos/);
   assert.match(status, /Esquema de registros normalizados validado localmente/);
   assert.match(status, /sin registros importados/);
-  assert.match(status, /importar registros autorizados/);
+  assert.match(status, /Lógica de consulta local con filtros y paginación/);
+  assert.match(status, /sin registros consultables/);
+  assert.match(status, /importar registros\s+autorizados/);
   assert.match(status, /No se modificó el archivo real[\s\S]*de variables de entorno/);
   assert.doesNotMatch(status, /DATABASE_URL\s*=/);
 });

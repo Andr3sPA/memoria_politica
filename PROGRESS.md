@@ -6,6 +6,7 @@ Página de fuentes oficiales creada; la web permanece estática y no llama a Gem
 
 ## Completado
 
+- Se añadió lógica local de consulta para registros normalizados, con búsqueda de texto sin distinguir tildes, filtro por tipo/rango de fechas y paginación acotada. Rechaza referencias sin manifiesto y manifiestos que no estén completados/importados. No consulta servicios externos ni contiene registros de producción; la UI de consulta sigue pendiente.
 - Se definió un esquema validable para registros normalizados: identificador, tipo, título, fecha y referencia a fuente/manifiesto. El validador exige un manifiesto aprobado en derechos, calidad, privacidad e ingestión, y restringe las referencias HTTPS al dominio de esa fuente. El comando valida registros locales sin acceder a APIs ni publicar contenido; no se añadieron datos reales. La página de estado mantiene explícito que aún no hay registros importados y que no se debe desplegar todavía.
 
 - Inspección del repositorio vacío.
@@ -52,6 +53,7 @@ Página de fuentes oficiales creada; la web permanece estática y no llama a Gem
 - Implementar pipeline de procedencia.
 - Implementar interfaz de consulta.
 - La búsqueda actual solo recorre metadatos de fuentes; sigue pendiente una interfaz para consultar registros políticos aprobados.
+- No habilitar la lógica de consulta pública hasta completar la revisión de fuente, calidad y privacidad e importar registros autorizados.
 - Revisar valores inválidos de coordenadas y privacidad de direcciones antes de importar o mapear `mv2e-prx5`; conservar atribución y cumplir share-alike para adaptaciones.
 - Aclarar las condiciones de datos del nivel gratuito de Gemini; no enviar texto sensible, confidencial, personal o identificable. La confirmación de nivel sin facturación es manual y no la impone el código.
 - Revisar por una persona cada borrador; no hay publicación automática ni uso de Gemini en rutas públicas.

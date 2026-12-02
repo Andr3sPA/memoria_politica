@@ -80,6 +80,7 @@ Las fuentes, licencias individuales de conjuntos, enlaces, fechas de consulta y 
 
 - Implementar listado, búsqueda y detalle.
 - Permitir buscar en el directorio por metadatos de fuente; mantener explícito que no equivale a consultar registros políticos.
+- Añadir una lógica local de consulta con filtros y paginación acotada; exponerla públicamente solo cuando haya registros importados con manifiestos completados.
 - Mostrar siempre fuente y fecha.
 - Añadir pruebas de accesibilidad y navegación.
 - Mantener enlace de salto al contenido, objetivo enfocable y estilos visibles de foco.
