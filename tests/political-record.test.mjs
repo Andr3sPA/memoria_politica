@@ -80,3 +80,24 @@ test("rejects inconsistent references, invalid dates, and URLs outside the appro
     /dominio de la fuente aprobada/,
   );
 });
+
+test("rejects unreviewed fields on records and source references", async () => {
+  const manifest = createApprovedManifest(await getBlockedManifest());
+  const record = createRecord(manifest);
+
+  assert.throws(
+    () => validatePoliticalRecord({ ...record, dateOfBirth: "1990-01-01" }, manifest),
+    /objeto registro contiene campos no admitidos/,
+  );
+  assert.throws(
+    () =>
+      validatePoliticalRecord(
+        {
+          ...record,
+          source: { ...record.source, personalAddress: "not for publication" },
+        },
+        manifest,
+      ),
+    /objeto source contiene campos no admitidos/,
+  );
+});

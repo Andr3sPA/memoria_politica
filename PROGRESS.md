@@ -16,6 +16,7 @@ Página de fuentes oficiales creada; la web permanece estática y no llama a Gem
 - La consulta pública permite filtrar por tipo usando únicamente los tipos presentes en el registro publicado aprobado; rechaza valores repetidos o no disponibles y conserva el tipo al paginar. El registro continúa vacío y no se agregó una taxonomía ni datos.
 - Validación del filtro por tipo: `npm test` (38/38), `npm run lint`, `npm run typecheck`, `npm run build` y `git diff --check` aprobados. `.env` no se leyó ni modificó; no se requieren variables nuevas.
 - Validación de paginación: `npm test` (38/38), `npm run lint`, `npm run typecheck`, `npm run build` y `git diff --check` aprobados. Se conservan el estado vacío y el tope de consulta existente.
+- El validador del modelo ahora rechaza campos no declarados en registros normalizados y en referencias de fuente, para impedir que futuras importaciones acepten atributos personales no revisados. Añadidas pruebas para campos adicionales en ambos niveles; no se consultó la API externa ni se modificó `.env`.
 
 - Inspección del repositorio vacío.
 - Verificación de Node.js disponible.
