@@ -23,6 +23,7 @@ Página de fuentes oficiales creada; la web permanece estática y no llama a Gem
 - Se amplió el validador de manifiestos con metadatos opcionales de snapshot (algoritmo SHA-256, digest, tamaño máximo de 32 MiB y fecha) sin importar filas ni modificar aprobaciones. Esta validación no prueba procedencia ni aprueba privacidad/calidad/derechos.
 - Se añadió el chequeo local `npm run data:verify-snapshot` para comparar por streaming un snapshot con digest/tamaño registrados en su manifiesto. Rechaza cambios, metadatos ausentes y archivos `.env`, sin imprimir filas ni rutas ni aprobar ingestión.
 - Se añadió `npm run data:check-source-metadata` para detectar cambios de licencia, publicador o acceso público en los metadatos oficiales de `mv2e-prx5` sin descargar filas ni aprobar derechos, calidad, privacidad o ingestión.
+- Se añadió `npm run data:check-source-schema` para exigir una allowlist fuente explícita y campos requeridos antes de aceptar snapshots JSON. Rechaza campos desconocidos/faltantes sin imprimir valores ni aprobar el manifiesto actual.
 
 - Inspección del repositorio vacío.
 - Verificación de Node.js disponible.

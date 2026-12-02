@@ -15,6 +15,7 @@
     "data:verify-snapshot": "node scripts/verify-snapshot-manifest.mjs",
     "data:audit:coordinates": "node scripts/audit-coordinate-quality.mjs",
     "data:check-source-metadata": "node scripts/check-source-metadata.mjs",
+    "data:check-source-schema": "node scripts/check-source-schema.mjs",
     "record:validate": "node scripts/political-record.mjs",
     "records:validate": "node scripts/political-record-batch.mjs"
   },
