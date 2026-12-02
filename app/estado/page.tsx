@@ -52,7 +52,7 @@ export default function StatusPage() {
             </li>
             <li>Manifiestos de procedencia validados localmente.</li>
             <li>Esquema de registros normalizados validado localmente; sin registros importados.</li>
-            <li>Lógica de consulta local con filtros y paginación; todavía sin registros consultables.</li>
+            <li>Interfaz pública de consulta con filtros; todavía sin registros aprobados.</li>
             <li>Navegación accesible y página 404 personalizada.</li>
           </ul>
         </section>
@@ -69,9 +69,9 @@ export default function StatusPage() {
           </h2>
           <p className="mt-3 leading-7 text-slate-700">
             No se han integrado conjuntos de datos ni hay registros disponibles para
-            consulta pública. Falta aprobar calidad y privacidad, importar registros
-            autorizados y desarrollar la interfaz de consulta; el buscador de fuentes
-            solo revisa fichas documentadas.
+            consulta pública. La interfaz solo muestra el estado vacío hasta que se
+            aprueben derechos, calidad y privacidad y se importen registros autorizados;
+            el buscador de fuentes solo revisa fichas documentadas.
           </p>
         </section>
       </div>

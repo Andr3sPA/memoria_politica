@@ -37,6 +37,14 @@ export default function Home() {
         <p className="mt-3">
           <Link
             className="font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900"
+            href="/consulta"
+          >
+            Consultar registros políticos aprobados
+          </Link>
+        </p>
+        <p className="mt-3">
+          <Link
+            className="font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900"
             href="/estado"
           >
             Ver el estado del proyecto

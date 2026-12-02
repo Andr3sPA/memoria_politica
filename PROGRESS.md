@@ -6,8 +6,10 @@ Página de fuentes oficiales creada; la web permanece estática y no llama a Gem
 
 ## Completado
 
+- Se publicó la ruta `/consulta` con búsqueda y rango de fechas, alimentada solo por el registro local tipado de publicaciones aprobadas. El registro está vacío porque `mv2e-prx5` sigue bloqueado por calidad/privacidad; la página explica el estado sin inventar resultados y enlaza cada registro a su fuente si se aprueba su publicación. No se conectó una API ni base de datos.
 - Se añadió lógica local de consulta para registros normalizados, con búsqueda de texto sin distinguir tildes, filtro por tipo/rango de fechas y paginación acotada. Rechaza referencias sin manifiesto y manifiestos que no estén completados/importados. No consulta servicios externos ni contiene registros de producción; la UI de consulta sigue pendiente.
 - Se definió un esquema validable para registros normalizados: identificador, tipo, título, fecha y referencia a fuente/manifiesto. El validador exige un manifiesto aprobado en derechos, calidad, privacidad e ingestión, y restringe las referencias HTTPS al dominio de esa fuente. El comando valida registros locales sin acceder a APIs ni publicar contenido; no se añadieron datos reales. La página de estado mantiene explícito que aún no hay registros importados y que no se debe desplegar todavía.
+- Validación de la interfaz pública de consulta: `npm test` (35/35), `npm run lint`, `npm run typecheck`, `npm run build` y `git diff --check` aprobados. El build genera `/consulta` con renderizado parcial y no requiere variables nuevas; `.env` no se leyó ni modificó.
 
 - Inspección del repositorio vacío.
 - Verificación de Node.js disponible.
@@ -51,10 +53,8 @@ Página de fuentes oficiales creada; la web permanece estática y no llama a Gem
 - Aclarar permisos de reutilización del archivo electoral concreto de Registraduría o seleccionar otro conjunto con licencia verificada.
 - Definir esquema y conectar Neon PostgreSQL mediante `DATABASE_URL`.
 - Implementar pipeline de procedencia.
-- Implementar interfaz de consulta.
-- La búsqueda actual solo recorre metadatos de fuentes; sigue pendiente una interfaz para consultar registros políticos aprobados.
-- No habilitar la lógica de consulta pública hasta completar la revisión de fuente, calidad y privacidad e importar registros autorizados.
+- Integrar un almacenamiento de datos aprobado y un proceso de ingestión reproducible; la consulta permanece vacía hasta entonces.
+- No publicar registros ni habilitar consultas con datos hasta completar la revisión de fuente, derechos, calidad y privacidad e importar registros autorizados.
 - Revisar valores inválidos de coordenadas y privacidad de direcciones antes de importar o mapear `mv2e-prx5`; conservar atribución y cumplir share-alike para adaptaciones.
 - Aclarar las condiciones de datos del nivel gratuito de Gemini; no enviar texto sensible, confidencial, personal o identificable. La confirmación de nivel sin facturación es manual y no la impone el código.
 - Revisar por una persona cada borrador; no hay publicación automática ni uso de Gemini en rutas públicas.
-- Ejecutar pruebas, lint, typecheck y build después de los cambios de esta fase.

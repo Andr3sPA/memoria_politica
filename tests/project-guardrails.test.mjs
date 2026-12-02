@@ -55,7 +55,7 @@ test("the source directory exposes its locally searchable metadata without query
   assert.match(page, /name="q"/);
   assert.match(page, /La búsqueda revisa solo las fichas documentadas/);
   assert.match(page, /No hay fuentes que coincidan/);
-  assert.match(status, /el buscador de fuentes\s+solo revisa fichas documentadas/);
+  assert.match(status, /el\s+buscador de fuentes\s+solo revisa fichas documentadas/);
   assert.doesNotMatch(page, /fetch\(/);
 });
 
@@ -99,19 +99,35 @@ test("the public status page explains deployment and pending MVP work", async ()
   const home = await readFile("app/page.tsx", "utf8");
   const sources = await readFile("app/fuentes/page.tsx", "utf8");
   const status = await readFile("app/estado/page.tsx", "utf8");
+  const records = await readFile("app/consulta/page.tsx", "utf8");
+  const publishedData = await readFile("data/published-records.mjs", "utf8");
 
   assert.match(home, /href="\/estado"/);
+  assert.match(home, /href="\/consulta"/);
   assert.match(sources, /href="\/estado"/);
+  assert.match(records, /href="\/fuentes"/);
+  assert.match(records, /todavía no hay registros aprobados disponibles para consulta/i);
+  assert.match(
+    records,
+    /queryPoliticalRecords\(\s*publishedData\.records,\s*publishedData\.manifests/,
+  );
+  assert.match(publishedData, /manifests:\s*Object\.freeze\(\[\]\)/);
+  assert.match(publishedData, /records:\s*Object\.freeze\(\[\]\)/);
   assert.match(status, /id="contenido-principal"/);
   assert.match(status, /No desplegar todavía/);
   assert.match(status, /No se han integrado conjuntos de datos/);
   assert.match(status, /Esquema de registros normalizados validado localmente/);
   assert.match(status, /sin registros importados/);
-  assert.match(status, /Lógica de consulta local con filtros y paginación/);
-  assert.match(status, /sin registros consultables/);
-  assert.match(status, /importar registros\s+autorizados/);
+  assert.match(status, /Interfaz pública de consulta con filtros/);
+  assert.match(status, /sin registros aprobados/);
+  assert.match(status, /aprueben derechos, calidad y privacidad y se importen registros autorizados/);
   assert.match(status, /No se modificó el archivo real[\s\S]*de variables de entorno/);
   assert.doesNotMatch(status, /DATABASE_URL\s*=/);
+});
+
+test("the public footer links to record search", async () => {
+  const layout = await readFile("app/layout.tsx", "utf8");
+  assert.match(layout, /href="\/consulta"[\s\S]*Consulta/);
 });
 
 test("the shared footer provides consistent public navigation", async () => {

@@ -62,6 +62,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </Link>
             <Link
               className="font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900"
+              href="/consulta"
+            >
+              Consulta
+            </Link>
+            <Link
+              className="font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900"
               href="/estado"
             >
               Estado
