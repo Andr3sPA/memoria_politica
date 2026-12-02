@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { publishedData } from "@/data/published-records.mjs";
 import { findPoliticalRecordById } from "@/scripts/political-record-query.mjs";
 
@@ -10,7 +11,25 @@ export const metadata: Metadata = {
     "Vista individual de un registro político aprobado con procedencia visible.",
 };
 
-export default async function RecordDetailPage({
+export default function RecordDetailPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  return (
+    <Suspense
+      fallback={
+        <p role="status" className="mx-auto mt-16 max-w-3xl px-6 text-sm text-slate-700">
+          Cargando detalle del registro…
+        </p>
+      }
+    >
+      <RecordDetail params={params} />
+    </Suspense>
+  );
+}
+
+async function RecordDetail({
   params,
 }: {
   params: Promise<{ id: string }>;

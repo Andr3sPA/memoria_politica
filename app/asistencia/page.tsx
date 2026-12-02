@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import { publishedAttendance } from "@/data/published-attendance.mjs";
 import { slugifyRepresentative } from "./attendance-utils.mjs";
 
@@ -51,7 +52,15 @@ export default function AttendancePage({
           incluyen motivos médicos ni resoluciones.
         </p>
       </header>
-      <AttendanceDirectory searchParams={searchParams} />
+      <Suspense
+        fallback={
+          <p role="status" className="mt-6 max-w-3xl text-sm text-slate-700">
+            Cargando filtros de asistencia…
+          </p>
+        }
+      >
+        <AttendanceDirectory searchParams={searchParams} />
+      </Suspense>
       <nav aria-label="Páginas relacionadas" className="mt-8 flex flex-wrap gap-x-6 gap-y-3">
         <Link
           className="font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4"
