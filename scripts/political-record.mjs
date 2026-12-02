@@ -13,6 +13,12 @@ function requireRecord(value, field) {
   return value;
 }
 
+function rejectUnknownFields(value, allowedFields, field) {
+  if (Object.keys(value).some((key) => !allowedFields.has(key))) {
+    throw new Error(`El objeto ${field} contiene campos no admitidos.`);
+  }
+}
+
 function requireText(value, field, maxLength) {
   if (
     typeof value !== "string" ||
@@ -64,6 +70,7 @@ function requireSourceUrl(value, manifest) {
 
 export function validatePoliticalRecord(value, manifestValue) {
   const record = requireRecord(value, "registro");
+  rejectUnknownFields(record, new Set(["id", "type", "title", "date", "source"]), "registro");
   const manifest = validateDataManifest(manifestValue);
 
   if (
@@ -90,6 +97,7 @@ export function validatePoliticalRecord(value, manifestValue) {
   const title = requireText(record.title, "title", 200);
   const date = requireDate(record.date, "date");
   const source = requireRecord(record.source, "source");
+  rejectUnknownFields(source, new Set(["manifestId", "recordId", "url"]), "source");
   const manifestId = requireText(source.manifestId, "source.manifestId", 80);
   if (manifestId !== manifest.id) {
     throw new Error("source.manifestId debe coincidir con el manifiesto proporcionado.");
