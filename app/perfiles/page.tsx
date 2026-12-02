@@ -21,18 +21,6 @@ function getSingleValue(value: string | string[] | undefined) {
   return typeof value === "string" ? value : "";
 }
 
-function buildProfilesHref(query: string, page: number) {
-  const params = new URLSearchParams();
-  if (query) {
-    params.set("q", query);
-  }
-  if (page > 1) {
-    params.set("page", String(page));
-  }
-  const search = params.toString();
-  return search ? `/perfiles?${search}` : "/perfiles";
-}
-
 export default function ProfilesPage({
   searchParams,
 }: {
