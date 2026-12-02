@@ -112,11 +112,15 @@ test("the public status page explains deployment and pending MVP work", async ()
     /queryPoliticalRecords\(\s*publishedData\.records,\s*publishedData\.manifests/,
   );
   assert.match(records, /Array\.isArray\(params\.page\)/);
+  assert.match(records, /Array\.isArray\(params\.type\)/);
+  assert.match(records, /name="type"/);
+  assert.match(records, /publishedRecordTypes/);
+  assert.match(records, /tipo seleccionado no está disponible en los registros aprobados/i);
   assert.match(records, /MAX_QUERY_OFFSET/);
   assert.match(records, /aria-label="Paginación de resultados"/);
   assert.match(
     records,
-    /buildRecordsHref\(query,\s*fromDate,\s*throughDate,\s*page \+ 1\)/,
+    /buildRecordsHref\(query,\s*type,\s*fromDate,\s*throughDate,\s*page \+ 1\)/,
   );
   assert.match(records, /Última página disponible/);
   assert.match(publishedData, /manifests:\s*Object\.freeze\(\[\]\)/);
