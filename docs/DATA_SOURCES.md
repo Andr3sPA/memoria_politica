@@ -134,6 +134,8 @@ Este documento registra únicamente fuentes identificadas. No certifica disponib
 
 La huella solo identifica el contenido exacto del archivo local; no demuestra que provenga de una URL o entidad, que los derechos estén aprobados, ni que sus filas sean correctas o privadas. No usar el comando sobre archivos de entorno o credenciales. El comando no descarga ni importa el snapshot y no cambia el estado del manifiesto.
 
+El validador de manifiestos acepta opcionalmente metadatos técnicos `snapshot.algorithm=sha256`, `snapshot.digest`, `snapshot.byteLength` y `snapshot.observedAt`. Comprueba el formato, un digest hexadecimal de 64 caracteres, un tamaño positivo de hasta 32 MiB y una fecha válida. Esto permite registrar una versión local sin aprobar procedencia, derechos, calidad, privacidad o ingestión.
+
 ## Incertidumbres
 
 - El candidato `mv2e-prx5` tiene licencia declarada, pero no está aprobado para importación hasta verificar calidad de coordenadas y privacidad.
