@@ -1,5 +1,16 @@
 export const sourceCatalog = [
   {
+    id: "senadores",
+    searchableText: [
+      "Directorio de Senadores de la República",
+      "Senado de la República",
+      "senadores partidos periodos comisiones y datos de perfil",
+      "Datos.gov.co JSON",
+      "licencia declarada Creative Commons Atribución CompartirIgual CC BY-SA 4.0",
+      "privacidad y calidad pendientes, perfiles no importados",
+    ].join(" "),
+  },
+  {
     id: "divipole",
     searchableText: [
       "Divipole Elecciones Territoritoriales 2023 con georreferenciación",

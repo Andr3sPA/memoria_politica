@@ -13,6 +13,8 @@ const registraduriaUrl =
   "https://observatorio.registraduria.gov.co/views/electoral/historicos-resultados.php";
 const divipoleUrl = "https://www.datos.gov.co/d/mv2e-prx5";
 const divipoleApiUrl = "https://www.datos.gov.co/resource/mv2e-prx5.json";
+const senatorsUrl = "https://www.datos.gov.co/d/sjwx-dr6n";
+const senatorsApiUrl = "https://www.datos.gov.co/resource/sjwx-dr6n.json";
 const ccBySaUrl = "https://creativecommons.org/licenses/by-sa/4.0/deed.es";
 const dataTermsUrl = "https://herramientas.datos.gov.co/terminos";
 
@@ -131,6 +133,82 @@ async function SourceDirectory({
           ni servicios externos.
         </p>
       </form>
+
+      {matchingSourceIds.has("senadores") && (
+        <section
+          aria-labelledby="senadores-title"
+          className="mt-8 max-w-3xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
+        >
+          <p className="text-sm font-semibold uppercase tracking-wide text-amber-800">
+            Candidato oficial bloqueado para perfiles
+          </p>
+          <h2
+            id="senadores-title"
+            className="mt-3 text-2xl font-semibold text-slate-950"
+          >
+            DIRECTORIO DE SENADORES DE LA REPUBLICA
+          </h2>
+          <p className="mt-4 leading-7 text-slate-700">
+            Datos.gov.co atribuye el conjunto al Senado de la República y lo identifica
+            como oficial. Los metadatos históricos muestran nombres, partido, periodo,
+            comisiones y datos de voto, además de correo, teléfono, redes y datos de
+            nacimiento.
+          </p>
+          <p className="mt-4 leading-7 text-slate-700">
+            El catálogo declara la licencia{" "}
+            <a className="underline" href={ccBySaUrl} target="_blank" rel="noreferrer">
+              Creative Commons Atribución/Reconocimiento-CompartirIgual 4.0
+              Internacional
+              <span className="sr-only"> (abre en una pestaña nueva)</span>
+            </a>
+            , sujeta a atribución, enlace e indicación de cambios bajo el mismo conjunto
+            de condiciones. La licencia no elimina otros derechos aplicables.
+          </p>
+          <p className="mt-4 leading-7 text-slate-700">
+            La revisión de calidad y privacidad no ha sido aprobada. Los metadatos
+            declaran datos históricos del periodo 2018–2022 y incluyen datos personales
+            y de contacto; no se ha definido qué campos pueden publicarse ni confirmado
+            una versión actualizada. No se han importado ni publicado perfiles.
+          </p>
+          <p className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
+            <a
+              className="font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900"
+              href={senatorsUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Consultar ficha en Datos.gov.co
+              <span className="sr-only"> (abre en una pestaña nueva)</span>
+            </a>
+            <a
+              className="font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900"
+              href={senatorsApiUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Ver endpoint JSON
+              <span className="sr-only"> (abre en una pestaña nueva)</span>
+            </a>
+            <a
+              className="font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900"
+              href={dataTermsUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Términos del portal
+              <span className="sr-only"> (abre en una pestaña nueva)</span>
+            </a>
+          </p>
+          <p className="mt-6 border-t border-slate-200 pt-5 text-sm leading-6 text-slate-600">
+            Atribución de consulta: Senado de la República, “DIRECTORIO DE SENADORES
+            DE LA REPUBLICA”, Portal de Datos Abiertos,{" "}
+            <a className="underline" href={senatorsUrl}>
+              {senatorsUrl}
+            </a>
+            , licencia CC BY-SA 4.0 declarada; consultado el 2 de diciembre de 2026.
+          </p>
+        </section>
+      )}
 
       {matchingSourceIds.has("divipole") && (
         <section

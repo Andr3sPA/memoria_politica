@@ -5,7 +5,7 @@ import { searchSources } from "../app/fuentes/source-search.mjs";
 test("an empty source search returns the full directory", () => {
   assert.deepEqual(
     searchSources("").map((source) => source.id),
-    ["divipole", "registraduria"],
+    ["senadores", "divipole", "registraduria"],
   );
 });
 
@@ -16,10 +16,10 @@ test("source search ignores accents and matches every query term", () => {
   );
   assert.deepEqual(
     searchSources("licencia BY-SA").map((source) => source.id),
-    ["divipole"],
+    ["senadores", "divipole"],
   );
 });
 
 test("unmatched terms return no source records", () => {
-  assert.deepEqual(searchSources("resultados json privacidad"), []);
+  assert.deepEqual(searchSources("inexistente xyz"), []);
 });

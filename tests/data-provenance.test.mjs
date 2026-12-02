@@ -18,6 +18,21 @@ test("validates the Divipole provenance manifest without importing rows", async 
   assert.equal(result.ingestion.status, "blocked");
 });
 
+test("validates the senators directory as blocked without importing profiles", async () => {
+  const manifest = JSON.parse(
+    await readFile("data/manifests/sjwx-dr6n.json", "utf8"),
+  );
+  const result = validateDataManifest(manifest);
+
+  assert.equal(result.id, "sjwx-dr6n");
+  assert.equal(result.source.publisher, "Senado de la República");
+  assert.equal(result.rights.status, "declared");
+  assert.equal(result.verification.qualityStatus, "blocked");
+  assert.equal(result.privacy.status, "blocked");
+  assert.equal(result.ingestion.imported, false);
+  assert.equal(result.ingestion.status, "blocked");
+});
+
 test("rejects unapproved or inconsistent ingestion state", () => {
   const manifest = JSON.parse(
     readFileSync("data/manifests/mv2e-prx5.json", "utf8"),
