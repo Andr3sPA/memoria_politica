@@ -1,7 +1,8 @@
 import { neon } from "@neondatabase/serverless";
 import { publishedAttendance } from "../data/published-attendance.mjs";
+import { loadDatabaseUrl } from "./database-environment.mjs";
 
-const databaseUrl = process.env.DATABASE_URL?.trim();
+const databaseUrl = loadDatabaseUrl();
 if (!databaseUrl) {
   throw new Error("DATABASE_URL no está configurada.");
 }
