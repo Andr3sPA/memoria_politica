@@ -1,3 +1,4 @@
+import attendanceSource from "@/data/manifests/48i3-vuny.json";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -133,6 +134,29 @@ async function SourceDirectory({
           ni servicios externos.
         </p>
       </form>
+
+      {matchingSourceIds.has("asistencia") && (
+        <section
+          aria-labelledby="asistencia-title"
+          className="mt-8 max-w-3xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+        >
+          <p className="text-sm font-semibold text-emerald-800">Datos publicados</p>
+          <h2 id="asistencia-title" className="mt-2 text-xl font-bold text-slate-950">
+            Asistencia a sesiones plenarias
+          </h2>
+          <p className="mt-3 leading-7 text-slate-700">
+            {attendanceSource.source.publisher} publica este conjunto en Datos.gov.co
+            con el identificador {attendanceSource.id}. La adaptación del sitio
+            conserva el nombre público, el partido, la circunscripción, la fecha
+            y una categoría general de asistencia.
+          </p>
+          <div className="mt-4 flex flex-wrap gap-x-5 gap-y-3 text-sm font-semibold text-blue-700">
+            <Link href="/asistencia" className="underline underline-offset-4">Consultar registros publicados</Link>
+            <a href={attendanceSource.source.catalogUrl} className="underline underline-offset-4">Ficha oficial</a>
+            <a href={attendanceSource.rights.licenseUrl} className="underline underline-offset-4">Licencia CC BY-SA 4.0</a>
+          </div>
+        </section>
+      )}
 
       {matchingSourceIds.has("senadores") && (
         <section

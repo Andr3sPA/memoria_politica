@@ -6,6 +6,8 @@ La web lee 1.440 registros minimizados de asistencia desde el repositorio. Neon 
 
 ## Completado
 
+- El directorio de fuentes incluye la ficha de asistencia de la Cámara de Representantes, localizable por institución o identificador del conjunto. Enlaza el catálogo oficial, la licencia CC BY-SA 4.0 y los registros publicados. Pasaron 94 pruebas, lint, TypeScript y build. En Chromium se verificaron la búsqueda y el enlace al listado.
+
 - La portada muestra la cobertura de la asistencia publicada y enlaza directamente al listado y al resumen por sesión. Los totales se calculan durante el build a partir del conjunto local. Pasaron 93 pruebas, lint, TypeScript y el build. Se verificaron los enlaces por teclado y la cobertura en Chromium móvil y escritorio.
 
 - El importador valida que cada registro tenga una URL de detalle válida y única antes de actualizar la publicación. La suite confirmó que las 1.440 rutas publicadas son válidas y únicas. Pasaron 93 pruebas, lint, TypeScript y el build de producción.

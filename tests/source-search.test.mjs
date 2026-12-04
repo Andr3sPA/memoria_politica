@@ -5,7 +5,7 @@ import { searchSources } from "../app/fuentes/source-search.mjs";
 test("an empty source search returns the full directory", () => {
   assert.deepEqual(
     searchSources("").map((source) => source.id),
-    ["senadores", "divipole", "registraduria"],
+    ["asistencia", "senadores", "divipole", "registraduria"],
   );
 });
 
@@ -16,10 +16,15 @@ test("source search ignores accents and matches every query term", () => {
   );
   assert.deepEqual(
     searchSources("licencia BY-SA").map((source) => source.id),
-    ["senadores", "divipole"],
+    ["asistencia", "senadores", "divipole"],
   );
 });
 
 test("unmatched terms return no source records", () => {
   assert.deepEqual(searchSources("inexistente xyz"), []);
+});
+
+test("finds the published attendance source by institution or dataset ID", () => {
+  assert.deepEqual(searchSources("camara plenarias").map(({ id }) => id), ["asistencia"]);
+  assert.deepEqual(searchSources("48i3-vuny").map(({ id }) => id), ["asistencia"]);
 });

@@ -1,5 +1,12 @@
 export const sourceCatalog = [
   {
+    id: "asistencia",
+    searchableText: [
+      "48i3-vuny Cámara de Representantes ASISTENCIA HONORABLES REPRESENTANTES SESIONES PLENARIAS",
+      "Datos.gov.co JSON CSV registros publicados licencia Creative Commons Atribución CompartirIgual CC BY-SA 4.0",
+    ].join(" "),
+  },
+  {
     id: "senadores",
     searchableText: [
       "Directorio de Senadores de la República",
