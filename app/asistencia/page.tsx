@@ -14,6 +14,7 @@ type SearchParams = Promise<{
   q?: string | string[];
   status?: string | string[];
   date?: string | string[];
+  department?: string | string[];
   page?: string | string[];
 }>;
 
@@ -31,6 +32,11 @@ function normalize(value: string) {
 
 const PAGE_SIZE = 20;
 const validStatuses = Object.keys(attendanceStatusLabels);
+
+const departments = new Set(
+  publishedAttendance.records.map(({ department }) => department),
+);
+const departmentOptions = [...departments].sort(new Intl.Collator("es-CO").compare);
 
 const searchableAttendance = publishedAttendance.records.map((record) => ({
   record,
@@ -103,15 +109,20 @@ async function AttendanceDirectory({
   const query = getSingleValue(params.q).trim().slice(0, 120);
   const status = getSingleValue(params.status);
   const date = getSingleValue(params.date).trim();
+  const department = getSingleValue(params.department);
   const pageValue = getSingleValue(params.page);
   const requestedPage = pageValue === "" ? 1 : Number(pageValue);
-  const repeatedParameter = [params.q, params.status, params.date, params.page].some(Array.isArray);
+  const repeatedParameter = [
+    params.q, params.status, params.date, params.department, params.page,
+  ].some(Array.isArray);
 
   let filterError: string | undefined;
   if (repeatedParameter) {
     filterError = "Usa un solo valor para cada filtro.";
   } else if (status && !validStatuses.includes(status)) {
     filterError = "El estado seleccionado no está disponible.";
+  } else if (department && !departments.has(department)) {
+    filterError = "El departamento o circunscripción seleccionado no está disponible.";
   } else if (date && !isAttendanceDate(date)) {
     filterError = "Ingresa una fecha válida en el formato AAAA-MM-DD.";
   } else if (
@@ -128,6 +139,7 @@ async function AttendanceDirectory({
     : searchableAttendance.filter(({ record, searchable }) =>
         (!status || record.status === status) &&
         (!date || record.date === date) &&
+        (!department || record.department === department) &&
         terms.every((term) => searchable.includes(term)),
       );
   const pageCount = Math.max(1, Math.ceil(records.length / PAGE_SIZE));
@@ -140,6 +152,7 @@ async function AttendanceDirectory({
     if (query) filters.set("q", query);
     if (date) filters.set("date", date);
     if (status) filters.set("status", status);
+    if (department) filters.set("department", department);
     if (target > 1) filters.set("page", String(target));
     const search = filters.toString();
     return search ? `/asistencia?${search}` : "/asistencia";
@@ -148,6 +161,7 @@ async function AttendanceDirectory({
   return (
     <>
       <form
+        key={JSON.stringify([query, department, date, status, page])}
         action="/asistencia"
         method="get"
         role="search"
@@ -197,6 +211,22 @@ async function AttendanceDirectory({
             ))}
           </select>
         </div>
+        <div className="min-w-0 sm:col-span-2">
+          <label htmlFor="attendance-department" className="block font-semibold text-slate-950">
+            Departamento o circunscripción
+          </label>
+          <select
+            id="attendance-department"
+            name="department"
+            defaultValue={departments.has(department) ? department : ""}
+            className="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-950"
+          >
+            <option value="">Todos según la fuente</option>
+            {departmentOptions.map((value) => (
+              <option key={value} value={value}>{value}</option>
+            ))}
+          </select>
+        </div>
         <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
           <button
             type="submit"
@@ -204,7 +234,7 @@ async function AttendanceDirectory({
           >
             Buscar asistencia
           </button>
-          {(query || date || status || pageValue || filterError) && (
+          {(query || date || status || department || pageValue || filterError) && (
             <Link className="font-semibold text-blue-700 underline underline-offset-4" href="/asistencia">
               Limpiar filtros
             </Link>

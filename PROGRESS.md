@@ -6,6 +6,8 @@ La web lee 1.440 registros minimizados de asistencia desde el repositorio. Neon 
 
 ## Completado
 
+- Se añadió un filtro exacto de departamento o circunscripción en `/asistencia`, con opciones derivadas del conjunto publicado. Conserva las etiquetas de origen y se combina con la búsqueda, la fecha y el estado al paginar. Pasaron 91 pruebas, lint, TypeScript y el build de producción. En Chromium se verificaron la selección, la paginación, la combinación y limpieza de filtros, y el rechazo de valores desconocidos o repetidos.
+
 - Se añadió una descarga CSV de los registros minimizados desde `/asistencia/sesiones`. Incluye cinco columnas públicas, UTF-8 y escape de valores para hojas de cálculo. Los enlaces de procedencia y licencia acompañan la descarga. El build confirma que la ruta es estática. Pasaron 91 pruebas, lint y TypeScript, y Chromium descargó por teclado el archivo con los 1.440 registros.
 
 - El importador de asistencia exige el manifiesto aprobado y valida el catálogo antes de descargar filas. Rechaza descargas que superarían 5.000 filas y sustituye el archivo publicado solo después de preparar un lote válido. Las aprobaciones del manifiesto se conservan. Pasaron 90 pruebas, lint, TypeScript, el build y la validación del manifiesto vigente. Se probaron las respuestas del catálogo y de la descarga con datos de prueba.
