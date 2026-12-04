@@ -6,6 +6,8 @@ La web lee 1.440 registros minimizados de asistencia desde el repositorio. Neon 
 
 ## Completado
 
+- El listado de asistencia muestra los filtros aplicados junto a los resultados. Permite quitar cada criterio y volver a la primera página conservando los demás en la URL. Pasaron 94 pruebas, lint, TypeScript y build. En Chromium se verificaron el retiro por teclado, la paginación y una búsqueda larga en móvil.
+
 - El listado de asistencia permite mostrar primero las sesiones más recientes. La selección se conserva al paginar y el orden de publicación es el predeterminado. El orden alternativo se calcula una vez al cargar el módulo. Pasaron 94 pruebas, lint, TypeScript y build. En Chromium se verificaron el orden por defecto, el filtro combinado, la paginación, la limpieza y un valor inválido.
 
 - La ficha de la Cámara de Representantes muestra el período cubierto por la asistencia y la fecha de consulta de la fuente, calculados a partir de la publicación local. El listado de asistencia enlaza directamente a esa ficha. Pasaron 94 pruebas, lint, TypeScript y build. En Chromium se comprobó el enlace y las tres fechas en móvil.

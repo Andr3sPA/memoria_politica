@@ -163,14 +163,20 @@ async function AttendanceDirectory({
   const start = (page - 1) * PAGE_SIZE;
   const visibleRecords = records.slice(start, start + PAGE_SIZE);
 
-  function pageHref(target: number) {
+  const activeFilters = [
+    { key: "q", value: query, label: query, name: "Búsqueda" },
+    { key: "date", value: date, label: validDate ? formatAttendanceDate(date) : date, name: "Fecha" },
+    { key: "status", value: status, label: getAttendanceStatusLabel(status), name: "Estado" },
+    { key: "department", value: department, label: department, name: "Circunscripción" },
+    { key: "sort", value: sort, label: "Sesiones más recientes primero", name: "Orden" },
+  ].filter(({ value }) => value !== "");
+
+  function resultsHref(targetPage = 1, excludedFilter?: string) {
     const filters = new URLSearchParams();
-    if (query) filters.set("q", query);
-    if (date) filters.set("date", date);
-    if (status) filters.set("status", status);
-    if (department) filters.set("department", department);
-    if (sort) filters.set("sort", sort);
-    if (target > 1) filters.set("page", String(target));
+    for (const { key, value } of activeFilters) {
+      if (key !== excludedFilter) filters.set(key, value);
+    }
+    if (targetPage > 1) filters.set("page", String(targetPage));
     const search = filters.toString();
     return search ? `/asistencia?${search}` : "/asistencia";
   }
@@ -286,6 +292,28 @@ async function AttendanceDirectory({
         </p>
       ) : (
         <>
+          {activeFilters.length > 0 && (
+            <section aria-labelledby="attendance-active-filters" className="mt-6 max-w-3xl">
+              <h2 id="attendance-active-filters" className="text-sm font-semibold text-slate-950">
+                Filtros aplicados
+              </h2>
+              <ul className="mt-2 flex flex-wrap gap-2">
+                {activeFilters.map(({ key, label, name }) => (
+                  <li key={key} className="max-w-full">
+                    <Link
+                      href={resultsHref(1, key)}
+                      prefetch={false}
+                      className="inline-flex max-w-full items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-blue-700 hover:bg-slate-100"
+                    >
+                      <span className="sr-only">Quitar </span>
+                      <span className="min-w-0 break-all">{name} · {label}</span>
+                      <span aria-hidden="true">×</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
           <p role="status" aria-live="polite" className="mt-6 max-w-3xl text-sm text-slate-700">
             {records.length > 0
               ? `Mostrando ${start + 1}–${start + visibleRecords.length} de ${records.length} registros.`
@@ -323,13 +351,13 @@ async function AttendanceDirectory({
           {pageCount > 1 && (
             <nav aria-label="Paginación de asistencia" className="mt-6 flex flex-wrap items-center gap-4 text-sm">
               {page > 1 && (
-                <Link prefetch={false} className="font-semibold text-blue-700 underline underline-offset-4" href={pageHref(page - 1)}>
+                <Link prefetch={false} className="font-semibold text-blue-700 underline underline-offset-4" href={resultsHref(page - 1)}>
                   Anterior
                 </Link>
               )}
               <span>Página {page} de {pageCount}</span>
               {page < pageCount && (
-                <Link prefetch={false} className="font-semibold text-blue-700 underline underline-offset-4" href={pageHref(page + 1)}>
+                <Link prefetch={false} className="font-semibold text-blue-700 underline underline-offset-4" href={resultsHref(page + 1)}>
                   Siguiente
                 </Link>
               )}
