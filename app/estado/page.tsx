@@ -29,8 +29,7 @@ export default function StatusPage() {
           Estado del MVP
         </h1>
         <p className="mt-6 text-lg leading-8 text-slate-700">
-          Esta página resume qué existe hoy y qué falta antes de considerar el
-          proyecto listo para publicar datos o desplegarse en Vercel.
+          Consulta qué datos están publicados y qué fuentes siguen en revisión.
         </p>
       </header>
 
@@ -48,11 +47,15 @@ export default function StatusPage() {
           <ul className="mt-3 list-disc space-y-2 pl-5 leading-7 text-slate-700">
             <li>
               Páginas públicas de inicio, fuentes y metodología, con búsqueda en el
-              directorio de fuentes.
+              directorio de fuentes. El buscador solo revisa fichas documentadas.
             </li>
             <li>Manifiestos de procedencia validados localmente.</li>
-            <li>Esquema de registros normalizados validado localmente; sin registros importados.</li>
-            <li>Interfaz pública de consulta con filtros; todavía sin registros aprobados.</li>
+            <li>
+              <Link href="/asistencia" className="font-semibold text-blue-700 underline underline-offset-4">
+                Asistencia a sesiones plenarias
+              </Link>{" "}
+              con búsqueda, filtros y detalle por representante y fecha.
+            </li>
             <li>Navegación accesible y página 404 personalizada.</li>
           </ul>
         </section>
@@ -68,10 +71,9 @@ export default function StatusPage() {
             Integración de datos
           </h2>
           <p className="mt-3 leading-7 text-slate-700">
-            No se han integrado conjuntos de datos ni hay registros disponibles para
-            consulta pública. La interfaz solo muestra el estado vacío hasta que se
-            aprueben derechos, calidad y privacidad y se importen registros autorizados;
-            el buscador de fuentes solo revisa fichas documentadas.
+            Los puestos de votación y el directorio de senadores siguen en revisión.
+            La consulta general y el directorio de perfiles solo incorporarán
+            registros con derechos, calidad y privacidad aprobados.
           </p>
         </section>
       </div>
@@ -81,17 +83,15 @@ export default function StatusPage() {
         className="mt-8 max-w-3xl rounded-2xl border border-amber-200 bg-amber-50 p-6 shadow-sm"
       >
         <p className="text-sm font-semibold uppercase tracking-wide text-amber-900">
-          Decisión de despliegue
+          Alojamiento
         </p>
         <h2 id="deployment-title" className="mt-3 text-2xl font-semibold text-slate-950">
-          No desplegar todavía
+          Sitio público y API opcional
         </h2>
         <p className="mt-3 leading-7 text-slate-700">
-          El esqueleto compila sin credenciales, pero aún no integra el componente
-          esencial de consulta con datos aprobados. No se modificó el archivo real
-          de variables de entorno. Las variables futuras quedan documentadas en
-          <code className="ml-1 rounded bg-white px-1 py-0.5 text-sm">.env.example</code>
-          {" "}sin introducir valores.
+          Las páginas públicas funcionan en Vercel sin credenciales. La API
+          de asistencia requiere una conexión a Neon y la tabla de asistencia
+          configurada.
         </p>
       </section>
 

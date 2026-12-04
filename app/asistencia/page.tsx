@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { publishedAttendance } from "@/data/published-attendance.mjs";
-import { slugifyRepresentative } from "./attendance-utils.mjs";
+import { isAttendanceDate, slugifyRepresentative } from "./attendance-utils.mjs";
 
 export const metadata: Metadata = {
   title: "Asistencia legislativa",
@@ -14,6 +14,7 @@ type SearchParams = Promise<{
   q?: string | string[];
   status?: string | string[];
   date?: string | string[];
+  page?: string | string[];
 }>;
 
 function getSingleValue(value: string | string[] | undefined) {
@@ -27,6 +28,14 @@ function normalize(value: string) {
     .toLowerCase()
     .trim();
 }
+
+const PAGE_SIZE = 20;
+const validStatuses = ["asistio", "no_asistio", "excusa", "no_reportado"];
+
+const searchableAttendance = publishedAttendance.records.map((record) => ({
+  record,
+  searchable: normalize(`${record.representative} ${record.party} ${record.department}`),
+}));
 
 export default function AttendancePage({
   searchParams,
@@ -88,42 +97,47 @@ async function AttendanceDirectory({
   const query = getSingleValue(params.q).trim().slice(0, 120);
   const status = getSingleValue(params.status);
   const date = getSingleValue(params.date).trim();
-  const validStatuses = ["asistio", "no_asistio", "excusa", "no_reportado"];
-  const repeatedParameter =
-    Array.isArray(params.q) ||
-    Array.isArray(params.status) ||
-    Array.isArray(params.date);
-  const invalidStatus = status !== "" && !validStatuses.includes(status);
-  const validDate =
-    date === "" ||
-    (/^\d{4}-\d{2}-\d{2}$/.test(date) &&
-      !Number.isNaN(new Date(`${date}T00:00:00.000Z`).getTime()));
-  const filterError = repeatedParameter
-    ? "Usa un solo valor para cada filtro."
-    : invalidStatus
-      ? "El estado seleccionado no está disponible."
-      : !validDate
-        ? "La fecha debe usar el formato AAAA-MM-DD."
-        : undefined;
+  const pageValue = getSingleValue(params.page);
+  const requestedPage = pageValue === "" ? 1 : Number(pageValue);
+  const repeatedParameter = [params.q, params.status, params.date, params.page].some(Array.isArray);
+
+  let filterError: string | undefined;
+  if (repeatedParameter) {
+    filterError = "Usa un solo valor para cada filtro.";
+  } else if (status && !validStatuses.includes(status)) {
+    filterError = "El estado seleccionado no está disponible.";
+  } else if (date && !isAttendanceDate(date)) {
+    filterError = "Ingresa una fecha válida en el formato AAAA-MM-DD.";
+  } else if (
+    !Number.isSafeInteger(requestedPage) ||
+    (pageValue !== "" && !/^[1-9]\d*$/.test(pageValue))
+  ) {
+    filterError = "Ingresa un número de página válido.";
+  }
 
   const normalizedQuery = normalize(query);
-  const records = publishedAttendance.records.filter((record) => {
-    if (status && record.status !== status) {
-      return false;
-    }
-    if (date && record.date !== date) {
-      return false;
-    }
-    if (!normalizedQuery) {
-      return true;
-    }
-    const searchable = normalize(
-      `${record.representative} ${record.party} ${record.department}`,
-    );
-    return normalizedQuery
-      .split(/\s+/)
-      .every((term) => searchable.includes(term));
-  });
+  const terms = normalizedQuery ? normalizedQuery.split(/\s+/) : [];
+  const records = filterError
+    ? []
+    : searchableAttendance.filter(({ record, searchable }) =>
+        (!status || record.status === status) &&
+        (!date || record.date === date) &&
+        terms.every((term) => searchable.includes(term)),
+      );
+  const pageCount = Math.max(1, Math.ceil(records.length / PAGE_SIZE));
+  const page = Math.min(requestedPage, pageCount);
+  const start = (page - 1) * PAGE_SIZE;
+  const visibleRecords = records.slice(start, start + PAGE_SIZE);
+
+  function pageHref(target: number) {
+    const filters = new URLSearchParams();
+    if (query) filters.set("q", query);
+    if (date) filters.set("date", date);
+    if (status) filters.set("status", status);
+    if (target > 1) filters.set("page", String(target));
+    const search = filters.toString();
+    return search ? `/asistencia?${search}` : "/asistencia";
+  }
 
   return (
     <>
@@ -132,51 +146,64 @@ async function AttendanceDirectory({
         method="get"
         role="search"
         aria-label="Buscar asistencia legislativa"
-        className="mt-8 max-w-3xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+        className="mt-8 grid max-w-3xl gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:grid-cols-2 sm:p-6"
       >
-        <label htmlFor="attendance-query" className="block font-semibold text-slate-950">
-          Nombre, partido o departamento
-        </label>
-        <input
-          id="attendance-query"
-          name="q"
-          type="search"
-          maxLength={120}
-          defaultValue={query}
-          className="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-950"
-        />
-        <label htmlFor="attendance-date" className="mt-4 block font-semibold text-slate-950">
-          Fecha de sesión
-        </label>
-        <input
-          id="attendance-date"
-          name="date"
-          type="date"
-          defaultValue={date}
-          className="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-950"
-        />
-        <label htmlFor="attendance-status" className="mt-4 block font-semibold text-slate-950">
-          Estado general
-        </label>
-        <select
-          id="attendance-status"
-          name="status"
-          defaultValue={status}
-          className="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-950"
-        >
-          <option value="">Todos los estados</option>
-          {validStatuses.map((value) => (
-            <option key={value} value={value}>
-              {value.replaceAll("_", " ")}
-            </option>
-          ))}
-        </select>
-        <button
-          type="submit"
-          className="mt-4 rounded-lg bg-blue-700 px-4 py-2 font-semibold text-white hover:bg-blue-900"
-        >
-          Buscar asistencia
-        </button>
+        <div className="sm:col-span-2">
+          <label htmlFor="attendance-query" className="block font-semibold text-slate-950">
+            Nombre, partido o departamento
+          </label>
+          <input
+            id="attendance-query"
+            name="q"
+            type="search"
+            maxLength={120}
+            defaultValue={query}
+            className="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-950"
+          />
+        </div>
+        <div className="min-w-0">
+          <label htmlFor="attendance-date" className="block font-semibold text-slate-950">
+            Fecha de sesión
+          </label>
+          <input
+            id="attendance-date"
+            name="date"
+            type="date"
+            defaultValue={date}
+            className="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-950"
+          />
+        </div>
+        <div>
+          <label htmlFor="attendance-status" className="block font-semibold text-slate-950">
+            Estado general
+          </label>
+          <select
+            id="attendance-status"
+            name="status"
+            defaultValue={status}
+            className="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-950"
+          >
+            <option value="">Todos los estados</option>
+            {validStatuses.map((value) => (
+              <option key={value} value={value}>
+                {value.replaceAll("_", " ")}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
+          <button
+            type="submit"
+            className="rounded-lg bg-blue-700 px-4 py-2 font-semibold text-white hover:bg-blue-900"
+          >
+            Buscar asistencia
+          </button>
+          {(query || date || status || pageValue || filterError) && (
+            <Link className="font-semibold text-blue-700 underline underline-offset-4" href="/asistencia">
+              Limpiar filtros
+            </Link>
+          )}
+        </div>
       </form>
 
       {filterError ? (
@@ -186,7 +213,9 @@ async function AttendanceDirectory({
       ) : (
         <>
           <p role="status" aria-live="polite" className="mt-6 max-w-3xl text-sm text-slate-700">
-            {records.length} registros minimizados de asistencia.
+            {records.length > 0
+              ? `Mostrando ${start + 1}–${start + visibleRecords.length} de ${records.length} registros.`
+              : "0 registros de asistencia."}
           </p>
           {records.length === 0 ? (
             <p className="mt-4 max-w-3xl rounded-2xl border border-slate-200 bg-white p-6 text-slate-700">
@@ -194,7 +223,7 @@ async function AttendanceDirectory({
             </p>
           ) : (
             <ul className="mt-4 max-w-3xl space-y-3">
-              {records.slice(0, 100).map((record) => (
+              {visibleRecords.map(({ record }) => (
                 <li
                   key={`${record.representative}:${record.date}`}
                   className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
@@ -207,6 +236,7 @@ async function AttendanceDirectory({
                     {record.date} · {record.status.replaceAll("_", " ")}
                   </p>
                   <Link
+                    prefetch={false}
                     className="mt-3 inline-block font-semibold text-blue-700 underline underline-offset-4"
                     href={`/asistencia/${encodeURIComponent(slugifyRepresentative(record.representative))}/${encodeURIComponent(record.date)}`}
                   >
@@ -215,6 +245,21 @@ async function AttendanceDirectory({
                 </li>
               ))}
             </ul>
+          )}
+          {pageCount > 1 && (
+            <nav aria-label="Paginación de asistencia" className="mt-6 flex flex-wrap items-center gap-4 text-sm">
+              {page > 1 && (
+                <Link prefetch={false} className="font-semibold text-blue-700 underline underline-offset-4" href={pageHref(page - 1)}>
+                  Anterior
+                </Link>
+              )}
+              <span>Página {page} de {pageCount}</span>
+              {page < pageCount && (
+                <Link prefetch={false} className="font-semibold text-blue-700 underline underline-offset-4" href={pageHref(page + 1)}>
+                  Siguiente
+                </Link>
+              )}
+            </nav>
           )}
         </>
       )}

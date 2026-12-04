@@ -6,7 +6,7 @@ El proyecto no publica datos políticos hasta comprobar su procedencia, fecha y 
 
 ## Estado
 
-Fase inicial: fundación y esqueleto web.
+La ruta `/asistencia` publica 1.440 registros minimizados de sesiones plenarias, con búsqueda, filtros, detalle y páginas de 20 resultados. Lee el conjunto local de la Cámara de Representantes (`48i3-vuny`).
 
 Consulta `PLAN.md` para objetivos y fases, `PROGRESS.md` para avance y `docs/DATA_SOURCES.md` para fuentes.
 
@@ -17,7 +17,7 @@ La auditoría opcional `npm run data:audit:coordinates` hace una sola consulta a
 
 El esquema de registros normalizados se puede validar sin publicar datos con `npm run record:validate -- --record <registro.json> --manifest <manifiesto.json>`. Solo acepta registros ligados a un manifiesto con derechos, calidad, privacidad e ingestión aprobados. El comando no descarga ni importa datos; el candidato actual permanece bloqueado y no se incluye ningún registro político.
 
-La función `queryPoliticalRecords` de `scripts/political-record-query.mjs` permite filtrar registros ya normalizados por texto, tipo y fechas, con límite y paginación acotados. Solo admite registros con manifiestos completados e importados; no hay registros de producción.
+La función `queryPoliticalRecords` de `scripts/political-record-query.mjs` permite filtrar registros ya normalizados por texto, tipo y fechas, con límite y paginación acotados. Solo admite registros con manifiestos completados e importados; el registro general sigue vacío.
 
 La ruta `/consulta` presenta la interfaz pública para buscar registros aprobados con filtros y paginación acotada. Lee únicamente `data/published-records.mjs`, que se mantiene vacío hasta que derechos, calidad y privacidad estén aprobados; no consulta fuentes externas ni muestra el conjunto candidato bloqueado.
 
@@ -41,13 +41,13 @@ npm run build
 
 ## Neon PostgreSQL
 
-Las páginas públicas y el build estático funcionan sin conexión a la base de datos. El endpoint dinámico `GET /api/asistencia` consulta hasta 50 registros minimizados (máximo 100) y responde con `database_not_configured` o `database_unavailable` cuando no puede consultar. No se conecta durante el build.
+Las páginas públicas y el build estático funcionan sin conexión a la base de datos. El endpoint dinámico `GET /api/asistencia` consulta hasta 50 registros minimizados (máximo 100) y responde con `database_not_configured` o `database_unavailable` cuando no puede consultar. No se conecta durante el build. Vercel puede reutilizar respuestas exitosas durante cinco minutos y servirlas hasta un minuto adicional mientras se actualizan. La caché cubre la URL sin parámetros y las variantes canónicas `?limit=1` a `?limit=100`.
 
 Para habilitarlo, configura solo `DATABASE_URL` en `.env.local` (local) o como secreto del entorno donde se ejecute el servidor. En el SQL Editor de Neon, aplica `db/migrations/0001_attendance_records.sql`; luego, si quieres añadir los registros minimizados ya publicados, ejecuta `npm run db:seed-attendance`. El comando carga automáticamente esa variable desde `.env.local` o desde el entorno ya configurado y no muestra su valor. La migración solo crea la tabla y el índice si faltan; la carga solo inserta filas nuevas y no actualiza ni elimina las existentes. No copies credenciales a Git, documentación, issues o chat.
 
 El endpoint es de lectura; no aplica migraciones ni importa datos automáticamente. La integración con Neon es opcional y no es requisito para generar o servir las páginas estáticas.
 
-El usuario también indicó los nombres `DATOS_GOV_CLAVE_ID` y `DATOS_GOV_CLAVE_SECRETA`; el código no los consume y su servicio/API de destino no está verificado. Están solo como placeholders comentados en `.env.example`; no los configures en Vercel hasta confirmar una integración que los use. El endpoint público de Datos.gov.co probado no necesitó credenciales; no hay pipeline de ingestión implementado.
+El usuario también indicó los nombres `DATOS_GOV_CLAVE_ID` y `DATOS_GOV_CLAVE_SECRETA`; el código no los consume y su servicio/API de destino no está verificado. Están solo como placeholders comentados en `.env.example`; no los configures en Vercel hasta confirmar una integración que los use. El endpoint público de Datos.gov.co probado no necesitó credenciales; el comando `npm run data:import-attendance` prepara el conjunto de asistencia para publicación local.
 
 ### Gemini (herramienta local opcional)
 

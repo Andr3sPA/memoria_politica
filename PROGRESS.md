@@ -2,9 +2,11 @@
 
 ## Estado actual
 
-Página de fuentes oficiales creada; la web permanece estática y no llama a Gemini. El primer candidato de datos se verificó en Datos.gov.co, pero no se han importado filas porque faltan controles de calidad y privacidad.
+La web lee 1.440 registros minimizados de asistencia desde el repositorio. Neon es opcional para la API de asistencia y Gemini se usa solo desde la herramienta editorial local. Divipole y el directorio de senadores siguen bloqueados por revisión.
 
 ## Completado
+
+- Se paginó `/asistencia` a 20 resultados, con filtros conservados, un formulario adaptable y sin precarga de los enlaces del listado. La API opcional usa caché de Vercel para respuestas exitosas con URL canónica.
 
 - Se publicó la ruta `/consulta` con búsqueda, rango de fechas y paginación acotada, alimentada solo por el registro local tipado de publicaciones aprobadas. El registro está vacío porque `mv2e-prx5` sigue bloqueado por calidad/privacidad; la página explica el estado sin inventar resultados y enlaza cada registro a su fuente si se aprueba su publicación. No se conectó una API ni base de datos a la ruta pública.
 - Se añadió lógica local de consulta para registros normalizados, con búsqueda de texto sin distinguir tildes, filtro por tipo/rango de fechas y paginación acotada. Rechaza referencias sin manifiesto y manifiestos que no estén completados/importados. No contiene registros de producción.
@@ -71,7 +73,7 @@ Página de fuentes oficiales creada; la web permanece estática y no llama a Gem
 ## Pendiente
 
 - Aclarar permisos de reutilización del archivo electoral concreto de Registraduría o seleccionar otro conjunto con licencia verificada.
-- Definir esquema y conectar Neon PostgreSQL mediante `DATABASE_URL`.
+- Verificar la conexión real a Neon PostgreSQL mediante `DATABASE_URL` si se habilita la API opcional.
 - Implementar pipeline de procedencia.
 - Integrar un almacenamiento de datos aprobado y un proceso de ingestión reproducible; la consulta permanece vacía hasta entonces.
 - No publicar registros ni habilitar consultas con datos hasta completar la revisión de fuente, derechos, calidad y privacidad e importar registros autorizados.
