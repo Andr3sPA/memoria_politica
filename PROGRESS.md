@@ -6,6 +6,8 @@ La web lee 1.440 registros minimizados de asistencia desde el repositorio. Neon 
 
 ## Completado
 
+- Se añadió una descarga CSV de los registros minimizados desde `/asistencia/sesiones`. Incluye cinco columnas públicas, UTF-8 y escape de valores para hojas de cálculo. Los enlaces de procedencia y licencia acompañan la descarga. El build confirma que la ruta es estática. Pasaron 91 pruebas, lint y TypeScript, y Chromium descargó por teclado el archivo con los 1.440 registros.
+
 - El importador de asistencia exige el manifiesto aprobado y valida el catálogo antes de descargar filas. Rechaza descargas que superarían 5.000 filas y sustituye el archivo publicado solo después de preparar un lote válido. Las aprobaciones del manifiesto se conservan. Pasaron 90 pruebas, lint, TypeScript, el build y la validación del manifiesto vigente. Se probaron las respuestas del catálogo y de la descarga con datos de prueba.
 
 - Se añadió `/asistencia/sesiones` con conteos por estado para las ocho fechas de sesión publicadas. Los conteos se calculan en el build a partir del conjunto local de 1.440 registros. Cada fecha enlaza al listado filtrado y la vista cita a la Cámara de Representantes y la licencia CC BY-SA 4.0. Pasaron las 89 pruebas, lint, TypeScript y build. Se verificaron los conteos, el diseño adaptable y la navegación filtrada en Chromium.
