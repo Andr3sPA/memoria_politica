@@ -1,8 +1,15 @@
-import attendanceSource from "@/data/manifests/48i3-vuny.json";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import attendanceSource from "@/data/manifests/48i3-vuny.json";
+import { publishedAttendance } from "@/data/published-attendance.mjs";
+import { formatAttendanceDate } from "@/app/asistencia/attendance-utils.mjs";
 import { searchSources, sourceCatalog } from "./source-search.mjs";
+
+const attendanceDates = [...new Set(publishedAttendance.records.map(({ date }) => date))].sort();
+const firstAttendanceDate = attendanceDates[0];
+const lastAttendanceDate = attendanceDates.at(-1);
+const attendanceCheckedDate = publishedAttendance.checkedAt.slice(0, 10);
 
 export const metadata: Metadata = {
   title: "Fuentes oficiales",
@@ -150,6 +157,29 @@ async function SourceDirectory({
             conserva el nombre público, el partido, la circunscripción, la fecha
             y una categoría general de asistencia.
           </p>
+          <dl className="mt-4 grid gap-4 border-t border-slate-200 pt-4 text-sm sm:grid-cols-2">
+            <div>
+              <dt className="font-semibold text-slate-950">Período publicado</dt>
+              <dd className="mt-1 text-slate-700">
+                {firstAttendanceDate && lastAttendanceDate ? (
+                  <>
+                    <time dateTime={firstAttendanceDate}>{formatAttendanceDate(firstAttendanceDate)}</time>
+                    {firstAttendanceDate !== lastAttendanceDate && (
+                      <> a <time dateTime={lastAttendanceDate}>{formatAttendanceDate(lastAttendanceDate)}</time></>
+                    )}
+                  </>
+                ) : (
+                  "Sin sesiones publicadas"
+                )}
+              </dd>
+            </div>
+            <div>
+              <dt className="font-semibold text-slate-950">Consulta de la fuente</dt>
+              <dd className="mt-1 text-slate-700">
+                <time dateTime={attendanceCheckedDate}>{formatAttendanceDate(attendanceCheckedDate)}</time>
+              </dd>
+            </div>
+          </dl>
           <div className="mt-4 flex flex-wrap gap-x-5 gap-y-3 text-sm font-semibold text-blue-700">
             <Link href="/asistencia" className="underline underline-offset-4">Consultar registros publicados</Link>
             <a href={attendanceSource.source.catalogUrl} className="underline underline-offset-4">Ficha oficial</a>

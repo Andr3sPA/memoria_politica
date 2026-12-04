@@ -91,9 +91,9 @@ export default function AttendancePage({
       <nav aria-label="Páginas relacionadas" className="mt-8 flex flex-wrap gap-x-6 gap-y-3">
         <Link
           className="font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4"
-          href="/fuentes"
+          href={{ pathname: "/fuentes", query: { q: publishedAttendance.sourceId } }}
         >
-          Revisar fuentes
+          Ver ficha de la fuente
         </Link>
         <Link
           className="font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4"
