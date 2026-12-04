@@ -55,7 +55,7 @@ test("attendance database access stays request-time and schema creation is addit
   assert.match(seed, /loadDatabaseUrl\(\)/);
   assert.match(route, /export async function GET/);
   assert.doesNotMatch(route, /export const (dynamic|runtime)/);
-  assert.ok(route.indexOf("listAttendanceRecords(limit)") > route.indexOf("export async function GET"));
+  assert.ok(route.indexOf("listAttendanceRecords(limit, process.env, signal)") > route.indexOf("export async function GET"));
   assert.match(route, /database_not_configured/);
   assert.match(route, /database_unavailable/);
   assert.match(migration, /CREATE TABLE IF NOT EXISTS/);
