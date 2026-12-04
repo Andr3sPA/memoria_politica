@@ -6,6 +6,8 @@ La web lee 1.440 registros minimizados de asistencia desde el repositorio. Neon 
 
 ## Completado
 
+- Se añadió validación automática de los PR a `main` con Node.js 24, pruebas, lint y build de producción. El flujo usa permisos de lectura, caché de npm y cancela ejecuciones reemplazadas del mismo PR.
+
 - El detalle de asistencia enlaza otras fechas con el mismo nombre y departamento o circunscripción, ordenadas de más reciente a más antigua. También enlaza el listado filtrado por la fecha actual y la ficha oficial de la fuente. Pasaron 92 pruebas, lint, TypeScript y el build de producción. En Chromium se comprobó el orden de las fechas, el detalle enlazado y el regreso al listado filtrado.
 
 - Se añadió un filtro exacto de departamento o circunscripción en `/asistencia`, con opciones derivadas del conjunto publicado. Conserva las etiquetas de origen y se combina con la búsqueda, la fecha y el estado al paginar. Pasaron 91 pruebas, lint, TypeScript y el build de producción. En Chromium se verificaron la selección, la paginación, la combinación y limpieza de filtros, y el rechazo de valores desconocidos o repetidos.

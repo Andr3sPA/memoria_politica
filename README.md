@@ -39,6 +39,8 @@ npm test
 npm run build
 ```
 
+Los PR a `main` ejecutan pruebas, lint y el build de producción en GitHub Actions con Node.js 24. El build incluye la comprobación de TypeScript. El flujo usa la caché de npm y cancela las ejecuciones anteriores del mismo PR al recibir cambios.
+
 ## Neon PostgreSQL
 
 Las páginas públicas y el build estático funcionan sin conexión a la base de datos. El endpoint dinámico `GET /api/asistencia` consulta hasta 50 registros minimizados (máximo 100) y responde con `database_not_configured` o `database_unavailable` cuando no puede consultar. No se conecta durante el build. Vercel puede reutilizar respuestas exitosas durante cinco minutos y servirlas hasta un minuto adicional mientras se actualizan. La caché cubre la URL sin parámetros y las variantes canónicas `?limit=1` a `?limit=100`.
