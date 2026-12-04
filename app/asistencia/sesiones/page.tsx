@@ -29,6 +29,15 @@ export default function AttendanceSessionsPage() {
         Los conteos corresponden a los registros publicados por fecha. La cobertura
         depende del conjunto de datos de la Cámara de Representantes.
       </p>
+      {sessions.length > 0 && (
+        <p className="mt-4 text-sm text-slate-700">
+          <a href="/asistencia/descarga" download className="font-semibold text-blue-700 underline underline-offset-4">
+            Descargar registros de asistencia (CSV)
+          </a>
+          {" · Adaptación minimizada bajo "}
+          <a href={source.rights.licenseUrl} className="text-blue-700 underline underline-offset-4">CC BY-SA 4.0</a>
+        </p>
+      )}
 
       {sessions.length === 0 ? (
         <p className="mt-6 text-slate-700">No hay fechas de sesión publicadas.</p>
