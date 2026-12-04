@@ -6,6 +6,8 @@ La web lee 1.440 registros minimizados de asistencia desde el repositorio. Neon 
 
 ## Completado
 
+- La portada muestra la cobertura de la asistencia publicada y enlaza directamente al listado y al resumen por sesión. Los totales se calculan durante el build a partir del conjunto local. Pasaron 93 pruebas, lint, TypeScript y el build. Se verificaron los enlaces por teclado y la cobertura en Chromium móvil y escritorio.
+
 - El importador valida que cada registro tenga una URL de detalle válida y única antes de actualizar la publicación. La suite confirmó que las 1.440 rutas publicadas son válidas y únicas. Pasaron 93 pruebas, lint, TypeScript y el build de producción.
 
 - La API de asistencia rechaza límites repetidos o con formatos ambiguos antes de consultar Neon. El límite de tiempo de 15 segundos se comparte con el diagnóstico y la API propaga la cancelación de la solicitud HTTP. Pasaron 92 pruebas, lint, TypeScript y el build. Con Neon simulado se comprobaron por HTTP el rechazo de límites inválidos, la caché de respuestas exitosas y la cancelación por cierre o plazo cumplido.

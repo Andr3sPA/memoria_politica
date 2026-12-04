@@ -26,9 +26,11 @@ test("the environment example contains no secret variables", async () => {
   assert.doesNotMatch(example, /^[A-Z][A-Z0-9_]*=.+/m);
 });
 
-test("the initial page is honest about missing political data", async () => {
+test("the initial page highlights published attendance", async () => {
   const page = await readFile("app/page.tsx", "utf8");
-  assert.match(page, /Todavía no se han integrado conjuntos[\s\S]*de datos/);
+  assert.match(page, /publishedAttendance\.records/);
+  assert.match(page, /href="\/asistencia"/);
+  assert.match(page, /href="\/asistencia\/sesiones"/);
 });
 
 test("the source directory links to the official source and discloses reuse limits", async () => {
