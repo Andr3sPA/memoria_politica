@@ -3,6 +3,8 @@ import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
+import { publishedAttendance } from "../data/published-attendance.mjs";
+import { validateAttendanceDetailRoutes } from "../app/asistencia/attendance-utils.mjs";
 import { buildAttendancePublication, importPlenaryAttendance } from "../scripts/import-plenary-attendance.mjs";
 
 const metadata = {
@@ -160,4 +162,31 @@ test("updates published attendance only after approvals, catalog checks and boun
   assert.equal((await run()).importedCount, 1);
   assert.match(await readFile(dataPath, "utf8"), /Representante de prueba/);
   assert.equal(await readFile(manifestPath, "utf8"), approvedManifest);
+});
+
+
+test("attendance publication rejects ambiguous detail URLs", () => {
+  const row = {
+    sesion: "María Gómez",
+    partido_politico: "Partido de prueba",
+    departamento: "Bogotá",
+    sesi_n_plenaria_20_07_2026: "ASISTIO",
+  };
+  assert.throws(
+    () => buildAttendancePublication(
+      [row, { ...row, sesion: "Maria Gomez" }],
+      metadata,
+      "2026-12-02T12:00:00.000Z",
+    ),
+    /comparten la misma ruta/,
+  );
+  assert.doesNotThrow(() => validateAttendanceDetailRoutes([
+    { representative: "María Gómez", date: "2026-07-20" },
+    { representative: "Maria Gomez", date: "2026-07-27" },
+  ]));
+  assert.throws(
+    () => validateAttendanceDetailRoutes([{ representative: "--", date: "2026-07-20" }]),
+    /ruta de detalle válida/,
+  );
+  assert.doesNotThrow(() => validateAttendanceDetailRoutes(publishedAttendance.records));
 });

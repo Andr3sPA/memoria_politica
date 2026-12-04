@@ -20,6 +20,25 @@ export function slugifyRepresentative(value) {
     .slice(0, 120);
 }
 
+/**
+ * @param {ReadonlyArray<{representative: string, date: string}>} records
+ */
+export function validateAttendanceDetailRoutes(records) {
+  const routes = new Set();
+  for (const { representative, date } of records) {
+    const slug = slugifyRepresentative(representative);
+    if (!slug || !isAttendanceDate(date)) {
+      throw new Error("Un registro de asistencia no tiene una ruta de detalle válida.");
+    }
+
+    const route = `${slug}/${date}`;
+    if (routes.has(route)) {
+      throw new Error("Dos registros de asistencia comparten la misma ruta de detalle.");
+    }
+    routes.add(route);
+  }
+}
+
 export function findAttendanceRecord(records, representativeSlug, date) {
   if (!Array.isArray(records)) {
     throw new Error("records debe ser una lista.");
