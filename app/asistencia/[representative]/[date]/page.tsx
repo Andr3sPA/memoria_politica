@@ -2,8 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import source from "@/data/manifests/48i3-vuny.json";
 import { publishedAttendance } from "@/data/published-attendance.mjs";
-import { findAttendanceRecord } from "@/app/asistencia/attendance-utils.mjs";
+import {
+  findAttendanceRecord,
+  findRelatedAttendanceRecords,
+  getAttendanceStatusLabel,
+} from "@/app/asistencia/attendance-utils.mjs";
 
 export const metadata: Metadata = {
   title: "Detalle de asistencia",
@@ -49,18 +54,26 @@ async function AttendanceDetail({
     notFound();
   }
 
+  const relatedRecords = findRelatedAttendanceRecords(publishedAttendance.records, record);
+
   return (
     <main
       id="contenido-principal"
       tabIndex={-1}
       className="mx-auto flex min-h-screen w-full max-w-3xl flex-col px-6 py-16 sm:px-10"
     >
-      <nav aria-label="Navegación de regreso" className="mb-8">
+      <nav aria-label="Navegación de regreso" className="mb-8 flex flex-wrap gap-x-6 gap-y-3">
         <Link
           className="font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4"
           href="/asistencia"
         >
           Volver a asistencia
+        </Link>
+        <Link
+          className="font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4"
+          href={`/asistencia?date=${date}`}
+        >
+          Ver registros de esta fecha
         </Link>
       </nav>
       <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
@@ -82,28 +95,45 @@ async function AttendanceDetail({
           <div>
             <dt className="font-semibold text-slate-950">Estado general</dt>
             <dd className="mt-1 text-slate-700">
-              {record.status.replaceAll("_", " ")}
+              {getAttendanceStatusLabel(record.status)}
             </dd>
           </div>
           <div>
             <dt className="font-semibold text-slate-950">Fecha de sesión</dt>
-            <dd className="mt-1 text-slate-700">{record.date}</dd>
+            <dd className="mt-1 text-slate-700"><time dateTime={record.date}>{record.date}</time></dd>
           </div>
         </dl>
         <p className="mt-8 text-sm leading-6 text-slate-600">
-          Fuente minimizada: Cámara de Representantes, Datos.gov.co, conjunto
-          48i3-vuny. Licencia CC BY-SA 4.0.{" "}
-          <a
-            className="underline"
-            href="https://creativecommons.org/licenses/by-sa/4.0/deed.es"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Ver licencia
-            <span className="sr-only"> (abre en una pestaña nueva)</span>
-          </a>
+          Adaptación minimizada de «{source.source.title}», publicada por {source.source.publisher} en Datos.gov.co.{" "}
+          <a className="text-blue-700 underline underline-offset-4" href={source.source.catalogUrl}>Ficha oficial</a>
+          {" · "}
+          <a className="text-blue-700 underline underline-offset-4" href={source.rights.licenseUrl}>Licencia CC BY-SA 4.0</a>
         </p>
       </article>
+      {relatedRecords.length > 0 && (
+        <section aria-labelledby="related-attendance-title" className="mt-8">
+          <h2 id="related-attendance-title" className="text-xl font-semibold text-slate-950">
+            Otras fechas de asistencia
+          </h2>
+          <p className="mt-2 text-sm text-slate-700">
+            Registros publicados con el mismo nombre y departamento o circunscripción.
+          </p>
+          <ul className="mt-4 divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white px-4">
+            {relatedRecords.map((related) => (
+              <li key={related.date} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3">
+                <Link
+                  href={`/asistencia/${representative}/${related.date}`}
+                  prefetch={false}
+                  className="font-semibold text-blue-700 underline underline-offset-4"
+                >
+                  <time dateTime={related.date}>{related.date}</time>
+                </Link>
+                <span className="text-sm text-slate-700">{getAttendanceStatusLabel(related.status)}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </main>
   );
 }

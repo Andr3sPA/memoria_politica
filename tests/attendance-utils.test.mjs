@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   findAttendanceRecord,
+  findRelatedAttendanceRecords,
   isAttendanceDate,
   slugifyRepresentative,
 } from "../app/asistencia/attendance-utils.mjs";
@@ -57,4 +58,21 @@ test("summarizes published attendance by date without losing records", async () 
     }
     assert.equal(Object.values(counts).reduce((sum, count) => sum + count, 0), total);
   }
+});
+
+test("related attendance compares exact names and departments and sorts other dates", () => {
+  const current = { representative: "María Gómez", department: "BOGOTÁ D.C", date: "2026-07-28" };
+  const older = { ...current, date: "2026-07-20" };
+  const newer = { ...current, date: "2026-08-25" };
+  const records = [
+    older,
+    current,
+    { ...newer, department: "ANTIOQUIA" },
+    { ...newer, representative: "Maria Gomez" },
+    newer,
+  ];
+
+  assert.deepEqual(findRelatedAttendanceRecords(records, current), [newer, older]);
+  assert.deepEqual(findRelatedAttendanceRecords([current], current), []);
+  assert.equal(records[0], older);
 });
