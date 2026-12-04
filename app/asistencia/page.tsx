@@ -16,6 +16,7 @@ type SearchParams = Promise<{
   date?: string | string[];
   department?: string | string[];
   page?: string | string[];
+  sort?: string | string[];
 }>;
 
 function getSingleValue(value: string | string[] | undefined) {
@@ -48,6 +49,10 @@ const searchableAttendance = publishedAttendance.records.map((record) => ({
   record,
   searchable: normalize(`${record.representative} ${record.party} ${record.department}`),
 }));
+
+const newestAttendance = [...searchableAttendance].sort((a, b) =>
+  b.record.date.localeCompare(a.record.date),
+);
 
 export default function AttendancePage({
   searchParams,
@@ -116,10 +121,11 @@ async function AttendanceDirectory({
   const status = getSingleValue(params.status);
   const date = getSingleValue(params.date).trim();
   const department = getSingleValue(params.department);
+  const sort = getSingleValue(params.sort);
   const pageValue = getSingleValue(params.page);
   const requestedPage = pageValue === "" ? 1 : Number(pageValue);
   const repeatedParameter = [
-    params.q, params.status, params.date, params.department, params.page,
+    params.q, params.status, params.date, params.department, params.page, params.sort,
   ].some(Array.isArray);
 
   const validDate = date !== "" && isAttendanceDate(date);
@@ -130,6 +136,8 @@ async function AttendanceDirectory({
     filterError = "El estado seleccionado no está disponible.";
   } else if (department && !departments.has(department)) {
     filterError = "El departamento o circunscripción seleccionado no está disponible.";
+  } else if (sort && sort !== "reciente") {
+    filterError = "El orden seleccionado no está disponible.";
   } else if (date && !validDate) {
     filterError = "Ingresa una fecha válida en el formato AAAA-MM-DD.";
   } else if (
@@ -141,9 +149,10 @@ async function AttendanceDirectory({
 
   const normalizedQuery = normalize(query);
   const terms = normalizedQuery ? normalizedQuery.split(/\s+/) : [];
+  const sortedAttendance = sort === "reciente" ? newestAttendance : searchableAttendance;
   const records = filterError
     ? []
-    : searchableAttendance.filter(({ record, searchable }) =>
+    : sortedAttendance.filter(({ record, searchable }) =>
         (!status || record.status === status) &&
         (!date || record.date === date) &&
         (!department || record.department === department) &&
@@ -160,6 +169,7 @@ async function AttendanceDirectory({
     if (date) filters.set("date", date);
     if (status) filters.set("status", status);
     if (department) filters.set("department", department);
+    if (sort) filters.set("sort", sort);
     if (target > 1) filters.set("page", String(target));
     const search = filters.toString();
     return search ? `/asistencia?${search}` : "/asistencia";
@@ -168,7 +178,7 @@ async function AttendanceDirectory({
   return (
     <>
       <form
-        key={JSON.stringify([query, department, date, status, page])}
+        key={JSON.stringify([query, department, date, status, sort, page])}
         action="/asistencia"
         method="get"
         role="search"
@@ -225,7 +235,7 @@ async function AttendanceDirectory({
             ))}
           </select>
         </div>
-        <div className="min-w-0 sm:col-span-2">
+        <div className="min-w-0">
           <label htmlFor="attendance-department" className="block font-semibold text-slate-950">
             Departamento o circunscripción
           </label>
@@ -241,6 +251,20 @@ async function AttendanceDirectory({
             ))}
           </select>
         </div>
+        <div className="min-w-0">
+          <label htmlFor="attendance-sort" className="block font-semibold text-slate-950">
+            Orden de los resultados
+          </label>
+          <select
+            id="attendance-sort"
+            name="sort"
+            defaultValue={sort === "reciente" ? sort : ""}
+            className="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-950"
+          >
+            <option value="">Orden de publicación</option>
+            <option value="reciente">Sesiones más recientes primero</option>
+          </select>
+        </div>
         <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
           <button
             type="submit"
@@ -248,7 +272,7 @@ async function AttendanceDirectory({
           >
             Buscar asistencia
           </button>
-          {(query || date || status || department || pageValue || filterError) && (
+          {(query || date || status || department || sort || pageValue || filterError) && (
             <Link className="font-semibold text-blue-700 underline underline-offset-4" href="/asistencia">
               Limpiar filtros
             </Link>
