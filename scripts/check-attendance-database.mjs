@@ -1,0 +1,23 @@
+import { listAttendanceRecords } from "../app/db/attendance.mjs";
+import { loadDatabaseUrl } from "./database-environment.mjs";
+
+let status;
+try {
+  const result = await listAttendanceRecords(
+    1,
+    { DATABASE_URL: loadDatabaseUrl() ?? undefined },
+    AbortSignal.timeout(15_000),
+  );
+  if (result.status === "ok") {
+    status = result.records.length > 0 ? "ready" : "empty";
+  } else {
+    status = result.status;
+  }
+} catch (error) {
+  status = error?.code === "42P01" ? "migration_required" : "database_unavailable";
+}
+
+process.stdout.write(`${JSON.stringify({ status })}\n`);
+if (status !== "ready" && status !== "empty") {
+  process.exitCode = 1;
+}
