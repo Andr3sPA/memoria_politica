@@ -6,6 +6,8 @@ La web lee 1.440 registros minimizados de asistencia desde el repositorio. Neon 
 
 ## Completado
 
+- El importador valida que cada registro tenga una URL de detalle válida y única antes de actualizar la publicación. La suite confirmó que las 1.440 rutas publicadas son válidas y únicas. Pasaron 93 pruebas, lint, TypeScript y el build de producción.
+
 - La API de asistencia rechaza límites repetidos o con formatos ambiguos antes de consultar Neon. El límite de tiempo de 15 segundos se comparte con el diagnóstico y la API propaga la cancelación de la solicitud HTTP. Pasaron 92 pruebas, lint, TypeScript y el build. Con Neon simulado se comprobaron por HTTP el rechazo de límites inválidos, la caché de respuestas exitosas y la cancelación por cierre o plazo cumplido.
 
 - Se añadió `npm run db:check-attendance` para comprobar el acceso de lectura a Neon con una consulta de hasta una fila y devolver solo el estado de la tabla o la conexión. Se verificaron cinco estados con respuestas simuladas y pasaron 92 pruebas, lint, TypeScript y el build. La consulta remota quedó pendiente por un fallo de resolución DNS del entorno.

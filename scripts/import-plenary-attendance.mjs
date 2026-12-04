@@ -1,6 +1,7 @@
 import { mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { validateAttendanceDetailRoutes } from "../app/asistencia/attendance-utils.mjs";
 import { normalizePlenaryAttendance } from "./normalize-plenary-attendance.mjs";
 
 import { validateDataManifest } from "./data-provenance.mjs";
@@ -83,6 +84,8 @@ function normalizeAttendancePublication(rows, checkedAt) {
   if (records.length === 0) {
     throw new Error("La ingestión no produjo registros normalizados.");
   }
+
+  validateAttendanceDetailRoutes(records);
 
   return {
     sourceId: SOURCE_ID,
