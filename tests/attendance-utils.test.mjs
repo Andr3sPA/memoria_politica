@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   findAttendanceRecord,
+  isAttendanceDate,
   slugifyRepresentative,
 } from "../app/asistencia/attendance-utils.mjs";
 
@@ -30,4 +31,10 @@ test("rejects malformed representative slugs and dates", () => {
     () => findAttendanceRecord([], "valid-slug", "2026-99-20"),
     /fecha/,
   );
+});
+
+test("attendance dates reject rollover and allow leap days", () => {
+  assert.equal(isAttendanceDate("2026-02-29"), false);
+  assert.equal(isAttendanceDate("2026-04-31"), false);
+  assert.equal(isAttendanceDate("2024-02-29"), true);
 });

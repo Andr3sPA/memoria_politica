@@ -24,7 +24,7 @@ Crear una plataforma pública de memoria política colombiana, neutral y verific
 - TypeScript y CSS.
 - Contenido inicial estático.
 - Neon PostgreSQL seleccionado como base de datos principal para la fase de integración.
-- El esqueleto actual no conecta a la base de datos y no incluye autenticación.
+- Las páginas públicas usan datos locales; la API opcional de asistencia consulta Neon en ejecución.
 - Importación futura por pipelines reproducibles desde fuentes oficiales.
 - Separación explícita entre datos originales, normalizados y publicaciones.
 - Herramienta local y manual para borradores editoriales de una oración, con evidencia y derechos verificados; nunca integrada a vistas públicas ni a publicación automática.
@@ -186,5 +186,5 @@ Las fuentes, licencias individuales de conjuntos, enlaces, fechas de consulta y 
 - No habilitar Gemini en el sitio público: los términos del servicio restringen API Clients dirigidos a menores o probablemente accesibles por ellos.
 - `.env`: no se leyó ni modificó para implementar la consulta pública; no hay variables nuevas requeridas.
 - La auditoría agregada del 2026-12-02 no leyó ni modificó `.env`; no necesita variables nuevas.
-- Despliegue: no desplegar todavía; faltan registros autorizados, ingestión e integración de almacenamiento/consulta con datos reales.
+- Despliegue: las páginas públicas pueden compilarse sin secretos. La API opcional requiere configurar Neon por separado. Los conjuntos pendientes de revisión quedan fuera del sitio.
 - Pruebas y build: completos y aprobados.

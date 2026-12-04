@@ -65,7 +65,7 @@ test("the source directory exposes its locally searchable metadata without query
   assert.match(page, /name="q"/);
   assert.match(page, /La búsqueda revisa solo las fichas documentadas/);
   assert.match(page, /No hay fuentes que coincidan/);
-  assert.match(status, /el\s+buscador de fuentes\s+solo revisa fichas documentadas/);
+  assert.match(status, /El buscador solo revisa fichas documentadas/);
   assert.doesNotMatch(page, /fetch\(/);
 });
 
@@ -136,14 +136,10 @@ test("the public status page explains deployment and pending MVP work", async ()
   assert.match(publishedData, /manifests:\s*Object\.freeze\(\[\]\)/);
   assert.match(publishedData, /records:\s*Object\.freeze\(\[\]\)/);
   assert.match(status, /id="contenido-principal"/);
-  assert.match(status, /No desplegar todavía/);
-  assert.match(status, /No se han integrado conjuntos de datos/);
-  assert.match(status, /Esquema de registros normalizados validado localmente/);
-  assert.match(status, /sin registros importados/);
-  assert.match(status, /Interfaz pública de consulta con filtros/);
-  assert.match(status, /sin registros aprobados/);
-  assert.match(status, /aprueben derechos, calidad y privacidad y se importen registros autorizados/);
-  assert.match(status, /No se modificó el archivo real[\s\S]*de variables de entorno/);
+  assert.match(status, /Sitio público y API opcional/);
+  assert.match(status, /href="\/asistencia"/);
+  assert.match(status, /siguen en revisión/);
+  assert.match(status, /API[\s\S]*requiere una conexión a Neon/);
   assert.doesNotMatch(status, /DATABASE_URL\s*=/);
 });
 
