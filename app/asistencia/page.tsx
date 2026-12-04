@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { publishedAttendance } from "@/data/published-attendance.mjs";
-import { isAttendanceDate, slugifyRepresentative } from "./attendance-utils.mjs";
+import { attendanceStatusLabels, isAttendanceDate, slugifyRepresentative } from "./attendance-utils.mjs";
 
 export const metadata: Metadata = {
   title: "Asistencia legislativa",
@@ -30,7 +30,7 @@ function normalize(value: string) {
 }
 
 const PAGE_SIZE = 20;
-const validStatuses = ["asistio", "no_asistio", "excusa", "no_reportado"];
+const validStatuses = Object.keys(attendanceStatusLabels);
 
 const searchableAttendance = publishedAttendance.records.map((record) => ({
   record,
@@ -60,6 +60,12 @@ export default function AttendancePage({
           público, partido, departamento, fecha y una categoría general; no se
           incluyen motivos médicos ni resoluciones.
         </p>
+        <Link
+          href="/asistencia/sesiones"
+          className="mt-4 inline-block font-semibold text-blue-700 underline underline-offset-4"
+        >
+          Ver asistencia por fecha de sesión
+        </Link>
       </header>
       <Suspense
         fallback={
@@ -184,9 +190,9 @@ async function AttendanceDirectory({
             className="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-950"
           >
             <option value="">Todos los estados</option>
-            {validStatuses.map((value) => (
+            {Object.entries(attendanceStatusLabels).map(([value, label]) => (
               <option key={value} value={value}>
-                {value.replaceAll("_", " ")}
+                {label}
               </option>
             ))}
           </select>

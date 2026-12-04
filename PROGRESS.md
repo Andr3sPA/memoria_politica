@@ -6,6 +6,8 @@ La web lee 1.440 registros minimizados de asistencia desde el repositorio. Neon 
 
 ## Completado
 
+- Se añadió `/asistencia/sesiones` con conteos por estado para las ocho fechas de sesión publicadas. Los conteos se calculan en el build a partir del conjunto local de 1.440 registros. Cada fecha enlaza al listado filtrado y la vista cita a la Cámara de Representantes y la licencia CC BY-SA 4.0. Pasaron las 89 pruebas, lint, TypeScript y build. Se verificaron los conteos, el diseño adaptable y la navegación filtrada en Chromium.
+
 - Se paginó `/asistencia` a 20 resultados, con filtros conservados, un formulario adaptable y sin precarga de los enlaces del listado. La API opcional usa caché de Vercel para respuestas exitosas con URL canónica.
 
 - Se publicó la ruta `/consulta` con búsqueda, rango de fechas y paginación acotada, alimentada solo por el registro local tipado de publicaciones aprobadas. El registro está vacío porque `mv2e-prx5` sigue bloqueado por calidad/privacidad; la página explica el estado sin inventar resultados y enlaza cada registro a su fuente si se aprueba su publicación. No se conectó una API ni base de datos a la ruta pública.

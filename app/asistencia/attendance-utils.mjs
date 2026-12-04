@@ -44,3 +44,37 @@ export function findAttendanceRecord(records, representativeSlug, date) {
     ) || undefined
   );
 }
+
+export const attendanceStatusLabels = Object.freeze({
+  asistio: "Asistió",
+  no_asistio: "No asistió",
+  excusa: "Excusa",
+  no_reportado: "No reportado",
+});
+
+/**
+ * @param {ReadonlyArray<{date: string, status: string}>} records
+ */
+export function summarizeAttendanceByDate(records) {
+  const sessions = new Map();
+
+  for (const { date, status } of records) {
+    if (!Object.hasOwn(attendanceStatusLabels, status)) {
+      throw new Error("El conjunto publicado contiene un estado de asistencia desconocido.");
+    }
+
+    let session = sessions.get(date);
+    if (!session) {
+      session = {
+        date,
+        total: 0,
+        counts: { asistio: 0, no_asistio: 0, excusa: 0, no_reportado: 0 },
+      };
+      sessions.set(date, session);
+    }
+    session.total += 1;
+    session.counts[status] += 1;
+  }
+
+  return Array.from(sessions.values()).sort((a, b) => b.date.localeCompare(a.date));
+}

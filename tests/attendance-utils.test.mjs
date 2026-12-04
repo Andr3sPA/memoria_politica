@@ -38,3 +38,23 @@ test("attendance dates reject rollover and allow leap days", () => {
   assert.equal(isAttendanceDate("2026-04-31"), false);
   assert.equal(isAttendanceDate("2024-02-29"), true);
 });
+
+test("summarizes published attendance by date without losing records", async () => {
+  const { publishedAttendance } = await import("../data/published-attendance.mjs");
+  const { summarizeAttendanceByDate } = await import("../app/asistencia/attendance-utils.mjs");
+  const sessions = summarizeAttendanceByDate(publishedAttendance.records);
+
+  assert.deepEqual(summarizeAttendanceByDate([]), []);
+  assert.deepEqual(sessions.map(({ date }) => date), [...new Set(
+    publishedAttendance.records.map(({ date }) => date),
+  )].sort().reverse());
+
+  for (const { date, total, counts } of sessions) {
+    const records = publishedAttendance.records.filter((record) => record.date === date);
+    assert.equal(total, records.length);
+    for (const [status, count] of Object.entries(counts)) {
+      assert.equal(count, records.filter((record) => record.status === status).length);
+    }
+    assert.equal(Object.values(counts).reduce((sum, count) => sum + count, 0), total);
+  }
+});
