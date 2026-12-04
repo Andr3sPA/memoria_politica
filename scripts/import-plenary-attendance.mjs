@@ -1,11 +1,14 @@
-import { readFile, writeFile } from "node:fs/promises";
+import { mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { normalizePlenaryAttendance } from "./normalize-plenary-attendance.mjs";
 
+import { validateDataManifest } from "./data-provenance.mjs";
+
+const MAX_ROWS = 5000;
 const SOURCE_ID = "48i3-vuny";
 const METADATA_URL = `https://www.datos.gov.co/api/views/${SOURCE_ID}.json`;
-const RESOURCE_URL = `https://www.datos.gov.co/resource/${SOURCE_ID}.json?$limit=5000`;
+const RESOURCE_URL = `https://www.datos.gov.co/resource/${SOURCE_ID}.json?$limit=${MAX_ROWS + 1}`;
 const EXPECTED_LICENSE =
   "Creative Commons Attribution | Share Alike 4.0 International";
 const EXPECTED_PUBLISHER = "Cámara de Representantes";
@@ -17,11 +20,7 @@ function requireRecord(value, field) {
   return value;
 }
 
-export function buildAttendancePublication(
-  rows,
-  metadata,
-  checkedAt,
-) {
+function validateAttendanceMetadata(metadata) {
   const license = requireRecord(metadata.license, "license");
   if (license.name !== EXPECTED_LICENSE) {
     throw new Error(
@@ -46,7 +45,14 @@ export function buildAttendancePublication(
   if (!publicViewer) {
     throw new Error("El conjunto no conserva acceso público de tipo viewer.");
   }
+}
 
+export function buildAttendancePublication(rows, metadata, checkedAt) {
+  validateAttendanceMetadata(metadata);
+  return normalizeAttendancePublication(rows, checkedAt);
+}
+
+function normalizeAttendancePublication(rows, checkedAt) {
   const usableRows = rows.filter(
     (row) =>
       row &&
@@ -112,12 +118,26 @@ export async function importPlenaryAttendance({
   dataPath = "data/published-attendance.mjs",
 } = {}) {
   const checkedAt = clock().toISOString();
-  const checkedDate = checkedAt.slice(0, 10);
+  let manifest;
+  try {
+    manifest = validateDataManifest(JSON.parse(await readFile(manifestPath, "utf8")));
+  } catch {
+    throw new Error("El manifiesto de asistencia no se pudo leer o no es válido.");
+  }
+  if (
+    manifest.id !== SOURCE_ID ||
+    manifest.source.apiUrl !== `https://www.datos.gov.co/resource/${SOURCE_ID}.json` ||
+    manifest.rights.licenseId !== "CC_BY_SA_4_0" ||
+    manifest.ingestion.status !== "completed"
+  ) {
+    throw new Error("La actualización requiere el manifiesto aprobado de asistencia.");
+  }
   const metadata = await fetchJson(
     fetchImpl,
     METADATA_URL,
     "La comprobación de metadatos",
   );
+  validateAttendanceMetadata(metadata);
   const rows = await fetchJson(
     fetchImpl,
     RESOURCE_URL,
@@ -126,11 +146,11 @@ export async function importPlenaryAttendance({
   if (!Array.isArray(rows) || rows.length === 0) {
     throw new Error("El endpoint no devolvió filas utilizables.");
   }
-  if (rows.length > 5000) {
+  if (rows.length > MAX_ROWS) {
     throw new Error("La fuente supera el límite de ingestión local.");
   }
 
-  const publication = buildAttendancePublication(rows, metadata, checkedAt);
+  const publication = normalizeAttendancePublication(rows, checkedAt);
   const moduleContents =
     `export const publishedAttendance = Object.freeze(${JSON.stringify(
       publication,
@@ -138,26 +158,14 @@ export async function importPlenaryAttendance({
       2,
     )});\n`;
 
-  await writeFile(dataPath, moduleContents, "utf8");
-
-  let manifest;
+  const stagingDirectory = await mkdtemp(path.join(path.dirname(dataPath), ".attendance-"));
   try {
-    manifest = JSON.parse(await readFile(manifestPath, "utf8"));
-  } catch {
-    throw new Error("No se pudo leer el manifiesto de asistencia.");
+    const stagedData = path.join(stagingDirectory, "publication.mjs");
+    await writeFile(stagedData, moduleContents, "utf8");
+    await rename(stagedData, dataPath);
+  } finally {
+    await rm(stagingDirectory, { recursive: true, force: true });
   }
-  manifest.rights.status = "verified";
-  manifest.verification.checkedAt = checkedDate;
-  manifest.verification.qualityStatus = "approved";
-  manifest.verification.issues = [];
-  manifest.privacy.status = "approved";
-  manifest.ingestion.imported = true;
-  manifest.ingestion.status = "completed";
-  await writeFile(
-    manifestPath,
-    `${JSON.stringify(manifest, null, 2)}\n`,
-    "utf8",
-  );
 
   return {
     sourceId: publication.sourceId,

@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
 import test from "node:test";
-import { buildAttendancePublication } from "../scripts/import-plenary-attendance.mjs";
+import { buildAttendancePublication, importPlenaryAttendance } from "../scripts/import-plenary-attendance.mjs";
 
 const metadata = {
   license: {
@@ -106,4 +109,55 @@ test("rejects license or publisher drift and non-public access", () => {
       ),
     /acceso público/,
   );
+});
+
+test("updates published attendance only after approvals, catalog checks and bounded download", async (t) => {
+  const directory = await mkdtemp(path.join(os.tmpdir(), "memoria-attendance-"));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  const manifestPath = path.join(directory, "manifest.json");
+  const dataPath = path.join(directory, "publication.mjs");
+  const approvedManifest = await readFile(new URL("../data/manifests/48i3-vuny.json", import.meta.url), "utf8");
+  const blockedManifest = JSON.parse(approvedManifest);
+  blockedManifest.privacy.status = "blocked";
+  blockedManifest.ingestion = { status: "blocked", imported: false };
+
+  const row = {
+    sesion: "Representante de prueba",
+    partido_politico: "Partido de prueba",
+    departamento: "Bogotá",
+    sesi_n_plenaria_20_07_2026: "ASISTIO",
+  };
+  const calls = [];
+  let responses = [];
+  const run = () => importPlenaryAttendance({
+    manifestPath,
+    dataPath,
+    fetchImpl: async (url) => {
+      calls.push(url);
+      assert.ok(responses.length, "unexpected request");
+      return Response.json(responses.shift());
+    },
+  });
+
+  await writeFile(dataPath, "previous publication");
+  await writeFile(manifestPath, JSON.stringify(blockedManifest));
+  await assert.rejects(run, /manifiesto aprobado/);
+  assert.equal(calls.length, 0);
+
+  await writeFile(manifestPath, approvedManifest);
+  responses = [{ ...metadata, grants: [] }];
+  await assert.rejects(run, /acceso público/);
+  assert.equal(calls.length, 1);
+
+  responses = [metadata, Array(5001).fill(row)];
+  await assert.rejects(run, /supera el límite/);
+  assert.equal(calls.length, 3);
+  assert.equal(new URL(calls[2]).searchParams.get("$limit"), "5001");
+  assert.equal(await readFile(dataPath, "utf8"), "previous publication");
+  assert.equal(await readFile(manifestPath, "utf8"), approvedManifest);
+
+  responses = [metadata, [row]];
+  assert.equal((await run()).importedCount, 1);
+  assert.match(await readFile(dataPath, "utf8"), /Representante de prueba/);
+  assert.equal(await readFile(manifestPath, "utf8"), approvedManifest);
 });
