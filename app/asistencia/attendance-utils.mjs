@@ -1,3 +1,13 @@
+const attendanceDateFormatter = new Intl.DateTimeFormat("es-CO", {
+  dateStyle: "long",
+  timeZone: "UTC",
+});
+
+/** @param {string} date */
+export function formatAttendanceDate(date) {
+  return attendanceDateFormatter.format(new Date(date));
+}
+
 export function isAttendanceDate(date) {
   if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
     return false;

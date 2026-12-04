@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { publishedAttendance } from "@/data/published-attendance.mjs";
-import { attendanceStatusLabels, getAttendanceStatusLabel, isAttendanceDate, slugifyRepresentative } from "./attendance-utils.mjs";
+import { attendanceStatusLabels, formatAttendanceDate, getAttendanceStatusLabel, isAttendanceDate, slugifyRepresentative } from "./attendance-utils.mjs";
 
 export const metadata: Metadata = {
   title: "Asistencia legislativa",
@@ -37,6 +37,12 @@ const departments = new Set(
   publishedAttendance.records.map(({ department }) => department),
 );
 const departmentOptions = [...departments].sort(new Intl.Collator("es-CO").compare);
+
+const publishedDates = new Set(publishedAttendance.records.map(({ date }) => date));
+const dateOptions = [...publishedDates].sort().reverse().map((value) => ({
+  value,
+  label: formatAttendanceDate(value),
+}));
 
 const searchableAttendance = publishedAttendance.records.map((record) => ({
   record,
@@ -116,6 +122,7 @@ async function AttendanceDirectory({
     params.q, params.status, params.date, params.department, params.page,
   ].some(Array.isArray);
 
+  const validDate = date !== "" && isAttendanceDate(date);
   let filterError: string | undefined;
   if (repeatedParameter) {
     filterError = "Usa un solo valor para cada filtro.";
@@ -123,7 +130,7 @@ async function AttendanceDirectory({
     filterError = "El estado seleccionado no está disponible.";
   } else if (department && !departments.has(department)) {
     filterError = "El departamento o circunscripción seleccionado no está disponible.";
-  } else if (date && !isAttendanceDate(date)) {
+  } else if (date && !validDate) {
     filterError = "Ingresa una fecha válida en el formato AAAA-MM-DD.";
   } else if (
     !Number.isSafeInteger(requestedPage) ||
@@ -185,13 +192,20 @@ async function AttendanceDirectory({
           <label htmlFor="attendance-date" className="block font-semibold text-slate-950">
             Fecha de sesión
           </label>
-          <input
+          <select
             id="attendance-date"
             name="date"
-            type="date"
-            defaultValue={date}
+            defaultValue={validDate ? date : ""}
             className="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-950"
-          />
+          >
+            <option value="">Todas las fechas</option>
+            {validDate && !publishedDates.has(date) && (
+              <option value={date}>{formatAttendanceDate(date)} (sin registros)</option>
+            )}
+            {dateOptions.map(({ value, label }) => (
+              <option key={value} value={value}>{label}</option>
+            ))}
+          </select>
         </div>
         <div>
           <label htmlFor="attendance-status" className="block font-semibold text-slate-950">

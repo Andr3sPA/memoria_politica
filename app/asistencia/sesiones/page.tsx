@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import source from "@/data/manifests/48i3-vuny.json";
 import { publishedAttendance } from "@/data/published-attendance.mjs";
-import { attendanceStatusLabels, summarizeAttendanceByDate } from "../attendance-utils.mjs";
+import { attendanceStatusLabels, formatAttendanceDate, summarizeAttendanceByDate } from "../attendance-utils.mjs";
 
 export const metadata: Metadata = {
   title: "Asistencia por fecha de sesión",
@@ -11,10 +11,6 @@ export const metadata: Metadata = {
 
 const sessions = summarizeAttendanceByDate(publishedAttendance.records);
 const statuses = Object.keys(attendanceStatusLabels) as (keyof typeof attendanceStatusLabels)[];
-const sessionDate = new Intl.DateTimeFormat("es-CO", {
-  dateStyle: "long",
-  timeZone: "UTC",
-});
 
 export default function AttendanceSessionsPage() {
   return (
@@ -45,7 +41,7 @@ export default function AttendanceSessionsPage() {
       ) : (
         <ul className="mt-8 grid gap-4 sm:grid-cols-2">
           {sessions.map(({ date, total, counts }) => {
-            const dateLabel = sessionDate.format(new Date(date));
+            const dateLabel = formatAttendanceDate(date);
             return (
               <li key={date} className="rounded-xl border border-slate-200 bg-white p-5">
                 <h2 className="text-lg font-semibold text-slate-950">
