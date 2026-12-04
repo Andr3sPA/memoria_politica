@@ -52,7 +52,7 @@ Después, ejecuta `npm run db:seed-attendance` para cargar los registros minimiz
 
 El endpoint es de lectura; no aplica migraciones ni importa datos automáticamente. La integración con Neon es opcional y no es requisito para generar o servir las páginas estáticas.
 
-El usuario también indicó los nombres `DATOS_GOV_CLAVE_ID` y `DATOS_GOV_CLAVE_SECRETA`; el código no los consume y su servicio/API de destino no está verificado. Están solo como placeholders comentados en `.env.example`; no los configures en Vercel hasta confirmar una integración que los use. El endpoint público de Datos.gov.co probado no necesitó credenciales; el comando `npm run data:import-attendance` prepara el conjunto de asistencia para publicación local.
+El usuario también indicó los nombres `DATOS_GOV_CLAVE_ID` y `DATOS_GOV_CLAVE_SECRETA`; el código no los consume y su servicio/API de destino no está verificado. Están solo como placeholders comentados en `.env.example`; no los configures en Vercel hasta confirmar una integración que los use. El endpoint público de Datos.gov.co probado no necesitó credenciales; el comando `npm run data:import-attendance` actualiza el conjunto de asistencia para publicación local si el manifiesto está aprobado y el catálogo conserva su licencia, publicador y acceso público.
 
 ### Gemini (herramienta local opcional)
 
