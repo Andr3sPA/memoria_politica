@@ -52,6 +52,8 @@ Para habilitarlo, configura `DATABASE_URL` en `.env.local` para desarrollo o com
 
 Después, ejecuta `npm run db:seed-attendance` para cargar los registros minimizados ya publicados. El comando inserta solo filas nuevas y devuelve un conteo de filas insertadas y omitidas.
 
+Ejecuta `npm run db:check-attendance` para verificar la conexión y el acceso de lectura a la tabla. El comando consulta como máximo una fila, devuelve solo un estado y termina la solicitud después de 15 segundos. `ready` indica que hay registros, `empty` que la tabla está vacía, y `migration_required` que falta la tabla. `not_configured` indica que falta `DATABASE_URL`, y `database_unavailable` agrupa fallos de conexión, permisos o esquema.
+
 El endpoint es de lectura; no aplica migraciones ni importa datos automáticamente. La integración con Neon es opcional y no es requisito para generar o servir las páginas estáticas.
 
 El usuario también indicó los nombres `DATOS_GOV_CLAVE_ID` y `DATOS_GOV_CLAVE_SECRETA`; el código no los consume y su servicio/API de destino no está verificado. Están solo como placeholders comentados en `.env.example`; no los configures en Vercel hasta confirmar una integración que los use. El endpoint público de Datos.gov.co probado no necesitó credenciales; el comando `npm run data:import-attendance` actualiza el conjunto de asistencia para publicación local si el manifiesto está aprobado y el catálogo conserva su licencia, publicador y acceso público.

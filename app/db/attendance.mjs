@@ -24,9 +24,10 @@ const MAX_ATTENDANCE_LIMIT = 100;
 /**
  * @param {number} limit
  * @param {Record<string, string | undefined>} environment
+ * @param {AbortSignal} [signal]
  * @returns {Promise<AttendanceResult>}
  */
-export async function listAttendanceRecords(limit = 50, environment = process.env) {
+export async function listAttendanceRecords(limit = 50, environment = process.env, signal) {
   if (!Number.isSafeInteger(limit) || limit < 1 || limit > MAX_ATTENDANCE_LIMIT) {
     return { status: "invalid_limit" };
   }
@@ -36,7 +37,7 @@ export async function listAttendanceRecords(limit = 50, environment = process.en
     return { status: "not_configured" };
   }
 
-  const sql = neon(databaseUrl);
+  const sql = neon(databaseUrl, { fetchOptions: { signal } });
   const records = await sql`
     SELECT representative, party, department, session_date::text AS date, status, source_id
     FROM public.attendance_records

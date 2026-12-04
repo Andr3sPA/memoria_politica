@@ -6,6 +6,8 @@ La web lee 1.440 registros minimizados de asistencia desde el repositorio. Neon 
 
 ## Completado
 
+- Se añadió `npm run db:check-attendance` para comprobar el acceso de lectura a Neon con una consulta de hasta una fila y devolver solo el estado de la tabla o la conexión. Se verificaron cinco estados con respuestas simuladas y pasaron 92 pruebas, lint, TypeScript y el build. La consulta remota quedó pendiente por un fallo de resolución DNS del entorno.
+
 - Se añadió validación automática de los PR a `main` con Node.js 24, pruebas, lint y build de producción. El flujo usa permisos de lectura, caché de npm y cancela ejecuciones reemplazadas del mismo PR.
 
 - El detalle de asistencia enlaza otras fechas con el mismo nombre y departamento o circunscripción, ordenadas de más reciente a más antigua. También enlaza el listado filtrado por la fecha actual y la ficha oficial de la fuente. Pasaron 92 pruebas, lint, TypeScript y el build de producción. En Chromium se comprobó el orden de las fechas, el detalle enlazado y el regreso al listado filtrado.
