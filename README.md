@@ -43,7 +43,7 @@ Los PR a `main` ejecutan pruebas, lint y el build de producción en GitHub Actio
 
 ## Neon PostgreSQL
 
-Las páginas públicas y el build estático funcionan sin conexión a la base de datos. El endpoint dinámico `GET /api/asistencia` consulta hasta 50 registros minimizados (máximo 100) y responde con `database_not_configured` o `database_unavailable` cuando no puede consultar. No se conecta durante el build. Vercel puede reutilizar respuestas exitosas durante cinco minutos y servirlas hasta un minuto adicional mientras se actualizan. La caché cubre la URL sin parámetros y las variantes canónicas `?limit=1` a `?limit=100`.
+Las páginas públicas y el build estático funcionan sin conexión a la base de datos. El endpoint dinámico `GET /api/asistencia` consulta hasta 50 registros minimizados (máximo 100) y responde con `database_not_configured` o `database_unavailable` cuando no puede consultar. No se conecta durante el build. Vercel puede reutilizar respuestas exitosas durante cinco minutos y servirlas hasta un minuto adicional mientras se actualizan. La caché cubre la URL sin parámetros y las variantes canónicas `?limit=1` a `?limit=100`. Si se envía `limit`, debe ser un único entero decimal entre 1 y 100, sin ceros a la izquierda. La consulta se cancela si excede 15 segundos o si el servidor detecta que se cerró la solicitud.
 
 Para habilitarlo, configura `DATABASE_URL` en `.env.local` para desarrollo o como secreto del entorno del servidor. En el SQL Editor de Neon, aplica las migraciones en orden:
 

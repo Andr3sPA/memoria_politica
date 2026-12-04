@@ -1,7 +1,8 @@
 import { neon } from "@neondatabase/serverless";
 import { getDatabaseUrl } from "./database-url.mjs";
 
-const MAX_ATTENDANCE_LIMIT = 100;
+export const MAX_ATTENDANCE_LIMIT = 100;
+export const ATTENDANCE_QUERY_TIMEOUT_MS = 15_000;
 
 /**
  * @typedef {{

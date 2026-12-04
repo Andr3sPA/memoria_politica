@@ -1,4 +1,4 @@
-import { listAttendanceRecords } from "../app/db/attendance.mjs";
+import { ATTENDANCE_QUERY_TIMEOUT_MS, listAttendanceRecords } from "../app/db/attendance.mjs";
 import { loadDatabaseUrl } from "./database-environment.mjs";
 
 let status;
@@ -6,7 +6,7 @@ try {
   const result = await listAttendanceRecords(
     1,
     { DATABASE_URL: loadDatabaseUrl() ?? undefined },
-    AbortSignal.timeout(15_000),
+    AbortSignal.timeout(ATTENDANCE_QUERY_TIMEOUT_MS),
   );
   if (result.status === "ok") {
     status = result.records.length > 0 ? "ready" : "empty";
