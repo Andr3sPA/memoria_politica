@@ -78,3 +78,25 @@ export function summarizeAttendanceByDate(records) {
 
   return Array.from(sessions.values()).sort((a, b) => b.date.localeCompare(a.date));
 }
+
+/**
+ * @template {{ representative: string, department: string, date: string }} Record
+ * @param {ReadonlyArray<Record>} records
+ * @param {Record} current
+ */
+export function findRelatedAttendanceRecords(records, current) {
+  return records
+    .filter(({ representative, department, date }) =>
+      representative === current.representative &&
+      department === current.department &&
+      date !== current.date,
+    )
+    .sort((a, b) => b.date.localeCompare(a.date));
+}
+
+/** @param {string} status */
+export function getAttendanceStatusLabel(status) {
+  return Object.hasOwn(attendanceStatusLabels, status)
+    ? attendanceStatusLabels[/** @type {keyof typeof attendanceStatusLabels} */ (status)]
+    : status.replaceAll("_", " ");
+}

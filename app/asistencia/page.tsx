@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { publishedAttendance } from "@/data/published-attendance.mjs";
-import { attendanceStatusLabels, isAttendanceDate, slugifyRepresentative } from "./attendance-utils.mjs";
+import { attendanceStatusLabels, getAttendanceStatusLabel, isAttendanceDate, slugifyRepresentative } from "./attendance-utils.mjs";
 
 export const metadata: Metadata = {
   title: "Asistencia legislativa",
@@ -269,7 +269,7 @@ async function AttendanceDirectory({
                     {record.party} · {record.department}
                   </p>
                   <p className="mt-2 text-sm text-slate-700">
-                    {record.date} · {record.status.replaceAll("_", " ")}
+                    {record.date} · {getAttendanceStatusLabel(record.status)}
                   </p>
                   <Link
                     prefetch={false}
