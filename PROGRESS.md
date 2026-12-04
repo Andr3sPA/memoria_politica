@@ -6,6 +6,8 @@ La web lee 1.440 registros minimizados de asistencia desde el repositorio. Neon 
 
 ## Completado
 
+- El filtro de asistencia ofrece las fechas publicadas en orden descendente, con el mismo formato del resumen de sesiones. Los enlaces con una fecha válida sin datos conservan su estado vacío. Pasaron 94 pruebas, lint, TypeScript y build. En Chromium se verificaron las opciones, la paginación, la limpieza y los enlaces por fecha.
+
 - El resumen de sesiones enlaza cada estado con registros al listado filtrado por fecha y estado. Los estados con cero registros se muestran como texto. Los enlaces no se precargan. Pasaron 94 pruebas, lint, TypeScript y build. En Chromium se verificaron las ocho fechas y la navegación por teclado al listado filtrado.
 
 - El directorio de fuentes incluye la ficha de asistencia de la Cámara de Representantes, localizable por institución o identificador del conjunto. Enlaza el catálogo oficial, la licencia CC BY-SA 4.0 y los registros publicados. Pasaron 94 pruebas, lint, TypeScript y build. En Chromium se verificaron la búsqueda y el enlace al listado.
