@@ -86,11 +86,31 @@ async function AttendanceDetail({
         <dl className="mt-8 grid gap-6 border-t border-slate-200 pt-6">
           <div>
             <dt className="font-semibold text-slate-950">Partido</dt>
-            <dd className="mt-1 text-slate-700">{record.party}</dd>
+            <dd className="mt-1 text-slate-700">
+              <Link
+                href={{ pathname: "/asistencia", query: { date, party: record.party } }}
+                prefetch={false}
+                className="font-semibold text-blue-700 underline underline-offset-4"
+              >
+                <span className="sr-only">Ver registros del partido </span>
+                {record.party}
+                <span className="sr-only"> en esta sesión</span>
+              </Link>
+            </dd>
           </div>
           <div>
-            <dt className="font-semibold text-slate-950">Departamento</dt>
-            <dd className="mt-1 text-slate-700">{record.department}</dd>
+            <dt className="font-semibold text-slate-950">Departamento o circunscripción</dt>
+            <dd className="mt-1 text-slate-700">
+              <Link
+                href={{ pathname: "/asistencia", query: { date, department: record.department } }}
+                prefetch={false}
+                className="font-semibold text-blue-700 underline underline-offset-4"
+              >
+                <span className="sr-only">Ver registros de la circunscripción </span>
+                {record.department}
+                <span className="sr-only"> en esta sesión</span>
+              </Link>
+            </dd>
           </div>
           <div>
             <dt className="font-semibold text-slate-950">Estado general</dt>
