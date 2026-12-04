@@ -20,26 +20,29 @@ const records = JSON.stringify(
   ),
 );
 const sql = neon(databaseUrl);
-const inserted = await sql`
-  INSERT INTO public.attendance_records (
-    representative, party, department, session_date, status, source_id
+const [{ inserted_count: insertedCount }] = await sql`
+  WITH inserted AS (
+    INSERT INTO public.attendance_records (
+      representative, party, department, session_date, status, source_id
+    )
+    SELECT representative, party, department, session_date, status, source_id
+    FROM jsonb_to_recordset(${records}::jsonb) AS published(
+      representative text,
+      party text,
+      department text,
+      session_date date,
+      status text,
+      source_id text
+    )
+    ON CONFLICT (representative, session_date) DO NOTHING
+    RETURNING 1
   )
-  SELECT representative, party, department, session_date, status, source_id
-  FROM jsonb_to_recordset(${records}::jsonb) AS published(
-    representative text,
-    party text,
-    department text,
-    session_date date,
-    status text,
-    source_id text
-  )
-  ON CONFLICT (representative, session_date) DO NOTHING
-  RETURNING 1
+  SELECT count(*)::integer AS inserted_count FROM inserted
 `;
 
 process.stdout.write(
   `${JSON.stringify({
-    insertedCount: inserted.length,
-    skippedCount: publishedAttendance.records.length - inserted.length,
+    insertedCount,
+    skippedCount: publishedAttendance.records.length - insertedCount,
   })}\n`,
 );

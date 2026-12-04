@@ -43,7 +43,12 @@ npm run build
 
 Las páginas públicas y el build estático funcionan sin conexión a la base de datos. El endpoint dinámico `GET /api/asistencia` consulta hasta 50 registros minimizados (máximo 100) y responde con `database_not_configured` o `database_unavailable` cuando no puede consultar. No se conecta durante el build. Vercel puede reutilizar respuestas exitosas durante cinco minutos y servirlas hasta un minuto adicional mientras se actualizan. La caché cubre la URL sin parámetros y las variantes canónicas `?limit=1` a `?limit=100`.
 
-Para habilitarlo, configura solo `DATABASE_URL` en `.env.local` (local) o como secreto del entorno donde se ejecute el servidor. En el SQL Editor de Neon, aplica `db/migrations/0001_attendance_records.sql`; luego, si quieres añadir los registros minimizados ya publicados, ejecuta `npm run db:seed-attendance`. El comando carga automáticamente esa variable desde `.env.local` o desde el entorno ya configurado y no muestra su valor. La migración solo crea la tabla y el índice si faltan; la carga solo inserta filas nuevas y no actualiza ni elimina las existentes. No copies credenciales a Git, documentación, issues o chat.
+Para habilitarlo, configura `DATABASE_URL` en `.env.local` para desarrollo o como secreto del entorno del servidor. En el SQL Editor de Neon, aplica las migraciones en orden:
+
+1. `db/migrations/0001_attendance_records.sql` crea la tabla.
+2. `db/migrations/0002_attendance_order_index.sql` reemplaza el índice de fecha por uno que también cubre el orden por representante. Si la tabla ya existe con la primera migración aplicada, ejecuta solo la segunda. La creación del índice puede bloquear escrituras mientras se ejecuta.
+
+Después, ejecuta `npm run db:seed-attendance` para cargar los registros minimizados ya publicados. El comando inserta solo filas nuevas y devuelve un conteo de filas insertadas y omitidas.
 
 El endpoint es de lectura; no aplica migraciones ni importa datos automáticamente. La integración con Neon es opcional y no es requisito para generar o servir las páginas estáticas.
 
