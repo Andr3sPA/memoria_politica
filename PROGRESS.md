@@ -6,6 +6,8 @@ La web lee 1.440 registros minimizados de asistencia desde el repositorio. Neon 
 
 ## Completado
 
+- Se preparó una migración para que el índice de Neon cubra el orden de la API por fecha descendente y representante ascendente. La carga inicial devuelve una sola fila de conteo y conserva su comportamiento al repetirse. PostgreSQL local confirmó con `EXPLAIN` que la consulta de 50 registros usa el índice nuevo sin ordenar aparte. La primera carga insertó 1.440 filas y la segunda omitió las 1.440. Pasaron 88 pruebas, lint, TypeScript y build.
+
 - Se paginó `/asistencia` a 20 resultados, con filtros conservados, un formulario adaptable y sin precarga de los enlaces del listado. La API opcional usa caché de Vercel para respuestas exitosas con URL canónica.
 
 - Se publicó la ruta `/consulta` con búsqueda, rango de fechas y paginación acotada, alimentada solo por el registro local tipado de publicaciones aprobadas. El registro está vacío porque `mv2e-prx5` sigue bloqueado por calidad/privacidad; la página explica el estado sin inventar resultados y enlaza cada registro a su fuente si se aprueba su publicación. No se conectó una API ni base de datos a la ruta pública.
