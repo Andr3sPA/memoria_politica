@@ -27,7 +27,8 @@ export default function AttendanceSessionsPage() {
       </h1>
       <p className="mt-4 max-w-2xl leading-7 text-slate-700">
         Los conteos corresponden a los registros publicados por fecha. La cobertura
-        depende del conjunto de datos de la Cámara de Representantes.
+        depende del conjunto de datos de la Cámara de Representantes. Selecciona
+        un estado para consultar sus registros en esa fecha.
       </p>
       {sessions.length > 0 && (
         <p className="mt-4 text-sm text-slate-700">
@@ -43,28 +44,44 @@ export default function AttendanceSessionsPage() {
         <p className="mt-6 text-slate-700">No hay fechas de sesión publicadas.</p>
       ) : (
         <ul className="mt-8 grid gap-4 sm:grid-cols-2">
-          {sessions.map(({ date, total, counts }) => (
-            <li key={date} className="rounded-xl border border-slate-200 bg-white p-5">
-              <h2 className="text-lg font-semibold text-slate-950">
-                <Link
-                  href={`/asistencia?date=${date}`}
-                  prefetch={false}
-                  className="text-blue-700 underline underline-offset-4"
-                >
-                  <time dateTime={date}>{sessionDate.format(new Date(date))}</time>
-                </Link>
-              </h2>
-              <p className="mt-1 text-sm text-slate-700">{total} registros publicados</p>
-              <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-slate-200 pt-4 text-sm">
-                {statuses.map((status) => (
-                  <div key={status} className="flex flex-wrap items-baseline justify-between gap-x-2">
-                    <dt className="text-slate-700">{attendanceStatusLabels[status]}</dt>
-                    <dd className="font-semibold tabular-nums text-slate-950">{counts[status]}</dd>
-                  </div>
-                ))}
-              </dl>
-            </li>
-          ))}
+          {sessions.map(({ date, total, counts }) => {
+            const dateLabel = sessionDate.format(new Date(date));
+            return (
+              <li key={date} className="rounded-xl border border-slate-200 bg-white p-5">
+                <h2 className="text-lg font-semibold text-slate-950">
+                  <Link
+                    href={`/asistencia?date=${date}`}
+                    prefetch={false}
+                    className="text-blue-700 underline underline-offset-4"
+                  >
+                    <time dateTime={date}>{dateLabel}</time>
+                  </Link>
+                </h2>
+                <p className="mt-1 text-sm text-slate-700">{total} registros publicados</p>
+                <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-slate-200 pt-4 text-sm">
+                  {statuses.map((status) => (
+                    <div key={status} className="flex flex-wrap items-baseline justify-between gap-x-2">
+                      <dt className="text-slate-700">
+                        {counts[status] > 0 ? (
+                          <Link
+                            href={{ pathname: "/asistencia", query: { date, status } }}
+                            prefetch={false}
+                            className="font-semibold text-blue-700 underline underline-offset-4"
+                          >
+                            {attendanceStatusLabels[status]}
+                            <span className="sr-only"> · {dateLabel}</span>
+                          </Link>
+                        ) : (
+                          attendanceStatusLabels[status]
+                        )}
+                      </dt>
+                      <dd className="font-semibold tabular-nums text-slate-950">{counts[status]}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </li>
+            );
+          })}
         </ul>
       )}
 
