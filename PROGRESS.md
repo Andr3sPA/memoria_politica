@@ -6,7 +6,7 @@ La web lee 1.440 registros minimizados de asistencia desde el repositorio. Neon 
 
 ## Completado
 
-- Se preparó una migración para que el índice de Neon cubra el orden de la API por fecha descendente y representante ascendente. La carga inicial devuelve una sola fila de conteo y conserva su comportamiento al repetirse. PostgreSQL local confirmó con `EXPLAIN` que la consulta de 50 registros usa el índice nuevo sin ordenar aparte. La primera carga insertó 1.440 filas y la segunda omitió las 1.440. Pasaron 88 pruebas, lint, TypeScript y build.
+- Se añadió `/asistencia/sesiones` con conteos por estado para las ocho fechas de sesión publicadas. Los conteos se calculan en el build a partir del conjunto local de 1.440 registros. Cada fecha enlaza al listado filtrado y la vista cita a la Cámara de Representantes y la licencia CC BY-SA 4.0. Pasaron las 89 pruebas, lint, TypeScript y build. Se verificaron los conteos, el diseño adaptable y la navegación filtrada en Chromium.
 
 - Se paginó `/asistencia` a 20 resultados, con filtros conservados, un formulario adaptable y sin precarga de los enlaces del listado. La API opcional usa caché de Vercel para respuestas exitosas con URL canónica.
 
