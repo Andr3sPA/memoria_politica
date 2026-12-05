@@ -16,11 +16,12 @@ export const metadata: Metadata = {
     "Detalle minimizado de asistencia legislativa publicado por la Cámara de Representantes.",
 };
 
-export default function AttendanceDetailPage({
-  params,
-}: {
+type AttendanceDetailProps = {
   params: Promise<{ representative: string; date: string }>;
-}) {
+  searchParams: Promise<{ regreso?: string | string[] }>;
+};
+
+export default function AttendanceDetailPage({ params, searchParams }: AttendanceDetailProps) {
   return (
     <Suspense
       fallback={
@@ -29,16 +30,12 @@ export default function AttendanceDetailPage({
         </p>
       }
     >
-      <AttendanceDetail params={params} />
+      <AttendanceDetail params={params} searchParams={searchParams} />
     </Suspense>
   );
 }
 
-async function AttendanceDetail({
-  params,
-}: {
-  params: Promise<{ representative: string; date: string }>;
-}) {
+async function AttendanceDetail({ params, searchParams }: AttendanceDetailProps) {
   const { representative, date } = await params;
   let record;
   try {
@@ -54,6 +51,11 @@ async function AttendanceDetail({
     notFound();
   }
 
+  const { regreso } = await searchParams;
+  const returnQuery = typeof regreso === "string" && regreso.length <= 4096
+    ? new URLSearchParams(regreso).toString()
+    : "";
+  const returnHref = returnQuery ? `/asistencia?${returnQuery}` : "/asistencia";
   const relatedRecords = findRelatedAttendanceRecords(publishedAttendance.records, record);
 
   return (
@@ -65,9 +67,9 @@ async function AttendanceDetail({
       <nav aria-label="Navegación de regreso" className="mb-8 flex flex-wrap gap-x-6 gap-y-3">
         <Link
           className="font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4"
-          href="/asistencia"
+          href={returnHref}
         >
-          Volver a asistencia
+          {returnQuery ? "Volver a los resultados" : "Volver a asistencia"}
         </Link>
         <Link
           className="font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4"
@@ -142,7 +144,10 @@ async function AttendanceDetail({
             {relatedRecords.map((related) => (
               <li key={related.date} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3">
                 <Link
-                  href={`/asistencia/${representative}/${related.date}`}
+                  href={{
+                    pathname: `/asistencia/${representative}/${related.date}`,
+                    query: returnQuery ? { regreso: returnQuery } : undefined,
+                  }}
                   prefetch={false}
                   className="font-semibold text-blue-700 underline underline-offset-4"
                 >

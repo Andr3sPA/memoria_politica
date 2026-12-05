@@ -6,6 +6,8 @@ La web lee 1.440 registros minimizados de asistencia desde el repositorio. Neon 
 
 ## Completado
 
+- Los detalles abiertos desde el listado de asistencia ofrecen un enlace de regreso que conserva los filtros, el orden y la página. El contexto también se conserva al navegar entre fechas del detalle. Pasaron 94 pruebas, lint, TypeScript y build. En Chromium se comprobó el regreso con filtros y página, incluso después de abrir otra fecha.
+
 - En el detalle de asistencia, el partido y la circunscripción enlazan al listado de la misma sesión con el criterio correspondiente aplicado. Pasaron 94 pruebas, lint, TypeScript y build. Chromium confirmó ambos enlaces por teclado y los filtros resultantes en móvil.
 
 - El listado de asistencia incluye un filtro exacto de partido político con las etiquetas del conjunto publicado. Puede combinarse con los demás filtros y se conserva al paginar. Pasaron 94 pruebas, lint, TypeScript y build. En Chromium se verificaron la selección, la paginación, la combinación, el retiro y el rechazo de valores inválidos.

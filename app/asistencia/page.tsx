@@ -180,15 +180,21 @@ async function AttendanceDirectory({
     { key: "sort", value: sort, label: "Sesiones más recientes primero", name: "Orden" },
   ].filter(({ value }) => value !== "");
 
-  function resultsHref(targetPage = 1, excludedFilter?: string) {
+  function resultsQuery(targetPage: number, excludedFilter?: string) {
     const filters = new URLSearchParams();
     for (const { key, value } of activeFilters) {
       if (key !== excludedFilter) filters.set(key, value);
     }
     if (targetPage > 1) filters.set("page", String(targetPage));
-    const search = filters.toString();
+    return filters.toString();
+  }
+
+  function resultsHref(targetPage: number, excludedFilter?: string) {
+    const search = resultsQuery(targetPage, excludedFilter);
     return search ? `/asistencia?${search}` : "/asistencia";
   }
+
+  const returnQuery = resultsQuery(page);
 
   return (
     <>
@@ -365,7 +371,10 @@ async function AttendanceDirectory({
                   <Link
                     prefetch={false}
                     className="mt-3 inline-block font-semibold text-blue-700 underline underline-offset-4"
-                    href={`/asistencia/${encodeURIComponent(slugifyRepresentative(record.representative))}/${encodeURIComponent(record.date)}`}
+                    href={{
+                      pathname: `/asistencia/${slugifyRepresentative(record.representative)}/${record.date}`,
+                      query: returnQuery ? { regreso: returnQuery } : undefined,
+                    }}
                   >
                     Abrir detalle
                   </Link>
