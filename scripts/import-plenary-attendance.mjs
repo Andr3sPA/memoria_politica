@@ -2,6 +2,7 @@ import { mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { validateAttendanceDetailRoutes } from "../app/asistencia/attendance-utils.mjs";
+import { readSnapshot } from "./read-json-snapshot.mjs";
 import { normalizePlenaryAttendance } from "./normalize-plenary-attendance.mjs";
 
 import { validateDataManifest } from "./data-provenance.mjs";
@@ -139,13 +140,31 @@ function compareAttendanceRecords(previous, next) {
   return { added, removed: existingRecords.size, statusChanged, groupChanged };
 }
 
+async function fetchAttendanceRows(fetchImpl) {
+  const metadata = await fetchJson(
+    fetchImpl,
+    METADATA_URL,
+    "La comprobación de metadatos",
+  );
+  validateAttendanceMetadata(metadata);
+  return fetchJson(
+    fetchImpl,
+    RESOURCE_URL,
+    "La descarga limitada",
+  );
+}
+
 export async function importPlenaryAttendance({
   fetchImpl = fetch,
   clock = () => new Date(),
   manifestPath = "data/manifests/48i3-vuny.json",
   dataPath = "data/published-attendance.mjs",
   compare = false,
+  snapshotPath,
 } = {}) {
+  if (snapshotPath !== undefined && !compare) {
+    throw new Error("Usa --compare para consultar un snapshot local.");
+  }
   const checkedAt = clock().toISOString();
   let manifest;
   try {
@@ -161,19 +180,11 @@ export async function importPlenaryAttendance({
   ) {
     throw new Error("La actualización requiere el manifiesto aprobado de asistencia.");
   }
-  const metadata = await fetchJson(
-    fetchImpl,
-    METADATA_URL,
-    "La comprobación de metadatos",
-  );
-  validateAttendanceMetadata(metadata);
-  const rows = await fetchJson(
-    fetchImpl,
-    RESOURCE_URL,
-    "La descarga limitada",
-  );
+  const rows = snapshotPath === undefined
+    ? await fetchAttendanceRows(fetchImpl)
+    : await readSnapshot(snapshotPath);
   if (!Array.isArray(rows) || rows.length === 0) {
-    throw new Error("El endpoint no devolvió filas utilizables.");
+    throw new Error("La fuente no contiene filas utilizables.");
   }
   if (rows.length > MAX_ROWS) {
     throw new Error("La fuente supera el límite de ingestión local.");
@@ -219,11 +230,12 @@ export async function importPlenaryAttendance({
 
 async function main() {
   const args = process.argv.slice(2);
-  const compare = args.length === 1 && args[0] === "--compare";
-  if (args.length > 0 && !compare) {
-    throw new Error("Uso: npm run data:import-attendance [-- --compare]");
+  const compare = args[0] === "--compare";
+  const hasLocalInput = args.length === 3 && args[1] === "--input" && Boolean(args[2]);
+  if (args.length > 0 && !(compare && (args.length === 1 || hasLocalInput))) {
+    throw new Error("Uso: npm run data:import-attendance [-- --compare [--input <snapshot.json>]]");
   }
-  const result = await importPlenaryAttendance({ compare });
+  const result = await importPlenaryAttendance({ compare, snapshotPath: hasLocalInput ? args[2] : undefined });
   process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
 }
 
