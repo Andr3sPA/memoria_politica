@@ -106,18 +106,25 @@ export default function MethodologyPage() {
         </section>
       </div>
 
-      <p className="mt-10 max-w-3xl rounded-xl border border-slate-200 bg-slate-50 p-5 leading-7 text-slate-700">
-        Estado actual: el esqueleto es público y estático; no se han integrado
-        conjuntos ni se realizan llamadas por visita a modelos o APIs de datos.
-        <span className="mt-2 block">
-          <Link
-            className="font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900"
-            href="/fuentes"
-          >
-            Consultar las fuentes documentadas
-          </Link>
-        </span>
-      </p>
+      <section aria-labelledby="attendance-method-title" className="mt-10 max-w-3xl rounded-xl border border-slate-200 bg-slate-50 p-5">
+        <h2 id="attendance-method-title" className="text-xl font-semibold text-slate-950">
+          Cómo leer los registros de asistencia
+        </h2>
+        <p className="mt-3 leading-7 text-slate-700">
+          La publicación conserva el nombre público, el partido, la circunscripción,
+          la fecha y un estado general. Los estados se derivan del texto de la fuente
+          y se publican sin el detalle de las excusas ni las resoluciones.
+        </p>
+        <p className="mt-3 leading-7 text-slate-700">
+          «No reportado» indica que el valor original está vacío o que el normalizador
+          no pudo clasificarlo. Los conteos cubren las fechas y los registros del
+          conjunto publicado.
+        </p>
+        <div className="mt-4 flex flex-wrap gap-x-5 gap-y-3 font-semibold text-blue-700">
+          <Link className="underline underline-offset-4" href="/asistencia">Consultar asistencia</Link>
+          <Link className="underline underline-offset-4" href="/fuentes">Consultar las fuentes documentadas</Link>
+        </div>
+      </section>
     </main>
   );
 }

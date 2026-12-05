@@ -35,12 +35,14 @@ export function classifyAttendanceStatus(rawStatus) {
   if (!status) {
     return "no_reportado";
   }
+  if (/\bNO\s+ASISTIO\b/.test(status)) {
+    return "no_asistio";
+  }
   if (status.includes("ASISTIO")) {
     return "asistio";
   }
   if (
     status.includes("NO ASISTENCIA") ||
-    status.includes("NO ASISTIO") ||
     status.includes("COMUNICADO") ||
     status.includes("FALTA")
   ) {

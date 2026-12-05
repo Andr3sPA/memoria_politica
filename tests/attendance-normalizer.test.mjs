@@ -11,6 +11,8 @@ import {
 
 test("classifies attendance while hiding raw medical or resolution details", () => {
   assert.equal(classifyAttendanceStatus("ASISTIO"), "asistio");
+  assert.equal(classifyAttendanceStatus("No asistió"), "no_asistio");
+  assert.equal(classifyAttendanceStatus("NO  ASISTIO"), "no_asistio");
   assert.equal(
     classifyAttendanceStatus("COMUNICADO DE NO ASISTENCIA"),
     "no_asistio",
@@ -35,7 +37,7 @@ test("normalizes synthetic wide attendance rows and deduplicates duplicate dates
       sesi_n_plenaria_cp_20_07_2026: "ASISTIO",
       sesi_n_plenaria_cp_20_07_2026_1: "ASISTIO",
       sesi_n_plenaria_27_07_2026: "INCAPACIDAD MEDICA",
-      sesi_n_plenaria_28_07_2026: "COMUNICADO DE NO ASISTENCIA",
+      sesi_n_plenaria_28_07_2026: "NO ASISTIÓ",
     },
   ]);
 
