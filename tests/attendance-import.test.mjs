@@ -228,5 +228,15 @@ test("compares new attendance with the publication and emits counts without writ
     statusChanged: 1,
     groupChanged: 1,
   });
+  const snapshotPath = path.join(directory, "snapshot.json");
+  await writeFile(snapshotPath, JSON.stringify([row, { ...row, sesion: "Registro añadido" }]));
+  const localOptions = {
+    dataPath,
+    snapshotPath,
+    clock: () => new Date("2026-12-05T15:00:00.000Z"),
+    fetchImpl: () => assert.fail("Local comparison must work without network access"),
+  };
+  assert.deepEqual(await importPlenaryAttendance({ ...localOptions, compare: true }), result);
+  await assert.rejects(() => importPlenaryAttendance(localOptions), /Usa --compare/);
   assert.equal(await readFile(dataPath, "utf8"), original);
 });

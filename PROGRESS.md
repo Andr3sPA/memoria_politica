@@ -6,6 +6,8 @@ La web lee 1.440 registros minimizados de asistencia desde el repositorio. Neon 
 
 ## Completado
 
+- La comparación de asistencia admite un snapshot JSON local sin acceso a red. Reutiliza el lector acotado de snapshots, conserva el manifiesto y la publicación, y devuelve solo conteos. Pasaron 97 pruebas, lint, TypeScript, build y la comprobación HTTP. Se verificó por CLI con un archivo sintético.
+
 - El importador admite `--compare` para contrastar la publicación con la fuente y mostrar solo conteos de altas, bajas y cambios de estado o agrupación. El modo de comparación no escribe archivos. Pasaron 97 pruebas, lint, TypeScript, build y la comprobación HTTP. La comparación con la fuente real sigue pendiente porque el entorno no pudo acceder a Datos.gov.co.
 
 - Se corrigió la prioridad de «No asistió» al normalizar nuevas importaciones y se documentó cómo interpretar los estados de asistencia. La publicación existente queda pendiente de contrastar con la fuente original para verificar si contiene casos afectados. El entorno bloqueó el acceso a Datos.gov.co. Pasaron 96 pruebas, lint, TypeScript, el build y la comprobación HTTP.
