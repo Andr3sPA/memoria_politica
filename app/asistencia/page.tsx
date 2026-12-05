@@ -360,7 +360,7 @@ async function AttendanceDirectory({
                     {record.party} · {record.department}
                   </p>
                   <p className="mt-2 text-sm text-slate-700">
-                    {record.date} · {getAttendanceStatusLabel(record.status)}
+                    <time dateTime={record.date}>{record.date}</time> · {getAttendanceStatusLabel(record.status)}
                   </p>
                   <Link
                     prefetch={false}
@@ -371,6 +371,7 @@ async function AttendanceDirectory({
                     }}
                   >
                     Abrir detalle
+                    <span className="sr-only"> de {record.representative}, {formatAttendanceDate(record.date)}</span>
                   </Link>
                 </li>
               ))}
