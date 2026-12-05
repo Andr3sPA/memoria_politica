@@ -35,15 +35,26 @@ export const departmentOptions = [...departments].sort(compareLabels);
 export const parties = new Set(publishedAttendance.records.map(({ party }) => party));
 export const partyOptions = [...parties].sort(compareLabels);
 
-export const publishedDates = new Set(publishedAttendance.records.map(({ date }) => date));
-export const dateOptions = [...publishedDates].sort().reverse().map((value) => ({
-  value,
-  label: formatAttendanceDate(value),
-}));
-
 const searchableAttendance = publishedAttendance.records.map((record) => ({
   record,
   searchable: normalize(`${record.representative} ${record.party} ${record.department}`),
+}));
+
+const attendanceByDate = new Map<string, typeof searchableAttendance>();
+for (const entry of searchableAttendance) {
+  const { date } = entry.record;
+  const group = attendanceByDate.get(date);
+  if (group) {
+    group.push(entry);
+  } else {
+    attendanceByDate.set(date, [entry]);
+  }
+}
+
+export const publishedDates = new Set(attendanceByDate.keys());
+export const dateOptions = [...publishedDates].sort().reverse().map((value) => ({
+  value,
+  label: formatAttendanceDate(value),
 }));
 
 const newestAttendance = [...searchableAttendance].sort((a, b) =>
@@ -93,12 +104,14 @@ export function searchAttendance(params: AttendanceSearchParams) {
 
   const normalizedQuery = normalize(query);
   const terms = normalizedQuery ? normalizedQuery.split(/\s+/) : [];
-  const sortedAttendance = sort === "reciente" ? newestAttendance : searchableAttendance;
+  // Records from the same date keep publication order in either sort mode.
+  const candidates = date
+    ? attendanceByDate.get(date) ?? []
+    : sort === "reciente" ? newestAttendance : searchableAttendance;
   const records = filterError
     ? []
-    : sortedAttendance.filter(({ record, searchable }) =>
+    : candidates.filter(({ record, searchable }) =>
         (!status || record.status === status) &&
-        (!date || record.date === date) &&
         (!from || record.date >= from) &&
         (!to || record.date <= to) &&
         (!department || record.department === department) &&
