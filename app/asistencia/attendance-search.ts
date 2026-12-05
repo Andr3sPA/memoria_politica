@@ -5,6 +5,8 @@ export type AttendanceSearchParams = {
   q?: string | string[];
   status?: string | string[];
   date?: string | string[];
+  from?: string | string[];
+  to?: string | string[];
   department?: string | string[];
   party?: string | string[];
   page?: string | string[];
@@ -52,13 +54,16 @@ export function searchAttendance(params: AttendanceSearchParams) {
   const query = getSingleValue(params.q).trim().slice(0, 120);
   const status = getSingleValue(params.status);
   const date = getSingleValue(params.date).trim();
+  const from = getSingleValue(params.from).trim();
+  const to = getSingleValue(params.to).trim();
   const department = getSingleValue(params.department);
   const party = getSingleValue(params.party);
   const sort = getSingleValue(params.sort);
   const pageValue = getSingleValue(params.page);
   const requestedPage = pageValue === "" ? 1 : Number(pageValue);
   const repeatedParameter = [
-    params.q, params.status, params.date, params.department, params.party, params.page, params.sort,
+    params.q, params.status, params.date, params.from, params.to,
+    params.department, params.party, params.page, params.sort,
   ].some(Array.isArray);
 
   const validDate = date !== "" && isAttendanceDate(date);
@@ -75,6 +80,10 @@ export function searchAttendance(params: AttendanceSearchParams) {
     filterError = "El orden seleccionado no está disponible.";
   } else if (date && !validDate) {
     filterError = "Ingresa una fecha válida en el formato AAAA-MM-DD.";
+  } else if ((from && !isAttendanceDate(from)) || (to && !isAttendanceDate(to))) {
+    filterError = "Ingresa fechas válidas para el intervalo.";
+  } else if (from && to && from > to) {
+    filterError = "La fecha inicial no puede ser posterior a la fecha final.";
   } else if (
     !Number.isSafeInteger(requestedPage) ||
     (pageValue !== "" && !/^[1-9]\d*$/.test(pageValue))
@@ -90,9 +99,11 @@ export function searchAttendance(params: AttendanceSearchParams) {
     : sortedAttendance.filter(({ record, searchable }) =>
         (!status || record.status === status) &&
         (!date || record.date === date) &&
+        (!from || record.date >= from) &&
+        (!to || record.date <= to) &&
         (!department || record.department === department) &&
         (!party || record.party === party) &&
         terms.every((term) => searchable.includes(term)),
       );
-  return { query, status, date, department, party, sort, pageValue, requestedPage, validDate, filterError, records };
+  return { query, status, date, from, to, department, party, sort, pageValue, requestedPage, validDate, filterError, records };
 }
