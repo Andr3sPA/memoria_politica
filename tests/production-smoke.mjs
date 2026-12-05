@@ -1,0 +1,67 @@
+import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
+import { setTimeout as delay } from "node:timers/promises";
+import { formatAttendanceCsv } from "../app/asistencia/attendance-csv.mjs";
+import { publishedAttendance } from "../data/published-attendance.mjs";
+
+const server = spawn(
+  process.execPath,
+  ["node_modules/next/dist/bin/next", "start", "--hostname", "127.0.0.1", "--port", "0"],
+  { stdio: ["ignore", "pipe", "inherit"] },
+);
+
+const origin = new Promise((resolve, reject) => {
+  let output = "";
+  server.stdout.setEncoding("utf8");
+  server.stdout.on("data", (chunk) => {
+    process.stdout.write(chunk);
+    output += chunk;
+    const match = output.match(/Local:\s+(http:\/\/127\.0\.0\.1:\d+)\s/);
+    if (match) resolve(match[1]);
+  });
+  server.once("error", reject);
+  server.once("exit", (code) => reject(new Error(`El servidor terminó con código ${code}.`)));
+});
+
+try {
+  const base = await Promise.race([
+    origin,
+    delay(15_000, null, { ref: false }).then(() => {
+      throw new Error("El servidor de producción no inició en 15 segundos.");
+    }),
+  ]);
+  const request = (path) => fetch(new URL(path, base), { signal: AbortSignal.timeout(5_000) });
+  const home = await request("/");
+  assert.equal(home.status, 200);
+  assert.match(await home.text(), /Memoria política con fuentes verificables/);
+
+  const summary = await request("/asistencia/sesiones");
+  assert.equal(summary.status, 200);
+  const summaryHtml = await summary.text();
+
+  async function checkCsv(path, filename, records) {
+    const response = await request(path);
+    assert.equal(response.status, 200, path);
+    assert.equal(response.headers.get("content-type"), "text/csv; charset=utf-8");
+    assert.equal(response.headers.get("content-disposition"), `attachment; filename="${filename}"`);
+    assert.match(response.headers.get("link") ?? "", /rel="via".*rel="license"/);
+    const bytes = Buffer.from(await response.arrayBuffer());
+    assert.ok(bytes.equals(Buffer.from(formatAttendanceCsv(records))), `CSV inesperado en ${path}`);
+  }
+
+  const { sourceId, records } = publishedAttendance;
+  await checkCsv("/asistencia/descarga", `asistencia-${sourceId}.csv`, records);
+
+  for (const date of new Set(records.map((record) => record.date))) {
+    const path = `/asistencia/descarga/${date}`;
+    assert.ok(summaryHtml.includes(`href="${path}"`), `Falta el enlace a ${path}`);
+    await checkCsv(path, `asistencia-${sourceId}-${date}.csv`, records.filter((record) => record.date === date));
+  }
+
+  const missing = await request("/asistencia/descarga/fecha-invalida");
+  assert.equal(missing.status, 404);
+  await missing.body?.cancel();
+  console.log("Portada, resumen y descargas de producción verificados.");
+} finally {
+  server.kill();
+}
