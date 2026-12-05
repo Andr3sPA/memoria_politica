@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
+import { cache, Suspense } from "react";
+import { canonicalMetadata } from "@/app/production-origin";
 import source from "@/data/manifests/48i3-vuny.json";
 import { publishedAttendance } from "@/data/published-attendance.mjs";
 import {
@@ -10,16 +11,32 @@ import {
   getAttendanceStatusLabel,
 } from "@/app/asistencia/attendance-utils.mjs";
 
-export const metadata: Metadata = {
-  title: "Detalle de asistencia",
-  description:
-    "Detalle minimizado de asistencia legislativa publicado por la Cámara de Representantes.",
-};
-
 type AttendanceDetailProps = {
   params: Promise<{ representative: string; date: string }>;
   searchParams: Promise<{ regreso?: string | string[] }>;
 };
+
+const getDetailRecord = cache((representative: string, date: string) => {
+  try {
+    return findAttendanceRecord(publishedAttendance.records, representative, date);
+  } catch {
+    return undefined;
+  }
+});
+
+export async function generateMetadata({ params }: AttendanceDetailProps): Promise<Metadata> {
+  const { representative, date } = await params;
+  const record = getDetailRecord(representative, date);
+  if (!record) {
+    return { title: "Registro de asistencia no encontrado", robots: { index: false } };
+  }
+
+  return {
+    ...canonicalMetadata(`/asistencia/${representative}/${date}`),
+    title: `Asistencia de ${record.representative} · ${date}`,
+    description: "Registro de asistencia a una sesión plenaria de la Cámara de Representantes.",
+  };
+}
 
 export default function AttendanceDetailPage({ params, searchParams }: AttendanceDetailProps) {
   return (
@@ -37,16 +54,7 @@ export default function AttendanceDetailPage({ params, searchParams }: Attendanc
 
 async function AttendanceDetail({ params, searchParams }: AttendanceDetailProps) {
   const { representative, date } = await params;
-  let record;
-  try {
-    record = findAttendanceRecord(
-      publishedAttendance.records,
-      representative,
-      date,
-    );
-  } catch {
-    notFound();
-  }
+  const record = getDetailRecord(representative, date);
   if (!record) {
     notFound();
   }
