@@ -127,7 +127,7 @@ try {
     assert.equal(listed.status, 200);
     assert.ok((await listed.text()).includes(`href="${path.replaceAll("&", "&amp;")}"`));
     await checkCsv(
-      `${path}&page=2`,
+      `${path}&page=2&sort=reciente`,
       `asistencia-${sourceId}-filtrada.csv`,
       records.filter((record) => record.date === date && record.status === status),
     );
@@ -151,6 +151,11 @@ try {
     const reversed = await request(`/asistencia/descarga/filtrada?from=${to}&to=${from}`);
     assert.equal(reversed.status, 400);
     assert.match((await reversed.json()).error, /posterior/);
+    await checkCsv(
+      `/asistencia/descarga/filtrada?date=${from}&from=${to}`,
+      `asistencia-${sourceId}-filtrada.csv`,
+      [],
+    );
   }
 
   const invalid = await request("/asistencia/descarga/filtrada?status=asistio&status=excusa");

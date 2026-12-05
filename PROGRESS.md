@@ -6,6 +6,8 @@ La web lee 1.440 registros minimizados de asistencia desde el repositorio. Neon 
 
 ## Completado
 
+- El listado y el CSV filtrado consultan un índice en memoria cuando se selecciona una fecha exacta. Con el conjunto actual revisan hasta 180 registros de esa sesión en lugar de recorrer los 1.440. Pasaron 94 pruebas, lint, TypeScript, build y la comprobación HTTP de producción.
+
 - El listado de asistencia muestra los conteos por estado de todas las coincidencias. Los estados con registros enlazan a la primera página con ese filtro y los demás criterios conservados. Pasaron 94 pruebas, lint, TypeScript, build y la comprobación HTTP. En Chromium móvil se verificaron los conteos, los ceros y la navegación por teclado.
 
 - El listado y el CSV filtrado de asistencia admiten intervalos inclusivos por fecha, con uno o ambos extremos. La paginación conserva los límites y el formulario indica si el intervalo está invertido. Pasaron 94 pruebas, lint, TypeScript y build. Se verificaron los CSV por HTTP y la paginación y el retiro de un límite en Chromium móvil.
