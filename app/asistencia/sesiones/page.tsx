@@ -1,3 +1,4 @@
+import { canonicalMetadata } from "@/app/production-origin";
 import type { Metadata } from "next";
 import Link from "next/link";
 import source from "@/data/manifests/48i3-vuny.json";
@@ -5,6 +6,7 @@ import { publishedAttendance } from "@/data/published-attendance.mjs";
 import { attendanceStatusLabels, formatAttendanceDate, summarizeAttendanceByDate } from "../attendance-utils.mjs";
 
 export const metadata: Metadata = {
+  ...canonicalMetadata("/asistencia/sesiones"),
   title: "Asistencia por fecha de sesión",
   description: "Conteos de registros publicados de asistencia a plenarias de la Cámara de Representantes.",
 };

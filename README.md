@@ -42,7 +42,7 @@ npm run test:production
 
 Los PR a `main` ejecutan pruebas, lint y el build de producción en GitHub Actions con Node.js 24. El build incluye la comprobación de TypeScript. Después, `npm run test:production` arranca el build localmente y comprueba por HTTP la portada, el resumen y los CSV. El flujo usa la caché de npm y cancela las ejecuciones anteriores del mismo PR al recibir cambios.
 
-En Vercel, el build genera `/sitemap.xml` y lo anuncia en `/robots.txt` cuando está disponible la variable de sistema `VERCEL_PROJECT_PRODUCTION_URL`. El sitemap incluye las páginas principales del dominio de producción. En un build sin ese dominio queda vacío y `robots.txt` omite el enlace.
+En Vercel, el build genera `/sitemap.xml` y lo anuncia en `/robots.txt` cuando está disponible la variable de sistema `VERCEL_PROJECT_PRODUCTION_URL`. El sitemap incluye las páginas principales del dominio de producción, que también declaran su URL canónica sin parámetros de búsqueda. En un build sin ese dominio queda vacío y `robots.txt` omite el enlace.
 
 ## Neon PostgreSQL
 

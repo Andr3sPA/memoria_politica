@@ -1,7 +1,9 @@
+import { canonicalMetadata } from "@/app/production-origin";
 import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
+  ...canonicalMetadata("/metodo"),
   title: "Metodología",
   description:
     "Criterios de procedencia, revisión y publicación de información política.",

@@ -1,7 +1,9 @@
+import { canonicalMetadata } from "@/app/production-origin";
 import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
+  ...canonicalMetadata("/estado"),
   title: "Estado del proyecto",
   description:
     "Estado público de desarrollo, integración de datos y preparación de despliegue.",

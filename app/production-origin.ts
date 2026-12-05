@@ -6,3 +6,8 @@ export function getProductionOrigin() {
 
   return URL.canParse(`https://${hostname}`) ? new URL(`https://${hostname}`).origin : undefined;
 }
+
+export function canonicalMetadata(path: string) {
+  const origin = getProductionOrigin();
+  return origin ? { alternates: { canonical: new URL(path, origin).href } } : {};
+}
