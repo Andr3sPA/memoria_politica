@@ -6,6 +6,8 @@ La web lee 1.440 registros minimizados de asistencia desde el repositorio. Neon 
 
 ## Completado
 
+- Se añadió un sitemap estático para las páginas principales. Usa el dominio de producción que Vercel proporciona al build y se anuncia en `robots.txt` cuando ese dominio está disponible. Se verificaron ocho URLs con un dominio de ejemplo y la salida sin dominio. Pasaron 94 pruebas, lint, TypeScript, build y las pruebas HTTP de producción.
+
 - El resumen de sesiones ofrece un JSON estático con los registros minimizados, la entidad publicadora, el catálogo, la licencia y la fecha de consulta. Pasaron 94 pruebas, lint, TypeScript, build y la verificación HTTP del enlace, las cabeceras y los registros.
 
 - El listado permite descargar en CSV todas las coincidencias de los filtros activos. El listado y la descarga comparten la lógica de búsqueda y el archivo conserva la atribución y la licencia. Pasaron 94 pruebas, lint, TypeScript, build y la comprobación HTTP de producción, que verifica el enlace, todas las coincidencias y el rechazo de filtros repetidos.

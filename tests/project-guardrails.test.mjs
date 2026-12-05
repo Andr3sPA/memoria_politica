@@ -239,12 +239,12 @@ test("the record detail route uses approved published data and honest 404 behavi
 });
 
 test("the public robots policy exposes all public routes", async () => {
-  const robots = await readFile("public/robots.txt", "utf8");
+  const robots = await readFile("app/robots.ts", "utf8");
 
-  assert.match(robots, /^User-agent:\s*\*$/m);
-  assert.match(robots, /^Allow:\s*\/$/m);
-  assert.doesNotMatch(robots, /^Disallow:/m);
-  assert.doesNotMatch(robots, /^Sitemap:\s*https?:\/\//m);
+  assert.match(robots, /userAgent: "\*", allow: "\/"/);
+  assert.doesNotMatch(robots, /disallow:/);
+  assert.match(robots, /getProductionOrigin/);
+  assert.match(robots, /sitemap\.xml/);
 });
 
 test("the deployment config adds defensive response headers", async () => {
