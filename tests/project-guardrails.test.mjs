@@ -150,7 +150,9 @@ test("the attendance route uses static minimised publication and source attribut
   const layout = await readFile("app/layout.tsx", "utf8");
   const publication = await readFile("data/published-attendance.mjs", "utf8");
 
-  assert.match(page, /publishedAttendance\.records/);
+  const search = await readFile("app/asistencia/attendance-search.ts", "utf8");
+  assert.match(page, /searchAttendance/);
+  assert.match(search, /publishedAttendance\.records/);
   assert.match(page, /motivos médicos|texto médico|medic/i);
   assert.match(page, /48i3-vuny/);
   assert.match(page, /https:\/\/creativecommons\.org\/licenses\/by-sa\/4\.0\/deed\.es/);

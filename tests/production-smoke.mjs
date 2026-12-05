@@ -58,6 +58,24 @@ try {
     await checkCsv(path, `asistencia-${sourceId}-${date}.csv`, records.filter((record) => record.date === date));
   }
 
+  if (records.length > 0) {
+    const { date, status } = records[0];
+    const filtered = new URLSearchParams({ date, status });
+    const path = `/asistencia/descarga/filtrada?${filtered}`;
+    const listed = await request(`/asistencia?${filtered}`);
+    assert.equal(listed.status, 200);
+    assert.ok((await listed.text()).includes(`href="${path.replaceAll("&", "&amp;")}"`));
+    await checkCsv(
+      `${path}&page=2`,
+      `asistencia-${sourceId}-filtrada.csv`,
+      records.filter((record) => record.date === date && record.status === status),
+    );
+  }
+
+  const invalid = await request("/asistencia/descarga/filtrada?status=asistio&status=excusa");
+  assert.equal(invalid.status, 400);
+  await invalid.body?.cancel();
+
   const missing = await request("/asistencia/descarga/fecha-invalida");
   assert.equal(missing.status, 404);
   await missing.body?.cancel();

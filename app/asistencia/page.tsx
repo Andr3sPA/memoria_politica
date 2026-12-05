@@ -2,7 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { publishedAttendance } from "@/data/published-attendance.mjs";
-import { attendanceStatusLabels, formatAttendanceDate, getAttendanceStatusLabel, isAttendanceDate, slugifyRepresentative } from "./attendance-utils.mjs";
+import { attendanceStatusLabels, formatAttendanceDate, getAttendanceStatusLabel, slugifyRepresentative } from "./attendance-utils.mjs";
+import {
+  type AttendanceSearchParams,
+  dateOptions,
+  departments,
+  departmentOptions,
+  parties,
+  partyOptions,
+  publishedDates,
+  searchAttendance,
+} from "./attendance-search";
 
 export const metadata: Metadata = {
   title: "Asistencia legislativa",
@@ -10,53 +20,8 @@ export const metadata: Metadata = {
     "Consulta pública minimizada de asistencia de Representantes a sesiones plenarias.",
 };
 
-type SearchParams = Promise<{
-  q?: string | string[];
-  status?: string | string[];
-  date?: string | string[];
-  department?: string | string[];
-  party?: string | string[];
-  page?: string | string[];
-  sort?: string | string[];
-}>;
-
-function getSingleValue(value: string | string[] | undefined) {
-  return typeof value === "string" ? value : "";
-}
-
-function normalize(value: string) {
-  return value
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .trim();
-}
-
+type SearchParams = Promise<AttendanceSearchParams>;
 const PAGE_SIZE = 20;
-const validStatuses = Object.keys(attendanceStatusLabels);
-
-const departments = new Set(
-  publishedAttendance.records.map(({ department }) => department),
-);
-const compareLabels = new Intl.Collator("es-CO").compare;
-const departmentOptions = [...departments].sort(compareLabels);
-const parties = new Set(publishedAttendance.records.map(({ party }) => party));
-const partyOptions = [...parties].sort(compareLabels);
-
-const publishedDates = new Set(publishedAttendance.records.map(({ date }) => date));
-const dateOptions = [...publishedDates].sort().reverse().map((value) => ({
-  value,
-  label: formatAttendanceDate(value),
-}));
-
-const searchableAttendance = publishedAttendance.records.map((record) => ({
-  record,
-  searchable: normalize(`${record.representative} ${record.party} ${record.department}`),
-}));
-
-const newestAttendance = [...searchableAttendance].sort((a, b) =>
-  b.record.date.localeCompare(a.record.date),
-);
 
 export default function AttendancePage({
   searchParams,
@@ -120,52 +85,8 @@ async function AttendanceDirectory({
 }: {
   searchParams: SearchParams;
 }) {
-  const params = await searchParams;
-  const query = getSingleValue(params.q).trim().slice(0, 120);
-  const status = getSingleValue(params.status);
-  const date = getSingleValue(params.date).trim();
-  const department = getSingleValue(params.department);
-  const party = getSingleValue(params.party);
-  const sort = getSingleValue(params.sort);
-  const pageValue = getSingleValue(params.page);
-  const requestedPage = pageValue === "" ? 1 : Number(pageValue);
-  const repeatedParameter = [
-    params.q, params.status, params.date, params.department, params.party, params.page, params.sort,
-  ].some(Array.isArray);
-
-  const validDate = date !== "" && isAttendanceDate(date);
-  let filterError: string | undefined;
-  if (repeatedParameter) {
-    filterError = "Usa un solo valor para cada filtro.";
-  } else if (status && !validStatuses.includes(status)) {
-    filterError = "El estado seleccionado no está disponible.";
-  } else if (department && !departments.has(department)) {
-    filterError = "El departamento o circunscripción seleccionado no está disponible.";
-  } else if (party && !parties.has(party)) {
-    filterError = "El partido seleccionado no está disponible.";
-  } else if (sort && sort !== "reciente") {
-    filterError = "El orden seleccionado no está disponible.";
-  } else if (date && !validDate) {
-    filterError = "Ingresa una fecha válida en el formato AAAA-MM-DD.";
-  } else if (
-    !Number.isSafeInteger(requestedPage) ||
-    (pageValue !== "" && !/^[1-9]\d*$/.test(pageValue))
-  ) {
-    filterError = "Ingresa un número de página válido.";
-  }
-
-  const normalizedQuery = normalize(query);
-  const terms = normalizedQuery ? normalizedQuery.split(/\s+/) : [];
-  const sortedAttendance = sort === "reciente" ? newestAttendance : searchableAttendance;
-  const records = filterError
-    ? []
-    : sortedAttendance.filter(({ record, searchable }) =>
-        (!status || record.status === status) &&
-        (!date || record.date === date) &&
-        (!department || record.department === department) &&
-        (!party || record.party === party) &&
-        terms.every((term) => searchable.includes(term)),
-      );
+  const { query, status, date, department, party, sort, pageValue, requestedPage, validDate, filterError, records } =
+    searchAttendance(await searchParams);
   const pageCount = Math.max(1, Math.ceil(records.length / PAGE_SIZE));
   const page = Math.min(requestedPage, pageCount);
   const start = (page - 1) * PAGE_SIZE;
@@ -350,6 +271,15 @@ async function AttendanceDirectory({
               ? `Mostrando ${start + 1}–${start + visibleRecords.length} de ${records.length} registros.`
               : "0 registros de asistencia."}
           </p>
+          {activeFilters.length > 0 && records.length > 0 && (
+            <a
+              href={`/asistencia/descarga/filtrada?${resultsQuery(1)}`}
+              download
+              className="mt-3 inline-block text-sm font-semibold text-blue-700 underline underline-offset-4"
+            >
+              Descargar resultados filtrados (CSV)
+            </a>
+          )}
           {records.length === 0 ? (
             <p className="mt-4 max-w-3xl rounded-2xl border border-slate-200 bg-white p-6 text-slate-700">
               No hay registros que coincidan con estos filtros.

@@ -3,9 +3,9 @@ import { formatAttendanceCsv } from "../attendance-csv.mjs";
 
 export function attendanceCsvResponse(
   records: Parameters<typeof formatAttendanceCsv>[0],
-  date?: string,
+  filenameSuffix?: string,
 ) {
-  const filename = date ? `asistencia-${source.id}-${date}.csv` : `asistencia-${source.id}.csv`;
+  const filename = filenameSuffix ? `asistencia-${source.id}-${filenameSuffix}.csv` : `asistencia-${source.id}.csv`;
   return new Response(formatAttendanceCsv(records), {
     headers: {
       "Content-Type": "text/csv; charset=utf-8",
