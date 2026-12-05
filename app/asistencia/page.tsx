@@ -378,6 +378,11 @@ async function AttendanceDirectory({
           )}
           {pageCount > 1 && (
             <nav aria-label="Paginación de asistencia" className="mt-6 flex flex-wrap items-center gap-4 text-sm">
+              {page > 2 && (
+                <Link prefetch={false} className="font-semibold text-blue-700 underline underline-offset-4" href={resultsHref(1)}>
+                  Primera
+                </Link>
+              )}
               {page > 1 && (
                 <Link prefetch={false} className="font-semibold text-blue-700 underline underline-offset-4" href={resultsHref(page - 1)}>
                   Anterior
@@ -387,6 +392,11 @@ async function AttendanceDirectory({
               {page < pageCount && (
                 <Link prefetch={false} className="font-semibold text-blue-700 underline underline-offset-4" href={resultsHref(page + 1)}>
                   Siguiente
+                </Link>
+              )}
+              {page < pageCount - 1 && (
+                <Link prefetch={false} className="font-semibold text-blue-700 underline underline-offset-4" href={resultsHref(pageCount)}>
+                  Última
                 </Link>
               )}
             </nav>

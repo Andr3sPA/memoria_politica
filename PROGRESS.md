@@ -6,6 +6,8 @@ La web lee 1.440 registros minimizados de asistencia desde el repositorio. Neon 
 
 ## Completado
 
+- La paginación de asistencia permite saltar a la primera y a la última página sin perder filtros ni orden. Los accesos se muestran cuando permiten saltar más de una página. Pasaron 96 pruebas, lint, TypeScript, build y la comprobación HTTP de los enlaces con filtros.
+
 - Las pruebas de cada PR verifican que la publicación de asistencia coincida con su manifiesto aprobado y que cada fila contenga solo los cinco campos permitidos y un estado válido. Los 1.440 registros pasaron el control. También pasaron 96 pruebas, lint, TypeScript, build y la comprobación HTTP de producción.
 
 - El listado y el CSV filtrado consultan un índice en memoria cuando se selecciona una fecha exacta. Con el conjunto actual revisan hasta 180 registros de esa sesión en lugar de recorrer los 1.440. Pasaron 94 pruebas, lint, TypeScript, build y la comprobación HTTP de producción.

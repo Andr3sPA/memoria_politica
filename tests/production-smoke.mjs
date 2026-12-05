@@ -122,6 +122,18 @@ try {
     const canonical = detailHtml.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
     assert.equal(canonical, productionOrigin ? `${productionOrigin}/asistencia/${slug}/${date}` : undefined);
     const filtered = new URLSearchParams({ date, status });
+    const sessionPages = Math.ceil(records.filter((record) => record.date === date).length / 20);
+    if (sessionPages > 2) {
+      const first = await request(`/asistencia?date=${date}&sort=reciente`);
+      assert.equal(first.status, 200);
+      assert.ok((await first.text()).includes(`href="/asistencia?date=${date}&amp;sort=reciente&amp;page=${sessionPages}"`));
+      const last = await request(`/asistencia?date=${date}&sort=reciente&page=${sessionPages}`);
+      assert.equal(last.status, 200);
+      const lastHtml = await last.text();
+      assert.match(lastHtml, /aria-label="Paginación de asistencia"/);
+      assert.ok(lastHtml.includes(`href="/asistencia?date=${date}&amp;sort=reciente"`));
+      assert.match(lastHtml, /Primera<\/a>/);
+    }
     const path = `/asistencia/descarga/filtrada?${filtered}`;
     const listed = await request(`/asistencia?${filtered}`);
     assert.equal(listed.status, 200);
