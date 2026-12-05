@@ -6,6 +6,8 @@ La web lee 1.440 registros minimizados de asistencia desde el repositorio. Neon 
 
 ## Completado
 
+- La comparación de asistencia informa cuántas fechas de sesión cubre cada conjunto, cuáles aparecen por primera vez y cuáles faltan en la entrada. Esto permite distinguir pérdidas de cobertura de cambios de estado. Pasaron 97 pruebas, lint, TypeScript, build y la comprobación HTTP de producción. La prueba de comparación usa fechas sintéticas.
+
 - El informe de comparación de asistencia desglosa los cambios por estado anterior y nuevo. Incluye únicamente categorías aprobadas y conteos agregados. Pasaron 97 pruebas, lint, TypeScript, build y la comprobación HTTP de producción.
 
 - La comparación de asistencia admite un snapshot JSON local sin acceso a red. Reutiliza el lector acotado de snapshots, conserva el manifiesto y la publicación, y devuelve solo conteos. Pasaron 97 pruebas, lint, TypeScript, build y la comprobación HTTP. Se verificó por CLI con un archivo sintético.

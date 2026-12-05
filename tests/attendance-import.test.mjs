@@ -201,7 +201,7 @@ test("compares new attendance with the publication and emits counts without writ
     records: [
       { representative: "Nombre de prueba", party: "Partido anterior", department: "Bogotá", date, status: "asistio" },
       { representative: "Segundo nombre de prueba", party: "Partido nuevo", department: "Bogotá", date, status: "asistio" },
-      { representative: "Registro retirado", party: "Partido anterior", department: "Bogotá", date, status: "asistio" },
+      { representative: "Registro retirado", party: "Partido anterior", department: "Bogotá", date: "2026-07-28", status: "asistio" },
     ],
   };
   const original = `export const publishedAttendance = ${JSON.stringify(current)};\n`;
@@ -212,7 +212,16 @@ test("compares new attendance with the publication and emits counts without writ
     departamento: "Bogotá",
     sesi_n_plenaria_20_07_2026: "NO ASISTIÓ",
   };
-  const candidate = [row, { ...row, sesion: "Registro añadido" }, { ...row, sesion: "Segundo nombre de prueba" }];
+  const candidate = [
+    row,
+    { ...row, sesion: "Segundo nombre de prueba" },
+    {
+      sesion: "Registro añadido",
+      partido_politico: row.partido_politico,
+      departamento: row.departamento,
+      sesi_n_plenaria_27_07_2026: "ASISTIO",
+    },
+  ];
   const responses = [metadata, candidate];
   const result = await importPlenaryAttendance({
     dataPath,
@@ -230,6 +239,12 @@ test("compares new attendance with the publication and emits counts without writ
     statusChanged: 2,
     groupChanged: 1,
     statusTransitions: [{ from: "asistio", to: "no_asistio", count: 2 }],
+    sessionCoverage: {
+      publishedCount: 2,
+      candidateCount: 2,
+      addedDates: ["2026-07-27"],
+      missingDates: ["2026-07-28"],
+    },
   });
   const snapshotPath = path.join(directory, "snapshot.json");
   await writeFile(snapshotPath, JSON.stringify(candidate));
