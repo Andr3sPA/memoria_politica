@@ -174,6 +174,12 @@ try {
   assert.equal(invalid.status, 400);
   await invalid.body?.cancel();
 
+  const missingDetail = await request("/asistencia/registro-inexistente/2026-07-20");
+  const missingDetailHtml = await missingDetail.text();
+  assert.match(missingDetailHtml, /<meta name="robots" content="noindex[^"]*"/);
+  assert.ok(missingDetailHtml.includes("Volver al listado de asistencia"));
+  assert.ok(missingDetailHtml.includes("Ver resumen de sesiones"));
+
   const missing = await request("/asistencia/descarga/fecha-invalida");
   assert.equal(missing.status, 404);
   await missing.body?.cancel();

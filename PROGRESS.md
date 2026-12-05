@@ -6,6 +6,8 @@ La web lee 1.440 registros minimizados de asistencia desde el repositorio. Neon 
 
 ## Completado
 
+- Los detalles de asistencia inexistentes ofrecen enlaces de recuperación al listado y al resumen de sesiones, y conservan la indicación de no indexar. Pasaron 96 pruebas, lint, TypeScript, build y la comprobación HTTP. En Chromium se verificaron ambos destinos por teclado.
+
 - Se mantiene el esquema claro del sitio cuando el sistema prefiere modo oscuro para conservar el contraste. Los enlaces de detalle de asistencia incluyen el nombre y la fecha en su etiqueta accesible. Pasaron 96 pruebas, lint, TypeScript, build y la comprobación HTTP. En Chromium se verificaron el contraste del título y las etiquetas con preferencias clara y oscura.
 
 - La paginación de asistencia permite saltar a la primera y a la última página sin perder filtros ni orden. Los accesos se muestran cuando permiten saltar más de una página. Pasaron 96 pruebas, lint, TypeScript, build y la comprobación HTTP de los enlaces con filtros.
