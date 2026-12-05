@@ -6,6 +6,8 @@ La web lee 1.440 registros minimizados de asistencia desde el repositorio. Neon 
 
 ## Completado
 
+- La validación de PR arranca el build de producción y comprueba por HTTP la portada, el resumen y las descargas CSV. Verifica los archivos por fecha, la descarga completa, su atribución y el 404 de una fecha inválida.
+
 - Cada fecha del resumen de asistencia ofrece un CSV con los registros de esa sesión. La descarga conserva la fuente y la licencia, y se genera durante el build para las fechas publicadas. Se verificaron por HTTP los ocho archivos, la descarga completa, los enlaces y las respuestas 404. Pasaron 94 pruebas, lint, TypeScript y build.
 
 - Los detalles abiertos desde el listado de asistencia ofrecen un enlace de regreso que conserva los filtros, el orden y la página. El contexto también se conserva al navegar entre fechas del detalle. Pasaron 94 pruebas, lint, TypeScript y build. En Chromium se comprobó el regreso con filtros y página, incluso después de abrir otra fecha.
