@@ -6,6 +6,8 @@ La web lee 1.440 registros minimizados de asistencia desde el repositorio. Neon 
 
 ## Completado
 
+- El detalle de asistencia agrupa los registros locales por fecha y nombre al cargar el módulo. La búsqueda del detalle y de las fechas relacionadas se limita al grupo correspondiente. Pasaron 94 pruebas, lint, TypeScript, build y la comprobación HTTP ampliada para las fechas relacionadas.
+
 - Los detalles de asistencia muestran un título con nombre y fecha y declaran su URL canónica cuando está configurado el dominio de producción. El parámetro de regreso se conserva para navegar, pero queda fuera de esa URL. Pasaron 94 pruebas, lint, TypeScript, build y la comprobación HTTP de producción. Se verificaron la URL canónica con un dominio de ejemplo y noindex para registros inexistentes.
 
 - Las ocho páginas principales del sitemap declaran su URL canónica en el dominio de producción de Vercel. Las variantes de búsqueda y paginación apuntan a la página principal correspondiente. Se verificaron las ocho etiquetas por HTTP con un dominio de ejemplo y su ausencia en un build sin dominio. Pasaron 94 pruebas, lint, TypeScript, build y la comprobación HTTP de producción.

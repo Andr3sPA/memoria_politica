@@ -81,6 +81,14 @@ try {
     const detailHtml = await detail.text();
     assert.match(detailHtml, /<title>Asistencia de .+ · \d{4}-\d{2}-\d{2} \| Memoria Política<\/title>/);
     assert.ok(detailHtml.includes("Volver a los resultados"));
+    const related = records.filter((record) =>
+      record.representative === representative &&
+      record.department === records[0].department &&
+      record.date !== date,
+    );
+    for (const { date: relatedDate } of related) {
+      assert.ok(detailHtml.includes(`href="/asistencia/${slug}/${relatedDate}?`));
+    }
     const canonical = detailHtml.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
     if (canonical) {
       assert.equal(new URL(canonical).pathname, `/asistencia/${slug}/${date}`);
