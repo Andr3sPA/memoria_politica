@@ -6,6 +6,8 @@ La web lee 1.440 registros minimizados de asistencia desde el repositorio. Neon 
 
 ## Completado
 
+- La prueba HTTP de producción verifica `robots.txt`, el sitemap y las URLs canónicas. GitHub Actions usa un dominio de ejemplo para comprobar las ocho páginas y un detalle con parámetros de regreso. Pasaron las 94 pruebas, lint, TypeScript y los builds y comprobaciones HTTP con y sin dominio.
+
 - El detalle de asistencia agrupa los registros locales por fecha y nombre al cargar el módulo. La búsqueda del detalle y de las fechas relacionadas se limita al grupo correspondiente. Pasaron 94 pruebas, lint, TypeScript, build y la comprobación HTTP ampliada para las fechas relacionadas.
 
 - Los detalles de asistencia muestran un título con nombre y fecha y declaran su URL canónica cuando está configurado el dominio de producción. El parámetro de regreso se conserva para navegar, pero queda fuera de esa URL. Pasaron 94 pruebas, lint, TypeScript, build y la comprobación HTTP de producción. Se verificaron la URL canónica con un dominio de ejemplo y noindex para registros inexistentes.
