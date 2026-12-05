@@ -1,7 +1,7 @@
 import { mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { validateAttendanceDetailRoutes } from "../app/asistencia/attendance-utils.mjs";
+import { attendanceStatusLabels, validateAttendanceDetailRoutes } from "../app/asistencia/attendance-utils.mjs";
 import { readSnapshot } from "./read-json-snapshot.mjs";
 import { normalizePlenaryAttendance } from "./normalize-plenary-attendance.mjs";
 
@@ -116,10 +116,15 @@ async function fetchJson(fetchImpl, url, label) {
 }
 
 function compareAttendanceRecords(previous, next) {
+  if (previous.some(({ status }) => typeof status !== "string" || !Object.hasOwn(attendanceStatusLabels, status))) {
+    throw new Error("La publicación contiene un estado fuera de las categorías aprobadas.");
+  }
+
   const keyFor = ({ representative, date }) => JSON.stringify([representative, date]);
   const existingRecords = new Map(previous.map((record) => [keyFor(record), record]));
   let added = 0;
   let statusChanged = 0;
+  const statusTransitions = new Map();
   let groupChanged = 0;
 
   for (const record of next) {
@@ -130,14 +135,29 @@ function compareAttendanceRecords(previous, next) {
       continue;
     }
 
-    if (existing.status !== record.status) statusChanged += 1;
+    if (existing.status !== record.status) {
+      statusChanged += 1;
+      const transitionKey = `${existing.status}:${record.status}`;
+      const transition = statusTransitions.get(transitionKey);
+      if (transition) {
+        transition.count += 1;
+      } else {
+        statusTransitions.set(transitionKey, { from: existing.status, to: record.status, count: 1 });
+      }
+    }
     if (existing.party !== record.party || existing.department !== record.department) {
       groupChanged += 1;
     }
     existingRecords.delete(key);
   }
 
-  return { added, removed: existingRecords.size, statusChanged, groupChanged };
+  return {
+    added,
+    removed: existingRecords.size,
+    statusChanged,
+    groupChanged,
+    statusTransitions: [...statusTransitions.keys()].sort().map((key) => statusTransitions.get(key)),
+  };
 }
 
 async function fetchAttendanceRows(fetchImpl) {
