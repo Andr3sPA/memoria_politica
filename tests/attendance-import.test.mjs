@@ -200,6 +200,7 @@ test("compares new attendance with the publication and emits counts without writ
     sourceId: publishedAttendance.sourceId,
     records: [
       { representative: "Nombre de prueba", party: "Partido anterior", department: "Bogotá", date, status: "asistio" },
+      { representative: "Segundo nombre de prueba", party: "Partido nuevo", department: "Bogotá", date, status: "asistio" },
       { representative: "Registro retirado", party: "Partido anterior", department: "Bogotá", date, status: "asistio" },
     ],
   };
@@ -211,7 +212,8 @@ test("compares new attendance with the publication and emits counts without writ
     departamento: "Bogotá",
     sesi_n_plenaria_20_07_2026: "NO ASISTIÓ",
   };
-  const responses = [metadata, [row, { ...row, sesion: "Registro añadido" }]];
+  const candidate = [row, { ...row, sesion: "Registro añadido" }, { ...row, sesion: "Segundo nombre de prueba" }];
+  const responses = [metadata, candidate];
   const result = await importPlenaryAttendance({
     dataPath,
     compare: true,
@@ -221,15 +223,16 @@ test("compares new attendance with the publication and emits counts without writ
   assert.deepEqual(result, {
     sourceId: publishedAttendance.sourceId,
     checkedAt: "2026-12-05T15:00:00.000Z",
-    publishedCount: 2,
-    candidateCount: 2,
+    publishedCount: 3,
+    candidateCount: 3,
     added: 1,
     removed: 1,
-    statusChanged: 1,
+    statusChanged: 2,
     groupChanged: 1,
+    statusTransitions: [{ from: "asistio", to: "no_asistio", count: 2 }],
   });
   const snapshotPath = path.join(directory, "snapshot.json");
-  await writeFile(snapshotPath, JSON.stringify([row, { ...row, sesion: "Registro añadido" }]));
+  await writeFile(snapshotPath, JSON.stringify(candidate));
   const localOptions = {
     dataPath,
     snapshotPath,
