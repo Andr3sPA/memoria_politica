@@ -1,7 +1,7 @@
 import { mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { attendanceStatusLabels, validateAttendanceDetailRoutes } from "../app/asistencia/attendance-utils.mjs";
+import { attendanceStatusLabels, isAttendanceDate, validateAttendanceDetailRoutes } from "../app/asistencia/attendance-utils.mjs";
 import { readSnapshot } from "./read-json-snapshot.mjs";
 import { normalizePlenaryAttendance } from "./normalize-plenary-attendance.mjs";
 
@@ -120,6 +120,11 @@ function compareAttendanceRecords(previous, next) {
     throw new Error("La publicación contiene un estado fuera de las categorías aprobadas.");
   }
 
+  const publishedDates = new Set(previous.map(({ date }) => date));
+  if ([...publishedDates].some((date) => !isAttendanceDate(date))) {
+    throw new Error("La publicación contiene una fecha de sesión inválida.");
+  }
+  const candidateDates = new Set(next.map(({ date }) => date));
   const keyFor = ({ representative, date }) => JSON.stringify([representative, date]);
   const existingRecords = new Map(previous.map((record) => [keyFor(record), record]));
   let added = 0;
@@ -157,6 +162,12 @@ function compareAttendanceRecords(previous, next) {
     statusChanged,
     groupChanged,
     statusTransitions: [...statusTransitions.keys()].sort().map((key) => statusTransitions.get(key)),
+    sessionCoverage: {
+      publishedCount: publishedDates.size,
+      candidateCount: candidateDates.size,
+      addedDates: [...candidateDates].filter((date) => !publishedDates.has(date)).sort(),
+      missingDates: [...publishedDates].filter((date) => !candidateDates.has(date)).sort(),
+    },
   };
 }
 
