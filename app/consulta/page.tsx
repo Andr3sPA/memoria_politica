@@ -1,3 +1,4 @@
+import { canonicalMetadata } from "@/app/production-origin";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -10,6 +11,7 @@ import {
 } from "@/scripts/political-record-query.mjs";
 
 export const metadata: Metadata = {
+  ...canonicalMetadata("/consulta"),
   title: "Consultar registros",
   description:
     "Consulta registros políticos publicados únicamente después de verificar fuente, derechos, calidad y privacidad.",

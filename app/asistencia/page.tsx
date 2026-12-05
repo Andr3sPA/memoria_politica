@@ -1,3 +1,4 @@
+import { canonicalMetadata } from "@/app/production-origin";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -15,6 +16,7 @@ import {
 } from "./attendance-search";
 
 export const metadata: Metadata = {
+  ...canonicalMetadata("/asistencia"),
   title: "Asistencia legislativa",
   description:
     "Consulta pública minimizada de asistencia de Representantes a sesiones plenarias.",

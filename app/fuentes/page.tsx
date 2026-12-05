@@ -1,3 +1,4 @@
+import { canonicalMetadata } from "@/app/production-origin";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -12,6 +13,7 @@ const lastAttendanceDate = attendanceDates.at(-1);
 const attendanceCheckedDate = publishedAttendance.checkedAt.slice(0, 10);
 
 export const metadata: Metadata = {
+  ...canonicalMetadata("/fuentes"),
   title: "Fuentes oficiales",
   description:
     "Fuentes primarias consultadas, sus condiciones de uso y el estado de verificación.",

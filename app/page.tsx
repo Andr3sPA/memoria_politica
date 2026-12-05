@@ -1,5 +1,8 @@
+import { canonicalMetadata } from "@/app/production-origin";
 import Link from "next/link";
 import { publishedAttendance } from "@/data/published-attendance.mjs";
+
+export const metadata = canonicalMetadata("/");
 
 const attendanceCount = publishedAttendance.records.length;
 const sessionCount = new Set(publishedAttendance.records.map(({ date }) => date)).size;

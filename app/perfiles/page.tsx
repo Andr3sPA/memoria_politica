@@ -1,3 +1,4 @@
+import { canonicalMetadata } from "@/app/production-origin";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -9,6 +10,7 @@ import {
 } from "@/scripts/political-record-query.mjs";
 
 export const metadata: Metadata = {
+  ...canonicalMetadata("/perfiles"),
   title: "Perfiles públicos",
   description:
     "Directorio vacío de perfiles aprobados, sin datos simulados ni consultas externas.",
