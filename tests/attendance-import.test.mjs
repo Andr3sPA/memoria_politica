@@ -190,3 +190,43 @@ test("attendance publication rejects ambiguous detail URLs", () => {
   );
   assert.doesNotThrow(() => validateAttendanceDetailRoutes(publishedAttendance.records));
 });
+
+test("compares new attendance with the publication and emits counts without writing files", async (t) => {
+  const directory = await mkdtemp(path.join(os.tmpdir(), "memoria-attendance-compare-"));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  const dataPath = path.join(directory, "publication.mjs");
+  const date = "2026-07-20";
+  const current = {
+    sourceId: publishedAttendance.sourceId,
+    records: [
+      { representative: "Nombre de prueba", party: "Partido anterior", department: "Bogotá", date, status: "asistio" },
+      { representative: "Registro retirado", party: "Partido anterior", department: "Bogotá", date, status: "asistio" },
+    ],
+  };
+  const original = `export const publishedAttendance = ${JSON.stringify(current)};\n`;
+  await writeFile(dataPath, original);
+  const row = {
+    sesion: "Nombre de prueba",
+    partido_politico: "Partido nuevo",
+    departamento: "Bogotá",
+    sesi_n_plenaria_20_07_2026: "NO ASISTIÓ",
+  };
+  const responses = [metadata, [row, { ...row, sesion: "Registro añadido" }]];
+  const result = await importPlenaryAttendance({
+    dataPath,
+    compare: true,
+    clock: () => new Date("2026-12-05T15:00:00.000Z"),
+    fetchImpl: async () => Response.json(responses.shift()),
+  });
+  assert.deepEqual(result, {
+    sourceId: publishedAttendance.sourceId,
+    checkedAt: "2026-12-05T15:00:00.000Z",
+    publishedCount: 2,
+    candidateCount: 2,
+    added: 1,
+    removed: 1,
+    statusChanged: 1,
+    groupChanged: 1,
+  });
+  assert.equal(await readFile(dataPath, "utf8"), original);
+});

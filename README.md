@@ -61,6 +61,8 @@ El endpoint es de lectura; no aplica migraciones ni importa datos automáticamen
 
 El usuario también indicó los nombres `DATOS_GOV_CLAVE_ID` y `DATOS_GOV_CLAVE_SECRETA`; el código no los consume y su servicio/API de destino no está verificado. Están solo como placeholders comentados en `.env.example`; no los configures en Vercel hasta confirmar una integración que los use. El endpoint público de Datos.gov.co probado no necesitó credenciales; el comando `npm run data:import-attendance` actualiza el conjunto de asistencia para publicación local si el manifiesto está aprobado y el catálogo conserva su licencia, publicador y acceso público.
 
+Usa `npm run data:import-attendance -- --compare` para comparar la fuente actual con la publicación antes de actualizarla. El informe muestra conteos de registros agregados, retirados, con cambio de estado o con cambio de partido o circunscripción. Un registro puede contar en ambas categorías de cambio. El modo de comparación conserva los archivos publicados y no imprime nombres ni valores originales.
+
 ### Gemini (herramienta local opcional)
 
 El comando `npm run ai:summary -- --input <archivo.json>` genera un borrador de una oración desde una entrada revisada. Es una acción explícita de un editor, no se invoca por visitas, no es una ruta pública y no publica resultados automáticamente. Solo acepta URL HTTPS de `www.datos.gov.co`, requiere revisión declarada de evidencia, derechos y datos personales, y limita la evidencia a 1.600 caracteres. La referencia de origen se conserva aparte del texto enviado al modelo.
