@@ -133,6 +133,26 @@ try {
     );
   }
 
+  const dates = [...new Set(records.map((record) => record.date))].sort();
+  if (dates.length >= 2) {
+    const [from, to] = dates.slice(-2);
+    const range = new URLSearchParams({ from, to });
+    const filteredRows = records.filter((record) => record.date >= from && record.date <= to);
+    const listed = await request(`/asistencia?${range}`);
+    assert.equal(listed.status, 200);
+    const listedHtml = await listed.text();
+    assert.ok(listedHtml.includes(`href="/asistencia/descarga/filtrada?${range.toString().replaceAll("&", "&amp;")}"`));
+    await checkCsv(`/asistencia/descarga/filtrada?${range}`, `asistencia-${sourceId}-filtrada.csv`, filteredRows);
+    await checkCsv(
+      `/asistencia/descarga/filtrada?from=${to}`,
+      `asistencia-${sourceId}-filtrada.csv`,
+      records.filter((record) => record.date >= to),
+    );
+    const reversed = await request(`/asistencia/descarga/filtrada?from=${to}&to=${from}`);
+    assert.equal(reversed.status, 400);
+    assert.match((await reversed.json()).error, /posterior/);
+  }
+
   const invalid = await request("/asistencia/descarga/filtrada?status=asistio&status=excusa");
   assert.equal(invalid.status, 400);
   await invalid.body?.cancel();

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { publishedAttendance } from "@/data/published-attendance.mjs";
-import { attendanceStatusLabels, formatAttendanceDate, getAttendanceStatusLabel, slugifyRepresentative } from "./attendance-utils.mjs";
+import { attendanceStatusLabels, formatAttendanceDate, getAttendanceStatusLabel, isAttendanceDate, slugifyRepresentative } from "./attendance-utils.mjs";
 import {
   type AttendanceSearchParams,
   dateOptions,
@@ -87,7 +87,7 @@ async function AttendanceDirectory({
 }: {
   searchParams: SearchParams;
 }) {
-  const { query, status, date, department, party, sort, pageValue, requestedPage, validDate, filterError, records } =
+  const { query, status, date, from, to, department, party, sort, pageValue, requestedPage, validDate, filterError, records } =
     searchAttendance(await searchParams);
   const pageCount = Math.max(1, Math.ceil(records.length / PAGE_SIZE));
   const page = Math.min(requestedPage, pageCount);
@@ -97,6 +97,8 @@ async function AttendanceDirectory({
   const activeFilters = [
     { key: "q", value: query, label: query, name: "Búsqueda" },
     { key: "date", value: date, label: validDate ? formatAttendanceDate(date) : date, name: "Fecha" },
+    { key: "from", value: from, label: isAttendanceDate(from) ? formatAttendanceDate(from) : from, name: "Desde" },
+    { key: "to", value: to, label: isAttendanceDate(to) ? formatAttendanceDate(to) : to, name: "Hasta" },
     { key: "status", value: status, label: getAttendanceStatusLabel(status), name: "Estado" },
     { key: "department", value: department, label: department, name: "Circunscripción" },
     { key: "party", value: party, label: party, name: "Partido" },
@@ -122,7 +124,7 @@ async function AttendanceDirectory({
   return (
     <>
       <form
-        key={JSON.stringify([query, department, party, date, status, sort, page])}
+        key={JSON.stringify([query, department, party, date, from, to, status, sort, page])}
         action="/asistencia"
         method="get"
         role="search"
@@ -225,6 +227,29 @@ async function AttendanceDirectory({
             <option value="reciente">Sesiones más recientes primero</option>
           </select>
         </div>
+        <details open={Boolean(from || to)} className="rounded-lg border border-slate-200 p-3 sm:col-span-2">
+          <summary className="cursor-pointer font-semibold text-slate-950">Intervalo de fechas</summary>
+          <div className="mt-3 grid gap-4 sm:grid-cols-2">
+            <label className="min-w-0 text-sm font-semibold text-slate-950">
+              Desde
+              <input
+                type="date"
+                name="from"
+                defaultValue={isAttendanceDate(from) ? from : ""}
+                className="mt-2 block w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2"
+              />
+            </label>
+            <label className="min-w-0 text-sm font-semibold text-slate-950">
+              Hasta
+              <input
+                type="date"
+                name="to"
+                defaultValue={isAttendanceDate(to) ? to : ""}
+                className="mt-2 block w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2"
+              />
+            </label>
+          </div>
+        </details>
         <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
           <button
             type="submit"

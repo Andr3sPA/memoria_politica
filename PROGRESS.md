@@ -6,6 +6,8 @@ La web lee 1.440 registros minimizados de asistencia desde el repositorio. Neon 
 
 ## Completado
 
+- El listado y el CSV filtrado de asistencia admiten intervalos inclusivos por fecha, con uno o ambos extremos. La paginación conserva los límites y el formulario indica si el intervalo está invertido. Pasaron 94 pruebas, lint, TypeScript y build. Se verificaron los CSV por HTTP y la paginación y el retiro de un límite en Chromium móvil.
+
 - La prueba HTTP de producción verifica `robots.txt`, el sitemap y las URLs canónicas. GitHub Actions usa un dominio de ejemplo para comprobar las ocho páginas y un detalle con parámetros de regreso. Pasaron las 94 pruebas, lint, TypeScript y los builds y comprobaciones HTTP con y sin dominio.
 
 - El detalle de asistencia agrupa los registros locales por fecha y nombre al cargar el módulo. La búsqueda del detalle y de las fechas relacionadas se limita al grupo correspondiente. Pasaron 94 pruebas, lint, TypeScript, build y la comprobación HTTP ampliada para las fechas relacionadas.
