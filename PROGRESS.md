@@ -6,6 +6,8 @@ La web lee 1.440 registros minimizados de asistencia desde el repositorio. Neon 
 
 ## Completado
 
+- Los detalles de asistencia muestran un título con nombre y fecha y declaran su URL canónica cuando está configurado el dominio de producción. El parámetro de regreso se conserva para navegar, pero queda fuera de esa URL. Pasaron 94 pruebas, lint, TypeScript, build y la comprobación HTTP de producción. Se verificaron la URL canónica con un dominio de ejemplo y noindex para registros inexistentes.
+
 - Las ocho páginas principales del sitemap declaran su URL canónica en el dominio de producción de Vercel. Las variantes de búsqueda y paginación apuntan a la página principal correspondiente. Se verificaron las ocho etiquetas por HTTP con un dominio de ejemplo y su ausencia en un build sin dominio. Pasaron 94 pruebas, lint, TypeScript, build y la comprobación HTTP de producción.
 
 - Se añadió un sitemap estático para las páginas principales. Usa el dominio de producción que Vercel proporciona al build y se anuncia en `robots.txt` cuando ese dominio está disponible. Se verificaron ocho URLs con un dominio de ejemplo y la salida sin dominio. Pasaron 94 pruebas, lint, TypeScript, build y las pruebas HTTP de producción.

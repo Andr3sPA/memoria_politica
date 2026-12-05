@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { setTimeout as delay } from "node:timers/promises";
+import { slugifyRepresentative } from "../app/asistencia/attendance-utils.mjs";
 import { formatAttendanceCsv } from "../app/asistencia/attendance-csv.mjs";
 import { publishedAttendance } from "../data/published-attendance.mjs";
 
@@ -73,7 +74,18 @@ try {
   }
 
   if (records.length > 0) {
-    const { date, status } = records[0];
+    const { date, status, representative } = records[0];
+    const slug = slugifyRepresentative(representative);
+    const detail = await request(`/asistencia/${slug}/${date}?regreso=status%3D${status}`);
+    assert.equal(detail.status, 200);
+    const detailHtml = await detail.text();
+    assert.match(detailHtml, /<title>Asistencia de .+ · \d{4}-\d{2}-\d{2} \| Memoria Política<\/title>/);
+    assert.ok(detailHtml.includes("Volver a los resultados"));
+    const canonical = detailHtml.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+    if (canonical) {
+      assert.equal(new URL(canonical).pathname, `/asistencia/${slug}/${date}`);
+      assert.equal(new URL(canonical).search, "");
+    }
     const filtered = new URLSearchParams({ date, status });
     const path = `/asistencia/descarga/filtrada?${filtered}`;
     const listed = await request(`/asistencia?${filtered}`);
