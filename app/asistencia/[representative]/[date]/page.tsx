@@ -16,9 +16,28 @@ type AttendanceDetailProps = {
   searchParams: Promise<{ regreso?: string | string[] }>;
 };
 
+type AttendanceRecord = (typeof publishedAttendance.records)[number];
+
+function groupAttendanceBy(field: "date" | "representative") {
+  const groups = new Map<string, AttendanceRecord[]>();
+  for (const record of publishedAttendance.records) {
+    const key = record[field];
+    const group = groups.get(key);
+    if (group) {
+      group.push(record);
+    } else {
+      groups.set(key, [record]);
+    }
+  }
+  return groups;
+}
+
+const attendanceByDate = groupAttendanceBy("date");
+const attendanceByRepresentative = groupAttendanceBy("representative");
+
 const getDetailRecord = cache((representative: string, date: string) => {
   try {
-    return findAttendanceRecord(publishedAttendance.records, representative, date);
+    return findAttendanceRecord(attendanceByDate.get(date) ?? [], representative, date);
   } catch {
     return undefined;
   }
@@ -64,7 +83,10 @@ async function AttendanceDetail({ params, searchParams }: AttendanceDetailProps)
     ? new URLSearchParams(regreso).toString()
     : "";
   const returnHref = returnQuery ? `/asistencia?${returnQuery}` : "/asistencia";
-  const relatedRecords = findRelatedAttendanceRecords(publishedAttendance.records, record);
+  const relatedRecords = findRelatedAttendanceRecords(
+    attendanceByRepresentative.get(record.representative) ?? [],
+    record,
+  );
 
   return (
     <main
