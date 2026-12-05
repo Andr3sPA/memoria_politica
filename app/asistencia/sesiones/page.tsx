@@ -75,6 +75,14 @@ export default function AttendanceSessionsPage() {
                     </div>
                   ))}
                 </dl>
+                <a
+                  href={`/asistencia/descarga/${date}`}
+                  download
+                  className="mt-4 inline-block text-sm font-semibold text-blue-700 underline underline-offset-4"
+                >
+                  Descargar CSV de la sesión
+                  <span className="sr-only"> del {dateLabel}</span>
+                </a>
               </li>
             );
           })}
