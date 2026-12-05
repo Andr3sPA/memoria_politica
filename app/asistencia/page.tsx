@@ -119,7 +119,14 @@ async function AttendanceDirectory({
     return search ? `/asistencia?${search}` : "/asistencia";
   }
 
-  const returnQuery = resultsQuery(page);
+  const firstPageQuery = resultsQuery(1);
+  const returnQuery = page === 1 ? firstPageQuery : resultsQuery(page);
+  const statusCounts = new Map<string, number>();
+  if (!status) {
+    for (const { record } of records) {
+      statusCounts.set(record.status, (statusCounts.get(record.status) ?? 0) + 1);
+    }
+  }
 
   return (
     <>
@@ -300,12 +307,42 @@ async function AttendanceDirectory({
           </p>
           {activeFilters.length > 0 && records.length > 0 && (
             <a
-              href={`/asistencia/descarga/filtrada?${resultsQuery(1)}`}
+              href={`/asistencia/descarga/filtrada?${firstPageQuery}`}
               download
               className="mt-3 inline-block text-sm font-semibold text-blue-700 underline underline-offset-4"
             >
               Descargar resultados filtrados (CSV)
             </a>
+          )}
+          {statusCounts.size > 0 && (
+            <section aria-labelledby="attendance-status-counts" className="mt-4 max-w-3xl rounded-xl border border-slate-200 bg-white p-4">
+              <h2 id="attendance-status-counts" className="text-sm font-semibold text-slate-950">
+                Resultados por estado
+              </h2>
+              <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3 text-sm sm:grid-cols-4">
+                {Object.entries(attendanceStatusLabels).map(([value, label]) => {
+                  const count = statusCounts.get(value) ?? 0;
+                  const params = new URLSearchParams(firstPageQuery);
+                  params.set("status", value);
+                  return (
+                    <div key={value}>
+                      <dt className="text-slate-700">
+                        {count > 0 ? (
+                          <Link
+                            href={`/asistencia?${params}`}
+                            prefetch={false}
+                            className="font-semibold text-blue-700 underline underline-offset-4"
+                          >
+                            <span className="sr-only">Filtrar por estado </span>{label}
+                          </Link>
+                        ) : label}
+                      </dt>
+                      <dd className="mt-1 font-semibold tabular-nums text-slate-950">{count}</dd>
+                    </div>
+                  );
+                })}
+              </dl>
+            </section>
           )}
           {records.length === 0 ? (
             <p className="mt-4 max-w-3xl rounded-2xl border border-slate-200 bg-white p-6 text-slate-700">

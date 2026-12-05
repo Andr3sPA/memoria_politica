@@ -6,6 +6,8 @@ La web lee 1.440 registros minimizados de asistencia desde el repositorio. Neon 
 
 ## Completado
 
+- El listado de asistencia muestra los conteos por estado de todas las coincidencias. Los estados con registros enlazan a la primera página con ese filtro y los demás criterios conservados. Pasaron 94 pruebas, lint, TypeScript, build y la comprobación HTTP. En Chromium móvil se verificaron los conteos, los ceros y la navegación por teclado.
+
 - El listado y el CSV filtrado de asistencia admiten intervalos inclusivos por fecha, con uno o ambos extremos. La paginación conserva los límites y el formulario indica si el intervalo está invertido. Pasaron 94 pruebas, lint, TypeScript y build. Se verificaron los CSV por HTTP y la paginación y el retiro de un límite en Chromium móvil.
 
 - La prueba HTTP de producción verifica `robots.txt`, el sitemap y las URLs canónicas. GitHub Actions usa un dominio de ejemplo para comprobar las ocho páginas y un detalle con parámetros de regreso. Pasaron las 94 pruebas, lint, TypeScript y los builds y comprobaciones HTTP con y sin dominio.
