@@ -36,6 +36,36 @@ try {
   assert.equal(home.status, 200);
   assert.match(await home.text(), /Memoria política con fuentes verificables/);
 
+  const robots = await request("/robots.txt");
+  assert.equal(robots.status, 200);
+  const robotsText = await robots.text();
+  assert.match(robotsText, /^User-Agent: \*$/im);
+  assert.match(robotsText, /^Allow: \/$/im);
+
+  const sitemap = await request("/sitemap.xml");
+  assert.equal(sitemap.status, 200);
+  const sitemapXml = await sitemap.text();
+  assert.match(sitemapXml, /<urlset\b/);
+  const locations = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url);
+
+  const hostname = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+  const productionOrigin = hostname ? `https://${hostname}` : undefined;
+  if (productionOrigin) {
+    assert.ok(robotsText.includes(`Sitemap: ${productionOrigin}/sitemap.xml`));
+    const expectedPaths = ["/", "/asistencia", "/asistencia/sesiones", "/consulta", "/estado", "/fuentes", "/metodo", "/perfiles"];
+    assert.deepEqual(locations.map((url) => new URL(url).pathname).sort(), expectedPaths.sort());
+    for (const url of locations) {
+      const path = new URL(url).pathname;
+      assert.equal(url, productionOrigin + path);
+      const page = await request(path + "?q=prueba&page=2");
+      assert.equal(page.status, 200, path);
+      assert.ok((await page.text()).includes(`rel="canonical" href="${url}"`), path);
+    }
+  } else {
+    assert.doesNotMatch(robotsText, /^Sitemap:/im);
+    assert.deepEqual(locations, []);
+  }
+
   const summary = await request("/asistencia/sesiones");
   assert.equal(summary.status, 200);
   const summaryHtml = await summary.text();
@@ -90,10 +120,7 @@ try {
       assert.ok(detailHtml.includes(`href="/asistencia/${slug}/${relatedDate}?`));
     }
     const canonical = detailHtml.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
-    if (canonical) {
-      assert.equal(new URL(canonical).pathname, `/asistencia/${slug}/${date}`);
-      assert.equal(new URL(canonical).search, "");
-    }
+    assert.equal(canonical, productionOrigin ? `${productionOrigin}/asistencia/${slug}/${date}` : undefined);
     const filtered = new URLSearchParams({ date, status });
     const path = `/asistencia/descarga/filtrada?${filtered}`;
     const listed = await request(`/asistencia?${filtered}`);
@@ -113,7 +140,7 @@ try {
   const missing = await request("/asistencia/descarga/fecha-invalida");
   assert.equal(missing.status, 404);
   await missing.body?.cancel();
-  console.log("Portada, resumen y descargas de producción verificados.");
+  console.log("Portada, metadatos, resumen y descargas de producción verificados.");
 } finally {
   server.kill();
 }
