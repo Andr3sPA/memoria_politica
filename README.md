@@ -42,6 +42,8 @@ npm run test:production
 
 Los PR a `main` ejecutan pruebas, lint y el build de producción en GitHub Actions con Node.js 24. El build incluye la comprobación de TypeScript. Después, `npm run test:production` arranca el build localmente y comprueba por HTTP la portada, el resumen y los CSV. El flujo usa la caché de npm y cancela las ejecuciones anteriores del mismo PR al recibir cambios.
 
+En Vercel, el build genera `/sitemap.xml` y lo anuncia en `/robots.txt` cuando está disponible la variable de sistema `VERCEL_PROJECT_PRODUCTION_URL`. El sitemap incluye las páginas principales del dominio de producción. En un build sin ese dominio queda vacío y `robots.txt` omite el enlace.
+
 ## Neon PostgreSQL
 
 Las páginas públicas y el build estático funcionan sin conexión a la base de datos. El endpoint dinámico `GET /api/asistencia` consulta hasta 50 registros minimizados (máximo 100) y responde con `database_not_configured` o `database_unavailable` cuando no puede consultar. No se conecta durante el build. Vercel puede reutilizar respuestas exitosas durante cinco minutos y servirlas hasta un minuto adicional mientras se actualizan. La caché cubre la URL sin parámetros y las variantes canónicas `?limit=1` a `?limit=100`. Si se envía `limit`, debe ser un único entero decimal entre 1 y 100, sin ceros a la izquierda. La consulta se cancela si excede 15 segundos o si el servidor detecta que se cerró la solicitud.
