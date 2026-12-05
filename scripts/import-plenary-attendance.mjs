@@ -114,11 +114,37 @@ async function fetchJson(fetchImpl, url, label) {
   }
 }
 
+function compareAttendanceRecords(previous, next) {
+  const keyFor = ({ representative, date }) => JSON.stringify([representative, date]);
+  const existingRecords = new Map(previous.map((record) => [keyFor(record), record]));
+  let added = 0;
+  let statusChanged = 0;
+  let groupChanged = 0;
+
+  for (const record of next) {
+    const key = keyFor(record);
+    const existing = existingRecords.get(key);
+    if (!existing) {
+      added += 1;
+      continue;
+    }
+
+    if (existing.status !== record.status) statusChanged += 1;
+    if (existing.party !== record.party || existing.department !== record.department) {
+      groupChanged += 1;
+    }
+    existingRecords.delete(key);
+  }
+
+  return { added, removed: existingRecords.size, statusChanged, groupChanged };
+}
+
 export async function importPlenaryAttendance({
   fetchImpl = fetch,
   clock = () => new Date(),
   manifestPath = "data/manifests/48i3-vuny.json",
   dataPath = "data/published-attendance.mjs",
+  compare = false,
 } = {}) {
   const checkedAt = clock().toISOString();
   let manifest;
@@ -154,6 +180,20 @@ export async function importPlenaryAttendance({
   }
 
   const publication = normalizeAttendancePublication(rows, checkedAt);
+  if (compare) {
+    const { publishedAttendance } = await import(pathToFileURL(path.resolve(dataPath)).href);
+    if (publishedAttendance?.sourceId !== publication.sourceId || !Array.isArray(publishedAttendance.records)) {
+      throw new Error("El archivo publicado no corresponde al conjunto de asistencia.");
+    }
+    return {
+      sourceId: publication.sourceId,
+      checkedAt,
+      publishedCount: publishedAttendance.records.length,
+      candidateCount: publication.records.length,
+      ...compareAttendanceRecords(publishedAttendance.records, publication.records),
+    };
+  }
+
   const moduleContents =
     `export const publishedAttendance = Object.freeze(${JSON.stringify(
       publication,
@@ -178,10 +218,12 @@ export async function importPlenaryAttendance({
 }
 
 async function main() {
-  if (process.argv.length !== 2) {
-    throw new Error("Uso: npm run data:import-attendance");
+  const args = process.argv.slice(2);
+  const compare = args.length === 1 && args[0] === "--compare";
+  if (args.length > 0 && !compare) {
+    throw new Error("Uso: npm run data:import-attendance [-- --compare]");
   }
-  const result = await importPlenaryAttendance();
+  const result = await importPlenaryAttendance({ compare });
   process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
 }
 
