@@ -52,6 +52,20 @@ try {
   const { sourceId, records } = publishedAttendance;
   await checkCsv("/asistencia/descarga", `asistencia-${sourceId}.csv`, records);
 
+  const jsonPath = "/asistencia/datos.json";
+  if (records.length > 0) assert.ok(summaryHtml.includes(`href="${jsonPath}"`));
+  const json = await request(jsonPath);
+  assert.equal(json.status, 200);
+  assert.match(json.headers.get("content-type") ?? "", /^application\/json/);
+  assert.equal(json.headers.get("content-disposition"), `attachment; filename="asistencia-${sourceId}.json"`);
+  const publication = await json.json();
+  assert.equal(publication.source.id, sourceId);
+  assert.equal(publication.source.publisher, "Cámara de Representantes");
+  assert.equal(publication.source.catalogUrl, `https://www.datos.gov.co/d/${sourceId}`);
+  assert.deepEqual(publication.license, publishedAttendance.rights);
+  assert.equal(publication.checkedAt, publishedAttendance.checkedAt);
+  assert.deepEqual(publication.records, records);
+
   for (const date of new Set(records.map((record) => record.date))) {
     const path = `/asistencia/descarga/${date}`;
     assert.ok(summaryHtml.includes(`href="${path}"`), `Falta el enlace a ${path}`);

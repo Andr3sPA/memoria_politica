@@ -31,6 +31,10 @@ export default function AttendanceSessionsPage() {
           <a href="/asistencia/descarga" download className="font-semibold text-blue-700 underline underline-offset-4">
             Descargar registros de asistencia (CSV)
           </a>
+          {" · "}
+          <a href="/asistencia/datos.json" download className="font-semibold text-blue-700 underline underline-offset-4">
+            Descargar registros de asistencia (JSON)
+          </a>
           {" · Adaptación minimizada bajo "}
           <a href={source.rights.licenseUrl} className="text-blue-700 underline underline-offset-4">CC BY-SA 4.0</a>
         </p>
