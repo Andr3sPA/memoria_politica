@@ -6,7 +6,7 @@ El proyecto no publica datos políticos hasta comprobar su procedencia, fecha y 
 
 ## Estado
 
-La ruta `/asistencia` publica 1.440 registros minimizados de sesiones plenarias, con búsqueda, filtros de fecha, estado, partido y departamento o circunscripción, detalle y páginas de 20 resultados. El detalle enlaza otras fechas publicadas con el mismo nombre y circunscripción. Lee el conjunto local de la Cámara de Representantes (`48i3-vuny`). La vista estática `/asistencia/sesiones` resume los conteos por fecha y estado y enlaza al listado filtrado. Desde allí se puede descargar el CSV de los registros publicados, con atribución y licencia CC BY-SA 4.0.
+La ruta `/asistencia` publica 1.440 registros minimizados de sesiones plenarias, con búsqueda, filtros de fecha, estado, partido y departamento o circunscripción, detalle y páginas de 20 resultados. El detalle enlaza otras fechas publicadas con el mismo nombre y circunscripción. Lee el conjunto local de la Cámara de Representantes (`48i3-vuny`). La vista estática `/asistencia/sesiones` resume los conteos por fecha y estado y enlaza al listado filtrado. Desde allí se pueden descargar los registros publicados en CSV o JSON, con atribución y licencia CC BY-SA 4.0.
 
 Consulta `PLAN.md` para objetivos y fases, `PROGRESS.md` para avance y `docs/DATA_SOURCES.md` para fuentes.
 
