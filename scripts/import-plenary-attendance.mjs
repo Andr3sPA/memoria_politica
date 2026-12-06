@@ -1,4 +1,4 @@
-import { mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, readFile, rename, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { attendanceStatusLabels, isAttendanceDate, validateAttendanceDetailRoutes } from "../app/asistencia/attendance-utils.mjs";
@@ -210,6 +210,7 @@ export async function importPlenaryAttendance({
   manifestPath = "data/manifests/48i3-vuny.json",
   dataPath = "data/published-attendance.mjs",
   compare = false,
+  allowMissingSessions = false,
   snapshotPath,
 } = {}) {
   if (snapshotPath !== undefined && !compare) {
@@ -241,19 +242,27 @@ export async function importPlenaryAttendance({
   }
 
   const publication = normalizeAttendancePublication(rows, checkedAt);
+  const dataUrl = pathToFileURL(path.resolve(dataPath));
+  const { ino, mtimeNs } = await stat(dataUrl, { bigint: true });
+  dataUrl.searchParams.set("version", `${ino}-${mtimeNs}`);
+  const { publishedAttendance } = await import(dataUrl.href);
+  if (publishedAttendance?.sourceId !== publication.sourceId || !Array.isArray(publishedAttendance.records)) {
+    throw new Error("El archivo publicado no corresponde al conjunto de asistencia.");
+  }
+  const differences = compareAttendanceRecords(publishedAttendance.records, publication.records);
   if (compare) {
-    const { publishedAttendance } = await import(pathToFileURL(path.resolve(dataPath)).href);
-    if (publishedAttendance?.sourceId !== publication.sourceId || !Array.isArray(publishedAttendance.records)) {
-      throw new Error("El archivo publicado no corresponde al conjunto de asistencia.");
-    }
     return {
       sourceId: publication.sourceId,
       checkedAt,
       publishedCount: publishedAttendance.records.length,
       candidateCount: publication.records.length,
       ...(snapshot ? { snapshot } : {}),
-      ...compareAttendanceRecords(publishedAttendance.records, publication.records),
+      ...differences,
     };
+  }
+
+  if (!allowMissingSessions && differences.sessionCoverage.missingDates.length > 0) {
+    throw new Error("Faltan sesiones publicadas en la fuente. Revisa el informe con --compare antes de actualizar.");
   }
 
   const moduleContents =
@@ -283,10 +292,11 @@ async function main() {
   const args = process.argv.slice(2);
   const compare = args[0] === "--compare";
   const hasLocalInput = args.length === 3 && args[1] === "--input" && Boolean(args[2]);
-  if (args.length > 0 && !(compare && (args.length === 1 || hasLocalInput))) {
-    throw new Error("Uso: npm run data:import-attendance [-- --compare [--input <snapshot.json>]]");
+  const allowMissingSessions = args.length === 1 && args[0] === "--allow-missing-sessions";
+  if (args.length > 0 && !allowMissingSessions && !(compare && (args.length === 1 || hasLocalInput))) {
+    throw new Error("Uso: npm run data:import-attendance [-- --compare [--input <snapshot.json>] | -- --allow-missing-sessions]");
   }
-  const result = await importPlenaryAttendance({ compare, snapshotPath: hasLocalInput ? args[2] : undefined });
+  const result = await importPlenaryAttendance({ compare, allowMissingSessions, snapshotPath: hasLocalInput ? args[2] : undefined });
   process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
 }
 

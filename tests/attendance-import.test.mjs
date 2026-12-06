@@ -132,7 +132,8 @@ test("updates published attendance only after approvals, catalog checks and boun
   };
   const calls = [];
   let responses = [];
-  const run = () => importPlenaryAttendance({
+  const run = (options = {}) => importPlenaryAttendance({
+    ...options,
     manifestPath,
     dataPath,
     fetchImpl: async (url) => {
@@ -142,7 +143,11 @@ test("updates published attendance only after approvals, catalog checks and boun
     },
   });
 
-  await writeFile(dataPath, "previous publication");
+  const existingRow = { ...row, sesi_n_plenaria_27_07_2026: "ASISTIO" };
+  const previous = buildAttendancePublication([existingRow], metadata, "2026-12-02T12:00:00.000Z");
+  const previousContents = `export const publishedAttendance = ${JSON.stringify(previous)};
+`;
+  await writeFile(dataPath, previousContents);
   await writeFile(manifestPath, JSON.stringify(blockedManifest));
   await assert.rejects(run, /manifiesto aprobado/);
   assert.equal(calls.length, 0);
@@ -156,11 +161,24 @@ test("updates published attendance only after approvals, catalog checks and boun
   await assert.rejects(run, /supera el límite/);
   assert.equal(calls.length, 3);
   assert.equal(new URL(calls[2]).searchParams.get("$limit"), "5001");
-  assert.equal(await readFile(dataPath, "utf8"), "previous publication");
+  assert.equal(await readFile(dataPath, "utf8"), previousContents);
   assert.equal(await readFile(manifestPath, "utf8"), approvedManifest);
 
   responses = [metadata, [row]];
-  assert.equal((await run()).importedCount, 1);
+  await assert.rejects(run, /Faltan sesiones publicadas/);
+  assert.equal(await readFile(dataPath, "utf8"), previousContents);
+  assert.equal(await readFile(manifestPath, "utf8"), approvedManifest);
+
+  responses = [metadata, [{ ...existingRow, sesi_n_plenaria_28_07_2026: "ASISTIO" }]];
+  assert.equal((await run()).importedCount, 3);
+  const updatedContents = await readFile(dataPath, "utf8");
+
+  responses = [metadata, [existingRow]];
+  await assert.rejects(run, /Faltan sesiones publicadas/);
+  assert.equal(await readFile(dataPath, "utf8"), updatedContents);
+
+  responses = [metadata, [row]];
+  assert.equal((await run({ allowMissingSessions: true })).importedCount, 1);
   assert.match(await readFile(dataPath, "utf8"), /Representante de prueba/);
   assert.equal(await readFile(manifestPath, "utf8"), approvedManifest);
 });
