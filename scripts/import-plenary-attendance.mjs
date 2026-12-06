@@ -113,6 +113,12 @@ async function fetchJson(fetchImpl, url, label) {
     throw new Error(`${label} no devolvió JSON válido.`);
   }
 
+  if (Number(response.headers.get("content-length")) > MAX_SNAPSHOT_BYTES) {
+    await reader.cancel().catch(() => {});
+    reader.releaseLock();
+    throw new Error(`${label} supera el límite de 32 MiB.`);
+  }
+
   const chunks = [];
   let byteLength = 0;
   try {
