@@ -148,6 +148,7 @@ function compareAttendanceRecords(previous, next) {
   let added = 0;
   let statusChanged = 0;
   const statusTransitions = new Map();
+  const statusChangesByDate = new Map();
   let groupChanged = 0;
 
   for (const record of next) {
@@ -160,6 +161,8 @@ function compareAttendanceRecords(previous, next) {
 
     if (existing.status !== record.status) {
       statusChanged += 1;
+      const date = record.date;
+      statusChangesByDate.set(date, (statusChangesByDate.get(date) ?? 0) + 1);
       const transitionKey = `${existing.status}:${record.status}`;
       const transition = statusTransitions.get(transitionKey);
       if (transition) {
@@ -179,6 +182,9 @@ function compareAttendanceRecords(previous, next) {
     removed: existingRecords.size,
     statusChanged,
     groupChanged,
+    statusChangesByDate: [...statusChangesByDate]
+      .sort(([left], [right]) => left.localeCompare(right))
+      .map(([date, count]) => ({ date, count })),
     statusTransitions: [...statusTransitions.keys()].sort().map((key) => statusTransitions.get(key)),
     sessionCoverage: {
       publishedCount: publishedCounts.size,
