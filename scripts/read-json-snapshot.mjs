@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { readFile, realpath, stat } from "node:fs/promises";
 import path from "node:path";
 
@@ -7,7 +8,7 @@ function isEnvironmentFile(filePath) {
   return /^\.env(?:\..*)?$/i.test(path.basename(filePath));
 }
 
-export async function readSnapshot(inputPath) {
+export async function readSnapshot(inputPath, { includeFingerprint = false } = {}) {
   if (typeof inputPath !== "string" || inputPath.trim().length === 0) {
     throw new Error("Indica la ruta de un snapshot JSON local.");
   }
@@ -34,11 +35,26 @@ export async function readSnapshot(inputPath) {
     throw new Error("El snapshot supera el límite local de 32 MiB.");
   }
 
+  let bytes;
+  try {
+    bytes = await readFile(resolvedPath);
+  } catch {
+    throw new Error("No se pudo leer el snapshot local; revisa la ruta y los permisos.");
+  }
+  if (bytes.length > MAX_SNAPSHOT_BYTES) {
+    throw new Error("El snapshot supera el límite local de 32 MiB.");
+  }
+
   let rows;
   try {
-    rows = JSON.parse(await readFile(resolvedPath, "utf8"));
+    rows = JSON.parse(bytes.toString("utf8"));
   } catch {
     throw new Error("El snapshot local no contiene JSON válido.");
   }
-  return rows;
+  return {
+    rows,
+    snapshot: includeFingerprint
+      ? { algorithm: "sha256", byteLength: bytes.length, digest: createHash("sha256").update(bytes).digest("hex") }
+      : undefined,
+  };
 }

@@ -211,9 +211,9 @@ export async function importPlenaryAttendance({
   ) {
     throw new Error("La actualización requiere el manifiesto aprobado de asistencia.");
   }
-  const rows = snapshotPath === undefined
-    ? await fetchAttendanceRows(fetchImpl)
-    : await readSnapshot(snapshotPath);
+  const { rows, snapshot } = snapshotPath === undefined
+    ? { rows: await fetchAttendanceRows(fetchImpl) }
+    : await readSnapshot(snapshotPath, { includeFingerprint: true });
   if (!Array.isArray(rows) || rows.length === 0) {
     throw new Error("La fuente no contiene filas utilizables.");
   }
@@ -232,6 +232,7 @@ export async function importPlenaryAttendance({
       checkedAt,
       publishedCount: publishedAttendance.records.length,
       candidateCount: publication.records.length,
+      ...(snapshot ? { snapshot } : {}),
       ...compareAttendanceRecords(publishedAttendance.records, publication.records),
     };
   }

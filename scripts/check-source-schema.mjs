@@ -115,7 +115,7 @@ async function main() {
   } catch {
     throw new Error("No se pudo leer el manifiesto JSON; revisa la ruta y el formato.");
   }
-  const rows = await readSnapshot(process.argv[inputIndex + 1]);
+  const { rows } = await readSnapshot(process.argv[inputIndex + 1]);
   const result = checkSourceSchema(rows, manifest);
   process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
 }
