@@ -6,6 +6,8 @@ La web lee 1.440 registros minimizados de asistencia desde el repositorio. Neon 
 
 ## Completado
 
+- La comparación de asistencia identifica las fechas compartidas cuyo número de registros cambió y muestra el conteo publicado y el de la entrada. Pasaron 97 pruebas, lint, TypeScript, build y la comprobación HTTP. La prueba usa una sesión sintética con distinto número de filas y dos fechas sin correspondencia.
+
 - El informe de comparación local incluye el tamaño y la huella SHA-256 de los mismos bytes que se analizaron. Esto permite reproducir una comparación identificando el archivo por su contenido. La prueba compara la huella con el comando independiente sobre un archivo sintético. Pasaron 97 pruebas, lint, TypeScript, build y la comprobación HTTP.
 
 - La comparación de asistencia informa cuántas fechas de sesión cubre cada conjunto, cuáles aparecen por primera vez y cuáles faltan en la entrada. Esto permite distinguir pérdidas de cobertura de cambios de estado. Pasaron 97 pruebas, lint, TypeScript, build y la comprobación HTTP de producción. La prueba de comparación usa fechas sintéticas.
