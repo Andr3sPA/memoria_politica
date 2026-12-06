@@ -6,6 +6,8 @@ La web lee 1.440 registros minimizados de asistencia desde el repositorio. Neon 
 
 ## Completado
 
+- El informe de comparación local incluye el tamaño y la huella SHA-256 de los mismos bytes que se analizaron. Esto permite reproducir una comparación identificando el archivo por su contenido. La prueba compara la huella con el comando independiente sobre un archivo sintético. Pasaron 97 pruebas, lint, TypeScript, build y la comprobación HTTP.
+
 - La comparación de asistencia informa cuántas fechas de sesión cubre cada conjunto, cuáles aparecen por primera vez y cuáles faltan en la entrada. Esto permite distinguir pérdidas de cobertura de cambios de estado. Pasaron 97 pruebas, lint, TypeScript, build y la comprobación HTTP de producción. La prueba de comparación usa fechas sintéticas.
 
 - El informe de comparación de asistencia desglosa los cambios por estado anterior y nuevo. Incluye únicamente categorías aprobadas y conteos agregados. Pasaron 97 pruebas, lint, TypeScript, build y la comprobación HTTP de producción.

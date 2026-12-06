@@ -5,6 +5,7 @@ import path from "node:path";
 import test from "node:test";
 import { publishedAttendance } from "../data/published-attendance.mjs";
 import { validateAttendanceDetailRoutes } from "../app/asistencia/attendance-utils.mjs";
+import { fingerprintSourceSnapshot } from "../scripts/source-snapshot-fingerprint.mjs";
 import { buildAttendancePublication, importPlenaryAttendance } from "../scripts/import-plenary-attendance.mjs";
 
 const metadata = {
@@ -247,14 +248,17 @@ test("compares new attendance with the publication and emits counts without writ
     },
   });
   const snapshotPath = path.join(directory, "snapshot.json");
-  await writeFile(snapshotPath, JSON.stringify(candidate));
+  await writeFile(snapshotPath, JSON.stringify(candidate, null, 2) + "\n");
   const localOptions = {
     dataPath,
     snapshotPath,
     clock: () => new Date("2026-12-05T15:00:00.000Z"),
     fetchImpl: () => assert.fail("Local comparison must work without network access"),
   };
-  assert.deepEqual(await importPlenaryAttendance({ ...localOptions, compare: true }), result);
+  assert.deepEqual(await importPlenaryAttendance({ ...localOptions, compare: true }), {
+    ...result,
+    snapshot: await fingerprintSourceSnapshot(snapshotPath),
+  });
   await assert.rejects(() => importPlenaryAttendance(localOptions), /Usa --compare/);
   assert.equal(await readFile(dataPath, "utf8"), original);
 });
