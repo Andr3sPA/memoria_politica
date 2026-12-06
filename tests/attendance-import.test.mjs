@@ -283,3 +283,30 @@ test("compares new attendance with the publication and emits counts without writ
   await assert.rejects(() => importPlenaryAttendance(localOptions), /Usa --compare/);
   assert.equal(await readFile(dataPath, "utf8"), original);
 });
+
+
+test("cancels an oversized remote attendance download before parsing", async () => {
+  let cancelled = false;
+  let requests = 0;
+  const chunk = new Uint8Array(1024 * 1024);
+  await assert.rejects(
+    () => importPlenaryAttendance({
+      compare: true,
+      fetchImpl: async () => {
+        requests += 1;
+        if (requests === 1) return Response.json(metadata);
+        return new Response(new ReadableStream({
+          pull(controller) {
+            controller.enqueue(chunk);
+          },
+          cancel() {
+            cancelled = true;
+          },
+        }));
+      },
+    }),
+    /La descarga limitada supera el límite de 32 MiB/,
+  );
+  assert.equal(requests, 2);
+  assert.equal(cancelled, true);
+});
