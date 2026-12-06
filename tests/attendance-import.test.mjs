@@ -258,6 +258,7 @@ test("compares new attendance with the publication and emits counts without writ
     removed: 1,
     statusChanged: 2,
     groupChanged: 1,
+    statusChangesByDate: [{ date, count: 2 }],
     statusTransitions: [{ from: "asistio", to: "no_asistio", count: 2 }],
     sessionCoverage: {
       publishedCount: 2,
