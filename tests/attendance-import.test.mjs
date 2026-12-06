@@ -216,6 +216,7 @@ test("compares new attendance with the publication and emits counts without writ
   const candidate = [
     row,
     { ...row, sesion: "Segundo nombre de prueba" },
+    { ...row, sesion: "Registro añadido en fecha existente" },
     {
       sesion: "Registro añadido",
       partido_politico: row.partido_politico,
@@ -234,8 +235,8 @@ test("compares new attendance with the publication and emits counts without writ
     sourceId: publishedAttendance.sourceId,
     checkedAt: "2026-12-05T15:00:00.000Z",
     publishedCount: 3,
-    candidateCount: 3,
-    added: 1,
+    candidateCount: 4,
+    added: 2,
     removed: 1,
     statusChanged: 2,
     groupChanged: 1,
@@ -245,6 +246,7 @@ test("compares new attendance with the publication and emits counts without writ
       candidateCount: 2,
       addedDates: ["2026-07-27"],
       missingDates: ["2026-07-28"],
+      changedCounts: [{ date, publishedCount: 2, candidateCount: 3 }],
     },
   });
   const snapshotPath = path.join(directory, "snapshot.json");

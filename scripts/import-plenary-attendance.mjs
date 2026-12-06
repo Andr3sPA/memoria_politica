@@ -115,16 +115,34 @@ async function fetchJson(fetchImpl, url, label) {
   }
 }
 
+function countRecordsByDate(records) {
+  const counts = new Map();
+  for (const { date } of records) {
+    counts.set(date, (counts.get(date) ?? 0) + 1);
+  }
+  return counts;
+}
+
 function compareAttendanceRecords(previous, next) {
   if (previous.some(({ status }) => typeof status !== "string" || !Object.hasOwn(attendanceStatusLabels, status))) {
     throw new Error("La publicación contiene un estado fuera de las categorías aprobadas.");
   }
 
-  const publishedDates = new Set(previous.map(({ date }) => date));
-  if ([...publishedDates].some((date) => !isAttendanceDate(date))) {
+  const publishedCounts = countRecordsByDate(previous);
+  const publishedDates = [...publishedCounts.keys()].sort();
+  if (publishedDates.some((date) => !isAttendanceDate(date))) {
     throw new Error("La publicación contiene una fecha de sesión inválida.");
   }
-  const candidateDates = new Set(next.map(({ date }) => date));
+  const candidateCounts = countRecordsByDate(next);
+  const candidateDates = [...candidateCounts.keys()].sort();
+  const changedCounts = [];
+  for (const date of publishedDates) {
+    const publishedCount = publishedCounts.get(date);
+    const candidateCount = candidateCounts.get(date);
+    if (candidateCount !== undefined && candidateCount !== publishedCount) {
+      changedCounts.push({ date, publishedCount, candidateCount });
+    }
+  }
   const keyFor = ({ representative, date }) => JSON.stringify([representative, date]);
   const existingRecords = new Map(previous.map((record) => [keyFor(record), record]));
   let added = 0;
@@ -163,10 +181,11 @@ function compareAttendanceRecords(previous, next) {
     groupChanged,
     statusTransitions: [...statusTransitions.keys()].sort().map((key) => statusTransitions.get(key)),
     sessionCoverage: {
-      publishedCount: publishedDates.size,
-      candidateCount: candidateDates.size,
-      addedDates: [...candidateDates].filter((date) => !publishedDates.has(date)).sort(),
-      missingDates: [...publishedDates].filter((date) => !candidateDates.has(date)).sort(),
+      publishedCount: publishedCounts.size,
+      candidateCount: candidateCounts.size,
+      addedDates: candidateDates.filter((date) => !publishedCounts.has(date)),
+      missingDates: publishedDates.filter((date) => !candidateCounts.has(date)),
+      changedCounts,
     },
   };
 }
