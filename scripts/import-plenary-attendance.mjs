@@ -2,7 +2,7 @@ import { mkdtemp, readFile, rename, rm, stat, writeFile } from "node:fs/promises
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { attendanceStatusLabels, isAttendanceDate, validateAttendanceDetailRoutes } from "../app/asistencia/attendance-utils.mjs";
-import { readSnapshot } from "./read-json-snapshot.mjs";
+import { MAX_SNAPSHOT_BYTES, readSnapshot } from "./read-json-snapshot.mjs";
 import { normalizePlenaryAttendance } from "./normalize-plenary-attendance.mjs";
 
 import { validateDataManifest } from "./data-provenance.mjs";
@@ -108,8 +108,35 @@ async function fetchJson(fetchImpl, url, label) {
   if (!response.ok) {
     throw new Error(`${label} falló (HTTP ${response.status}).`);
   }
+  const reader = response.body?.getReader();
+  if (!reader) {
+    throw new Error(`${label} no devolvió JSON válido.`);
+  }
+
+  const chunks = [];
+  let byteLength = 0;
   try {
-    return await response.json();
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      byteLength += value.byteLength;
+      if (byteLength > MAX_SNAPSHOT_BYTES) break;
+      chunks.push(value);
+    }
+  } catch {
+    throw new Error(`${label} no se pudo leer por completo.`);
+  } finally {
+    if (byteLength > MAX_SNAPSHOT_BYTES) {
+      await reader.cancel().catch(() => {});
+    }
+    reader.releaseLock();
+  }
+
+  if (byteLength > MAX_SNAPSHOT_BYTES) {
+    throw new Error(`${label} supera el límite de 32 MiB.`);
+  }
+  try {
+    return JSON.parse(Buffer.concat(chunks, byteLength).toString("utf8"));
   } catch {
     throw new Error(`${label} no devolvió JSON válido.`);
   }

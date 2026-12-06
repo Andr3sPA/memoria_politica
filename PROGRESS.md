@@ -6,6 +6,8 @@ La web lee 1.440 registros minimizados de asistencia desde el repositorio. Neon 
 
 ## Completado
 
+- El importador remoto interrumpe las respuestas de catálogo o datos que superen 32 MiB antes de interpretar el JSON. Reutiliza el tamaño máximo del lector local. Una respuesta simulada confirmó la cancelación al superar el límite. Pasaron 98 pruebas, lint, TypeScript, build y la comprobación HTTP.
+
 - La comparación de asistencia indica cuántos registros cambiaron de estado en cada sesión afectada, con fechas y conteos agregados. Pasaron 97 pruebas, lint, TypeScript, build y la comprobación HTTP.
 
 - El importador detiene la actualización si la fuente omite una fecha publicada. Para una retirada verificada, el comando admite la opción explícita `--allow-missing-sessions`. Las pruebas simulan un lote incompleto, una actualización normal y una retirada deliberada. Pasaron 97 pruebas, lint, TypeScript, build y la comprobación HTTP.
