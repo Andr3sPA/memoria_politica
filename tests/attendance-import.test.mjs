@@ -310,3 +310,27 @@ test("cancels an oversized remote attendance download before parsing", async () 
   assert.equal(requests, 2);
   assert.equal(cancelled, true);
 });
+
+test("cancels a remote attendance download when its declared size exceeds the limit", async () => {
+  let cancelled = false;
+  let requests = 0;
+  await assert.rejects(
+    () => importPlenaryAttendance({
+      compare: true,
+      fetchImpl: async () => {
+        requests += 1;
+        if (requests === 1) return Response.json(metadata);
+        return new Response(new ReadableStream({
+          cancel() {
+            cancelled = true;
+          },
+        }), {
+          headers: { "content-length": String(32 * 1024 * 1024 + 1) },
+        });
+      },
+    }),
+    /La descarga limitada supera el límite de 32 MiB/,
+  );
+  assert.equal(requests, 2);
+  assert.equal(cancelled, true);
+});

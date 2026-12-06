@@ -6,6 +6,8 @@ La web lee 1.440 registros minimizados de asistencia desde el repositorio. Neon 
 
 ## Completado
 
+- El importador rechaza y cancela respuestas que declaran un tamaño mayor de 32 MiB antes de leer el cuerpo; conserva el límite de lectura por flujo cuando falta o no es confiable el encabezado. Pasaron 99 pruebas, lint, TypeScript, build y `git diff --check`.
+
 - El importador remoto interrumpe las respuestas de catálogo o datos que superen 32 MiB antes de interpretar el JSON. Reutiliza el tamaño máximo del lector local. Una respuesta simulada confirmó la cancelación al superar el límite. Pasaron 98 pruebas, lint, TypeScript, build y la comprobación HTTP.
 
 - La comparación de asistencia indica cuántos registros cambiaron de estado en cada sesión afectada, con fechas y conteos agregados. Pasaron 97 pruebas, lint, TypeScript, build y la comprobación HTTP.
