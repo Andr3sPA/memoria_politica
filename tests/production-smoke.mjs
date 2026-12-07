@@ -195,6 +195,18 @@ try {
       assert.match(lastHtml, /aria-label="Paginación de asistencia"/);
       assert.ok(lastHtml.includes(`href="/asistencia?date=${date}&amp;sort=reciente"`));
       assert.match(lastHtml, /Primera<\/a>/);
+
+      const beyondLastPage = await request(
+        `/asistencia?date=${date}&sort=reciente&page=${sessionPages + 1}`,
+      );
+      assert.equal(beyondLastPage.status, 200);
+      const beyondLastPageHtml = (await beyondLastPage.text()).replace(/<!--.*?-->/g, "");
+      assert.match(beyondLastPageHtml, /La página solicitada está fuera del rango disponible/);
+      assert.match(beyondLastPageHtml, new RegExp(`No hay registros en la página ${sessionPages + 1};`));
+      assert.ok(beyondLastPageHtml.includes(
+        `href="/asistencia?date=${date}&amp;sort=reciente&amp;page=${sessionPages}">Última página disponible</a>`,
+      ));
+      assert.doesNotMatch(beyondLastPageHtml, /Abrir detalle/);
     }
     const path = `/asistencia/descarga/filtrada?${filtered}`;
     const listed = await request(`/asistencia?${filtered}`);

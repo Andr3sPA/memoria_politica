@@ -6,6 +6,8 @@ La web publica 1.440 registros minimizados de asistencia y 181 perfiles de repre
 
 ## Completado
 
+- `/asistencia` ya no sustituye silenciosamente una página solicitada fuera de rango por la última: informa el total, oculta la página falsa y ofrece volver a la última página disponible conservando los filtros. La prueba HTTP de producción verifica ese caso. Pasaron 106 pruebas, lint, typecheck, build, `npm run test:production` y `git diff --check`.
+
 - La paginación de `/perfiles` anuncia la página actual con `aria-current="page"` y el total de páginas; cuando el número solicitado está fuera de rango, no marca como actual una página inexistente. El smoke HTTP de producción verifica ambos casos. Pasaron 106 pruebas, lint, typecheck, build, `npm run test:production` y `git diff --check`.
 
 - `/consulta` conserva un enlace accesible para limpiar la URL cuando los filtros repetidos no se pueden resumir, y evita afirmar que no hay filtros activos en ese estado inválido. La prueba HTTP de producción verifica la recuperación. Pasaron 106 pruebas, lint, typecheck, build, `npm run test:production` y `git diff --check`.
