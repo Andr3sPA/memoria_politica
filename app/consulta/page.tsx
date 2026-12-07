@@ -324,11 +324,23 @@ function PublishedResults({
             : `Mostrando ${offset + 1}–${Math.min(offset + result.items.length, result.total)} de ${result.total} registros verificados.`}
       </p>
       {result.items.length === 0 && publishedData.records.length === 0 ? (
-        <p className="mt-4 rounded-2xl border border-amber-200 bg-amber-50 p-6 leading-7 text-slate-800">
-          Todavía no hay registros aprobados disponibles para consulta. El conjunto
-          candidato sigue pendiente de revisión de calidad y privacidad; no se muestran
-          datos sin aprobar.
-        </p>
+        <div className="mt-4 rounded-2xl border border-amber-200 bg-amber-50 p-6 leading-7 text-slate-800">
+          <p>
+            Todavía no hay registros aprobados disponibles para consulta general. No se
+            muestran datos sin aprobar.
+          </p>
+          <p className="mt-3">
+            Los perfiles minimizados de representantes se publican por separado y tienen
+            su propia búsqueda:{" "}
+            <Link
+              className="font-semibold text-blue-800 underline underline-offset-4 hover:text-blue-950"
+              href="/perfiles"
+            >
+              consultar perfiles públicos
+            </Link>
+            .
+          </p>
+        </div>
       ) : pageOutOfRange ? (
         <p className="mt-4 rounded-2xl border border-slate-200 bg-white p-6 leading-7 text-slate-700">
           Esa página está fuera del rango de resultados. Vuelve a la última página

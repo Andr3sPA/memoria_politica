@@ -59,6 +59,9 @@ export default function Home() {
         <Link className="font-semibold text-blue-700 underline underline-offset-4 hover:text-blue-900" href="/fuentes">
           Fuentes oficiales
         </Link>
+        <Link className="font-semibold text-blue-700 underline underline-offset-4 hover:text-blue-900" href="/perfiles">
+          Perfiles de representantes
+        </Link>
         <Link className="font-semibold text-blue-700 underline underline-offset-4 hover:text-blue-900" href="/metodo">
           Metodología
         </Link>
