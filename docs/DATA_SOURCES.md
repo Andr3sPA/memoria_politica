@@ -69,9 +69,10 @@ Este documento registra únicamente fuentes identificadas. No certifica disponib
 - Identificador Socrata: `5pt5-nxdp`.
 - Publicador y atribución declarados: Cámara de Representantes, Bogotá D.C.; el catálogo marca la procedencia como oficial y enlaza https://www.camara.gov.co/representantes/.
 - Licencia declarada en los metadatos revisados el 2026-12-07: CC BY-SA 4.0 (`CC_40_BY_SA`). La reutilización exige atribución, enlace a la licencia, indicar cambios y compartir adaptaciones bajo una licencia compatible. La licencia declarada no aprueba privacidad ni calidad.
-- Formato y contenido: tabla tabular de Datos.gov.co/Socrata. Los metadatos describen columnas de texto sobre nombres, circunscripción, partido o movimiento, correo y oficina; no se consultó el endpoint de registros ni se exportaron filas.
+- Formato y contenido: tabla tabular de Datos.gov.co/Socrata. La descripción oficial indica partido o movimiento, comisión, circunscripción, oficina, teléfono y correo electrónico. No se consultó el endpoint de registros ni se exportaron filas.
 - Vigencia observada: el título identifica el periodo 2026–2027; la ficha indica datos y metadatos actualizados el 2026-11-11, con actualización anual declarada. No confirma vigencia más allá de lo que declara el catálogo.
-- Límites y revisión pendiente: la ficha describe contactos (correo y extensión) y oficinas; revisar necesidad, privacidad, exactitud y vigencia de cada campo antes de reutilizarlo. Confirmar el esquema y cualquier cambio antes de una futura integración.
+- Calidad del esquema: en los metadatos, algunos `displayName` no parecen corresponder a su `fieldName`: `NOMBRES` → `_`, `CIRCUNSCRIPCIÓN` → `apelidos_y_nombre`, `PARTIDO O MOVIMIENTO` → `partido_o_movimiento`, `CORREO` → `circunscripcion`, `OFICINA` → `comision_const` y `EXTENSIÓN` → `comision_legal`. Esto podría reflejar etiquetas renombradas o alias; es una alerta por verificar contra el esquema real, no prueba de corrupción.
+- Límites y revisión pendiente: teléfono, correo, extensión y oficina son datos de contacto cuya necesidad y privacidad deben revisarse campo por campo; confirmar también exactitud, vigencia y esquema real, y definir minimización antes de cualquier reutilización.
 - Estado: candidato oficial para evaluación; no aprobado para perfiles, publicación ni ingestión. Esta revisión se limitó a la ficha y sus metadatos oficiales; no se consultaron registros, no se descargó un archivo y no se importó información.
 
 #### Candidato adicional: asistencia de Representantes a sesiones plenarias
