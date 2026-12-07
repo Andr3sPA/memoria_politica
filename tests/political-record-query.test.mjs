@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import {
+  MAX_QUERY_OFFSET,
   findPoliticalRecordById,
   queryPoliticalRecords,
 } from "../scripts/political-record-query.mjs";
@@ -175,5 +176,33 @@ test("finds an approved record by id and rejects missing or malformed ids", asyn
   assert.throws(
     () => findPoliticalRecordById([record], [manifest], "../secret"),
     /identificador válido/,
+  );
+});
+
+test("finds approved records beyond the public query offset limit", async () => {
+  const manifest = await createCompletedManifest();
+  const records = Array.from({ length: MAX_QUERY_OFFSET + 51 }, (_, index) =>
+    createTestRecord(manifest, {
+      id: `sample-${index}`,
+      source: {
+        manifestId: manifest.id,
+        recordId: `test-row-${index}`,
+        url: manifest.source.apiUrl,
+      },
+    }),
+  );
+  const recordId = "beyond-query-offset";
+  records.push(createTestRecord(manifest, {
+    id: recordId,
+    source: {
+      manifestId: manifest.id,
+      recordId: "test-row-beyond-query-offset",
+      url: manifest.source.apiUrl,
+    },
+  }));
+
+  assert.equal(
+    findPoliticalRecordById(records, [manifest], recordId)?.id,
+    recordId,
   );
 });

@@ -56,10 +56,17 @@ export function queryPoliticalRecords(recordsValue, manifestsValue, filters = {}
   if (filters === null || typeof filters !== "object" || Array.isArray(filters)) {
     throw new Error("filters debe ser un objeto.");
   }
-  const allowedFilters = new Set(["q", "type", "fromDate", "throughDate", "limit", "offset"]);
+  const allowedFilters = new Set(["id", "q", "type", "fromDate", "throughDate", "limit", "offset"]);
   const unsupportedFilters = Object.keys(filters).filter((key) => !allowedFilters.has(key));
   if (unsupportedFilters.length > 0) {
     throw new Error(`Filtros no admitidos: ${unsupportedFilters.join(", ")}.`);
+  }
+
+  const id = filters.id === undefined
+    ? ""
+    : normalizeText(filters.id, "id", 80);
+  if (id && !SLUG_PATTERN.test(id)) {
+    throw new Error("id debe ser un identificador válido.");
   }
 
   const manifestsById = new Map();
@@ -136,6 +143,9 @@ export function queryPoliticalRecords(recordsValue, manifestsValue, filters = {}
 
   const matchingRecords = validatedRecords
     .filter((record) => {
+      if (id && record.id !== id) {
+        return false;
+      }
       if (type && record.type !== type) {
         return false;
       }
@@ -186,18 +196,8 @@ export function findPoliticalRecordById(recordsValue, manifestsValue, recordId) 
     throw new Error("recordId debe ser un identificador válido.");
   }
 
-  for (let offset = 0; offset <= MAX_QUERY_OFFSET; offset += 50) {
-    const page = queryPoliticalRecords(recordsValue, manifestsValue, {
-      limit: 50,
-      offset,
-    });
-    const match = page.items.find((record) => record.id === recordId);
-    if (match) {
-      return match;
-    }
-    if (offset + page.limit >= page.total) {
-      return undefined;
-    }
-  }
-  return undefined;
+  return queryPoliticalRecords(recordsValue, manifestsValue, {
+    id: recordId,
+    limit: 1,
+  }).items[0];
 }
