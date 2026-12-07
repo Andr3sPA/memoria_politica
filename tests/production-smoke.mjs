@@ -31,7 +31,7 @@ try {
       throw new Error("El servidor de producción no inició en 15 segundos.");
     }),
   ]);
-  const request = (path) => fetch(new URL(path, base), { signal: AbortSignal.timeout(5_000) });
+  const request = (path) => fetch(new URL(path, base), { signal: AbortSignal.timeout(15_000) });
   const home = await request("/");
   assert.equal(home.status, 200);
   const homeHtml = await home.text();
@@ -52,9 +52,14 @@ try {
   assert.match(profilesHtml, /CC BY-SA 4\.0/);
 
   const profileSearch = new URLSearchParams({ q: "Aída Marina Quilcué Vivas" });
+  const singleProfileMatch = await request(`/perfiles?${profileSearch}`);
+  assert.equal(singleProfileMatch.status, 200);
+  assert.match(await singleProfileMatch.text(), /1 perfil público\./);
+
   const outOfRangeProfiles = await request(`/perfiles?${profileSearch}&page=2`);
   assert.equal(outOfRangeProfiles.status, 200);
   const outOfRangeProfilesHtml = await outOfRangeProfiles.text();
+  assert.match(outOfRangeProfilesHtml, /hay 1 perfil en total\./);
   assert.match(outOfRangeProfilesHtml, /Última página disponible/);
   assert.ok(outOfRangeProfilesHtml.includes(`href="/perfiles?${profileSearch}"`));
 

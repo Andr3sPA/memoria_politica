@@ -167,6 +167,8 @@ async function PublishedProfiles({ searchParams }: { searchParams: SearchParams 
   const items = matchingProfiles.slice(offset, offset + PAGE_SIZE);
   const pageOutOfRange = offset >= total && total > 0;
   const lastAvailablePage = Math.max(1, Math.min(Math.ceil(total / PAGE_SIZE), MAX_PAGE));
+  const countLabel = total === 1 ? "perfil" : "perfiles";
+  const publicCountLabel = total === 1 ? "perfil público" : "perfiles públicos";
 
   return (
     <>
@@ -216,8 +218,8 @@ async function PublishedProfiles({ searchParams }: { searchParams: SearchParams 
 
       <p role="status" aria-live="polite" className="mt-6 max-w-3xl text-sm text-slate-700">
         {pageOutOfRange
-          ? `No hay perfiles en la página ${page}; hay ${total} perfiles en total.`
-          : `${total} perfiles públicos.`}
+          ? `No hay perfiles en la página ${page}; hay ${total} ${countLabel} en total.`
+          : `${total} ${publicCountLabel}.`}
       </p>
 
       {pageOutOfRange ? (
