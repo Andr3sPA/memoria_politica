@@ -410,7 +410,7 @@ async function AttendanceDirectory({
                       Anterior
                     </Link>
                   )}
-                  <span>Página {page} de {pageCount}</span>
+                  <span aria-current="page">Página {page} de {pageCount}</span>
                   {page < pageCount && (
                     <Link prefetch={false} className="font-semibold text-blue-700 underline underline-offset-4" href={resultsHref(page + 1)}>
                       Siguiente
