@@ -78,6 +78,14 @@ try {
   assert.match(queryHtml, /Todavía no hay registros aprobados disponibles para consulta general/);
   assert.ok(queryHtml.includes('href="/perfiles"'));
 
+  const invalidQueryFilters = await request("/consulta?q=uno&q=dos");
+  assert.equal(invalidQueryFilters.status, 200);
+  const invalidQueryFiltersHtml = await invalidQueryFilters.text();
+  assert.match(invalidQueryFiltersHtml, /Usa un solo valor para cada filtro\./);
+  assert.match(invalidQueryFiltersHtml, /No se pudieron aplicar los filtros\./);
+  assert.ok(invalidQueryFiltersHtml.includes('href="/consulta">Limpiar todos los filtros</a>'));
+  assert.doesNotMatch(invalidQueryFiltersHtml, /Sin filtros activos\./);
+
   const robots = await request("/robots.txt");
   assert.equal(robots.status, 200);
   const robotsText = await robots.text();
