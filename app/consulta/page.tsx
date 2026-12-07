@@ -250,8 +250,12 @@ async function PublishedRecordSearch({ searchParams }: { searchParams: SearchPar
         aria-live="polite"
         className="mt-4 max-w-3xl flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700"
       >
-        <p>{filterSummary.text}</p>
-        {filterSummary.hasActiveFilters && (
+        <p>
+          {filterError
+            ? "No se pudieron aplicar los filtros."
+            : filterSummary.text}
+        </p>
+        {(filterSummary.hasActiveFilters || filterError) && (
           <Link
             className="font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4"
             href="/consulta"
