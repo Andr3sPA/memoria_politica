@@ -48,12 +48,20 @@ export default function AttendancePage({
           público, partido, departamento, fecha y una categoría general; no se
           incluyen motivos médicos ni resoluciones.
         </p>
-        <Link
-          href="/asistencia/sesiones"
-          className="mt-4 inline-block font-semibold text-blue-700 underline underline-offset-4"
-        >
-          Ver asistencia por fecha de sesión
-        </Link>
+        <div className="mt-4 flex flex-wrap gap-x-6 gap-y-3">
+          <Link
+            href="/asistencia/sesiones"
+            className="font-semibold text-blue-700 underline underline-offset-4"
+          >
+            Ver asistencia por fecha de sesión
+          </Link>
+          <Link
+            href="/perfiles"
+            className="font-semibold text-blue-700 underline underline-offset-4"
+          >
+            Consultar perfiles de representantes
+          </Link>
+        </div>
       </header>
       <Suspense
         fallback={
