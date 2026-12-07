@@ -8,6 +8,8 @@ El proyecto no publica datos políticos hasta comprobar su procedencia, fecha y 
 
 La ruta `/asistencia` publica 1.440 registros minimizados de sesiones plenarias, con búsqueda, filtros de fecha, estado, partido y departamento o circunscripción, detalle y páginas de 20 resultados. El detalle enlaza otras fechas publicadas con el mismo nombre y circunscripción. Lee el conjunto local de la Cámara de Representantes (`48i3-vuny`). La vista estática `/asistencia/sesiones` resume los conteos por fecha y estado y enlaza al listado filtrado. Desde allí se pueden descargar los registros publicados en CSV o JSON, con atribución y licencia CC BY-SA 4.0.
 
+La ruta `/perfiles` publica 181 perfiles minimizados de representantes a la Cámara, con búsqueda local y atribución, licencia CC BY-SA 4.0 y adaptación documentadas. Solo incluye nombre, partido o movimiento y circunscripción; no publica datos de contacto. Este directorio es independiente de la consulta general `/consulta`.
+
 Consulta `PLAN.md` para objetivos y fases, `PROGRESS.md` para avance y `docs/DATA_SOURCES.md` para fuentes.
 
 La página `/fuentes` enlaza fuentes primarias y documenta sus condiciones. Se identificó un conjunto de puestos de votación de 2023 con licencia CC BY-SA 4.0, pero no se importaron sus filas: hay coordenadas fuera de rango y falta revisar la privacidad antes de crear mapas. La web no llama a modelos de IA. Hay una herramienta local, manual y opcional para preparar borradores con Gemini a partir de evidencia revisada.

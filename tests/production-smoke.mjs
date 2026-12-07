@@ -38,6 +38,10 @@ try {
   assert.match(homeHtml, /Memoria política con fuentes verificables/);
   assert.ok(homeHtml.includes('href="/perfiles"'));
 
+  const attendanceDirectory = await request("/asistencia");
+  assert.equal(attendanceDirectory.status, 200);
+  assert.ok((await attendanceDirectory.text()).includes('href="/perfiles"'));
+
   const profiles = await request("/perfiles");
   assert.equal(profiles.status, 200);
   const profilesHtml = await profiles.text();

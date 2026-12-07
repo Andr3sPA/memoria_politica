@@ -34,6 +34,12 @@ test("the initial page highlights published attendance", async () => {
   assert.match(page, /href="\/perfiles"/);
 });
 
+test("the attendance directory links to published representative profiles", async () => {
+  const page = await readFile("app/asistencia/page.tsx", "utf8");
+  assert.match(page, /href="\/perfiles"/);
+  assert.match(page, /Consultar perfiles de representantes/);
+});
+
 test("the source directory links to the official source and discloses reuse limits", async () => {
   const page = await readFile("app/fuentes/page.tsx", "utf8");
   assert.match(page, /https:\/\/observatorio\.registraduria\.gov\.co\/views\/electoral\/historicos-resultados\.php/);
