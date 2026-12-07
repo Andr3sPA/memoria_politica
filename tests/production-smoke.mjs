@@ -56,6 +56,15 @@ try {
   assert.equal(singleProfileMatch.status, 200);
   assert.match(await singleProfileMatch.text(), /1 perfil público\./);
 
+  for (const invalidPath of ["/perfiles?q=uno&q=dos", "/perfiles?page=1&page=2"]) {
+    const invalidProfiles = await request(invalidPath);
+    assert.equal(invalidProfiles.status, 200, invalidPath);
+    const invalidProfilesHtml = await invalidProfiles.text();
+    assert.match(invalidProfilesHtml, /Usa un solo valor para cada filtro\./);
+    assert.match(invalidProfilesHtml, /Limpiar filtros/);
+    assert.doesNotMatch(invalidProfilesHtml, /Aída Marina Quilcué Vivas/);
+  }
+
   const outOfRangeProfiles = await request(`/perfiles?${profileSearch}&page=2`);
   assert.equal(outOfRangeProfiles.status, 200);
   const outOfRangeProfilesHtml = await outOfRangeProfiles.text();

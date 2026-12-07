@@ -197,12 +197,12 @@ async function PublishedProfiles({ searchParams }: { searchParams: SearchParams 
         >
           Buscar perfiles
         </button>
-        {query && (
+        {(query || filterError) && (
           <Link
             className="ml-4 font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4"
             href="/perfiles"
           >
-            Limpiar búsqueda
+            {filterError ? "Limpiar filtros" : "Limpiar búsqueda"}
           </Link>
         )}
       </form>
@@ -216,13 +216,15 @@ async function PublishedProfiles({ searchParams }: { searchParams: SearchParams 
         </p>
       )}
 
-      <p role="status" aria-live="polite" className="mt-6 max-w-3xl text-sm text-slate-700">
-        {pageOutOfRange
-          ? `No hay perfiles en la página ${page}; hay ${total} ${countLabel} en total.`
-          : `${total} ${publicCountLabel}.`}
-      </p>
+      {!filterError && (
+        <p role="status" aria-live="polite" className="mt-6 max-w-3xl text-sm text-slate-700">
+          {pageOutOfRange
+            ? `No hay perfiles en la página ${page}; hay ${total} ${countLabel} en total.`
+            : `${total} ${publicCountLabel}.`}
+        </p>
+      )}
 
-      {pageOutOfRange ? (
+      {!filterError && (pageOutOfRange ? (
         <p className="mt-4 max-w-3xl rounded-2xl border border-slate-200 bg-white p-6 text-slate-700">
           Esa página está fuera del rango disponible.
         </p>
@@ -257,9 +259,9 @@ async function PublishedProfiles({ searchParams }: { searchParams: SearchParams 
             </li>
           ))}
         </ul>
-      )}
+      ))}
 
-      {(total > PAGE_SIZE || pageOutOfRange) && (
+      {!filterError && (total > PAGE_SIZE || pageOutOfRange) && (
         <nav
           aria-label="Paginación de perfiles"
           className="mt-8 flex flex-wrap gap-6"
