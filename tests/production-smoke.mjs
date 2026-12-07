@@ -188,11 +188,14 @@ try {
     if (sessionPages > 2) {
       const first = await request(`/asistencia?date=${date}&sort=reciente`);
       assert.equal(first.status, 200);
-      assert.ok((await first.text()).includes(`href="/asistencia?date=${date}&amp;sort=reciente&amp;page=${sessionPages}"`));
+      const firstHtml = (await first.text()).replace(/<!--.*?-->/g, "");
+      assert.match(firstHtml, /<span aria-current="page">Página 1 de \d+<\/span>/);
+      assert.ok(firstHtml.includes(`href="/asistencia?date=${date}&amp;sort=reciente&amp;page=${sessionPages}"`));
       const last = await request(`/asistencia?date=${date}&sort=reciente&page=${sessionPages}`);
       assert.equal(last.status, 200);
-      const lastHtml = await last.text();
+      const lastHtml = (await last.text()).replace(/<!--.*?-->/g, "");
       assert.match(lastHtml, /aria-label="Paginación de asistencia"/);
+      assert.match(lastHtml, new RegExp(`<span aria-current="page">Página ${sessionPages} de ${sessionPages}</span>`));
       assert.ok(lastHtml.includes(`href="/asistencia?date=${date}&amp;sort=reciente"`));
       assert.match(lastHtml, /Primera<\/a>/);
 

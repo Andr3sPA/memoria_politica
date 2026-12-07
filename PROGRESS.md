@@ -6,6 +6,8 @@ La web publica 1.440 registros minimizados de asistencia y 181 perfiles de repre
 
 ## Completado
 
+- La paginación de `/asistencia` marca la página activa con `aria-current="page"`, de forma consistente con perfiles y consulta. El smoke HTTP verifica el indicador en la primera y última página. Pasaron 106 pruebas, lint, typecheck, build, `npm run test:production` y `git diff --check`.
+
 - `/asistencia` ya no sustituye silenciosamente una página solicitada fuera de rango por la última: informa el total, oculta la página falsa y ofrece volver a la última página disponible conservando los filtros. La prueba HTTP de producción verifica ese caso. Pasaron 106 pruebas, lint, typecheck, build, `npm run test:production` y `git diff --check`.
 
 - La paginación de `/perfiles` anuncia la página actual con `aria-current="page"` y el total de páginas; cuando el número solicitado está fuera de rango, no marca como actual una página inexistente. El smoke HTTP de producción verifica ambos casos. Pasaron 106 pruebas, lint, typecheck, build, `npm run test:production` y `git diff --check`.
