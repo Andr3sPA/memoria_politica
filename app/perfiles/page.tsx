@@ -166,7 +166,8 @@ async function PublishedProfiles({ searchParams }: { searchParams: SearchParams 
   const offset = (page - 1) * PAGE_SIZE;
   const items = matchingProfiles.slice(offset, offset + PAGE_SIZE);
   const pageOutOfRange = offset >= total && total > 0;
-  const lastAvailablePage = Math.max(1, Math.min(Math.ceil(total / PAGE_SIZE), MAX_PAGE));
+  const totalPages = Math.ceil(total / PAGE_SIZE);
+  const lastAvailablePage = Math.max(1, Math.min(totalPages, MAX_PAGE));
   const countLabel = total === 1 ? "perfil" : "perfiles";
   const publicCountLabel = total === 1 ? "perfil público" : "perfiles públicos";
 
@@ -276,6 +277,11 @@ async function PublishedProfiles({ searchParams }: { searchParams: SearchParams 
             >
               {pageOutOfRange ? "Última página disponible" : "Página anterior"}
             </Link>
+          )}
+          {!pageOutOfRange && (
+            <span aria-current="page">
+              Página {page} de {totalPages}
+            </span>
           )}
           {!pageOutOfRange && offset + PAGE_SIZE < total && (
             <Link

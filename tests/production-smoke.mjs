@@ -50,6 +50,13 @@ try {
   assert.match(profilesHtml, /5pt5-nxdp/);
   assert.match(profilesHtml, /2026-11-11/);
   assert.match(profilesHtml, /CC BY-SA 4\.0/);
+  const normalizedProfilesHtml = profilesHtml.replace(/<!--.*?-->/g, "");
+  assert.match(normalizedProfilesHtml, /<span aria-current="page">\s*Página 1 de 10\s*<\/span>/);
+
+  const secondProfilePage = await request("/perfiles?page=2");
+  assert.equal(secondProfilePage.status, 200);
+  const secondProfilePageHtml = (await secondProfilePage.text()).replace(/<!--.*?-->/g, "");
+  assert.match(secondProfilePageHtml, /<span aria-current="page">\s*Página 2 de 10\s*<\/span>/);
 
   const profileSearch = new URLSearchParams({ q: "Aída Marina Quilcué Vivas" });
   const singleProfileMatch = await request(`/perfiles?${profileSearch}`);
@@ -71,6 +78,11 @@ try {
   assert.match(outOfRangeProfilesHtml, /hay 1 perfil en total\./);
   assert.match(outOfRangeProfilesHtml, /Última página disponible/);
   assert.ok(outOfRangeProfilesHtml.includes(`href="/perfiles?${profileSearch}"`));
+  const outOfRangePagination = outOfRangeProfilesHtml.replace(/<!--.*?-->/g, "").match(
+    /<nav aria-label="Paginación de perfiles"[\s\S]*?<\/nav>/,
+  )?.[0];
+  assert.ok(outOfRangePagination);
+  assert.doesNotMatch(outOfRangePagination, /aria-current="page"/);
 
   const query = await request("/consulta");
   assert.equal(query.status, 200);
