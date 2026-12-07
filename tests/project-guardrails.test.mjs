@@ -31,6 +31,7 @@ test("the initial page highlights published attendance", async () => {
   assert.match(page, /publishedAttendance\.records/);
   assert.match(page, /href="\/asistencia"/);
   assert.match(page, /href="\/asistencia\/sesiones"/);
+  assert.match(page, /href="\/perfiles"/);
 });
 
 test("the source directory links to the official source and discloses reuse limits", async () => {
@@ -116,9 +117,12 @@ test("the public status page explains deployment and pending MVP work", async ()
 
   assert.match(home, /href="\/estado"/);
   assert.match(home, /href="\/consulta"/);
+  assert.match(home, /href="\/perfiles"/);
   assert.match(sources, /href="\/estado"/);
   assert.match(records, /href="\/fuentes"/);
   assert.match(records, /todavía no hay registros aprobados disponibles para consulta/i);
+  assert.match(records, /href="\/perfiles"/);
+  assert.match(records, /perfiles minimizados de representantes se publican por separado/i);
   assert.match(
     records,
     /queryPoliticalRecords\(\s*publishedData\.records,\s*publishedData\.manifests/,

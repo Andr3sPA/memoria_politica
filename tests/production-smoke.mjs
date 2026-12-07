@@ -34,7 +34,9 @@ try {
   const request = (path) => fetch(new URL(path, base), { signal: AbortSignal.timeout(5_000) });
   const home = await request("/");
   assert.equal(home.status, 200);
-  assert.match(await home.text(), /Memoria política con fuentes verificables/);
+  const homeHtml = await home.text();
+  assert.match(homeHtml, /Memoria política con fuentes verificables/);
+  assert.ok(homeHtml.includes('href="/perfiles"'));
 
   const profiles = await request("/perfiles");
   assert.equal(profiles.status, 200);
@@ -44,6 +46,12 @@ try {
   assert.match(profilesHtml, /5pt5-nxdp/);
   assert.match(profilesHtml, /2026-11-11/);
   assert.match(profilesHtml, /CC BY-SA 4\.0/);
+
+  const query = await request("/consulta");
+  assert.equal(query.status, 200);
+  const queryHtml = await query.text();
+  assert.match(queryHtml, /Todavía no hay registros aprobados disponibles para consulta general/);
+  assert.ok(queryHtml.includes('href="/perfiles"'));
 
   const robots = await request("/robots.txt");
   assert.equal(robots.status, 200);
