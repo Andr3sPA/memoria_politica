@@ -2,25 +2,36 @@ import { canonicalMetadata } from "@/app/production-origin";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { publishedData } from "@/data/published-records.mjs";
-import {
-  DEFAULT_QUERY_LIMIT,
-  MAX_QUERY_OFFSET,
-  queryPoliticalRecords,
-} from "@/scripts/political-record-query.mjs";
+import { publishedProfiles } from "@/data/published-profiles.mjs";
 
 export const metadata: Metadata = {
   ...canonicalMetadata("/perfiles"),
   title: "Perfiles públicos",
   description:
-    "Directorio vacío de perfiles aprobados, sin datos simulados ni consultas externas.",
+    "Directorio estático de representantes a la Cámara con fuente, licencia y adaptación documentadas.",
 };
 
 type SearchParams = Promise<{ q?: string | string[]; page?: string | string[] }>;
-const MAX_PAGE = Math.floor(MAX_QUERY_OFFSET / DEFAULT_QUERY_LIMIT) + 1;
+const PAGE_SIZE = 20;
+const MAX_PAGE = Math.floor(5000 / PAGE_SIZE) + 1;
 
 function getSingleValue(value: string | string[] | undefined) {
   return typeof value === "string" ? value : "";
+}
+
+function normalizeSearchText(value: string) {
+  return value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLocaleLowerCase("es");
+}
+
+function buildProfilesHref(query: string, page: number) {
+  const search = new URLSearchParams();
+  if (query) search.set("q", query);
+  if (page > 1) search.set("page", String(page));
+  const suffix = search.toString();
+  return suffix ? `/perfiles?${suffix}` : "/perfiles";
 }
 
 export default function ProfilesPage({
@@ -42,10 +53,59 @@ export default function ProfilesPage({
           Perfiles públicos
         </h1>
         <p className="mt-6 text-lg leading-7 text-slate-700">
-          Este directorio solo puede mostrar perfiles normalizados aprobados con fuente,
-          derechos, calidad y privacidad verificadas.
+          Perfiles minimizados de representantes a la Cámara para el periodo 2026–2027,
+          consultables localmente y sin llamadas a la fuente por visita.
         </p>
       </header>
+
+      <section
+        aria-labelledby="profile-provenance-title"
+        className="mt-8 max-w-3xl rounded-2xl border border-slate-200 bg-slate-50 p-6"
+      >
+        <h2 id="profile-provenance-title" className="text-lg font-semibold text-slate-950">
+          Fuente, licencia y adaptación
+        </h2>
+        <p className="mt-3 leading-7 text-slate-700">
+          Cámara de Representantes, “REPRESENTANTES PERIODO 2026 - 2027” (
+          <a
+            className="font-semibold text-blue-700 underline underline-offset-4"
+            href="https://www.datos.gov.co/d/5pt5-nxdp"
+            target="_blank"
+            rel="noreferrer"
+          >
+            ficha oficial 5pt5-nxdp
+          </a>
+          ). Consulta de los campos permitidos:{" "}
+          <time dateTime={publishedProfiles.checkedAt.slice(0, 10)}>
+            {publishedProfiles.checkedAt.slice(0, 10)}
+          </time>
+          ; actualización de registros reportada por el catálogo:{" "}
+          <time dateTime={publishedProfiles.sourceUpdatedAt}>
+            {publishedProfiles.sourceUpdatedAt}
+          </time>
+          . La licencia declarada es{" "}
+          <a
+            className="font-semibold text-blue-700 underline underline-offset-4"
+            href={publishedProfiles.rights.licenseUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
+            CC BY-SA 4.0
+          </a>
+          .
+        </p>
+        <p className="mt-3 leading-7 text-slate-700">
+          Esta adaptación conserva nombre, partido o movimiento y circunscripción.
+          De {publishedProfiles.sourceRowCount} filas originales se eliminaron{" "}
+          {publishedProfiles.duplicateRowsRemoved} duplicados exactos. No se
+          consultaron ni publicaron campos de contacto; tampoco se incorporó la
+          comisión porque su mapeo se confunde con un campo etiquetado como oficina.
+          Los valores del campo de partido o movimiento se muestran tal como los
+          entrega la fuente; un valor publicado contiene una referencia legal y no se
+          interpreta.
+          La adaptación se comparte bajo CC BY-SA 4.0 o una licencia compatible.
+        </p>
+      </section>
 
       <Suspense
         fallback={
@@ -96,18 +156,16 @@ async function PublishedProfiles({ searchParams }: { searchParams: SearchParams 
         ? `La página debe ser un entero entre 1 y ${MAX_PAGE}.`
         : undefined;
 
-  const offset = (page - 1) * DEFAULT_QUERY_LIMIT;
-  const result = queryPoliticalRecords(
-    publishedData.records,
-    publishedData.manifests,
-    {
-      q: query,
-      type: "profile",
-      limit: DEFAULT_QUERY_LIMIT,
-      offset,
-    },
+  const normalizedQuery = normalizeSearchText(query);
+  const matchingProfiles = publishedProfiles.records.filter((profile) =>
+    normalizeSearchText(
+      `${profile.name} ${profile.party} ${profile.constituency}`,
+    ).includes(normalizedQuery),
   );
-  const pageOutOfRange = offset >= result.total && result.total > 0;
+  const total = matchingProfiles.length;
+  const offset = (page - 1) * PAGE_SIZE;
+  const items = matchingProfiles.slice(offset, offset + PAGE_SIZE);
+  const pageOutOfRange = offset >= total && total > 0;
 
   return (
     <>
@@ -147,53 +205,76 @@ async function PublishedProfiles({ searchParams }: { searchParams: SearchParams 
       </form>
 
       {filterError && (
-        <p role="alert" className="mt-6 max-w-3xl rounded-lg border border-red-200 bg-red-50 p-4 text-red-950">
+        <p
+          role="alert"
+          className="mt-6 max-w-3xl rounded-lg border border-red-200 bg-red-50 p-4 text-red-950"
+        >
           {filterError}
         </p>
       )}
 
       <p role="status" aria-live="polite" className="mt-6 max-w-3xl text-sm text-slate-700">
         {pageOutOfRange
-          ? `No hay perfiles en la página ${page}; hay ${result.total} perfiles en total.`
-          : `${result.total} perfiles públicos aprobados.`}
+          ? `No hay perfiles en la página ${page}; hay ${total} perfiles en total.`
+          : `${total} perfiles públicos.`}
       </p>
 
-      {publishedData.records.length === 0 ? (
-        <p className="mt-4 max-w-3xl rounded-2xl border border-amber-200 bg-amber-50 p-6 leading-7 text-slate-800">
-          Todavía no hay perfiles aprobados disponibles. Los candidatos oficiales siguen
-          pendientes de revisión de derechos, calidad y privacidad; no se muestran datos
-          simulados ni perfiles sin procedencia.
-        </p>
-      ) : pageOutOfRange ? (
+      {pageOutOfRange ? (
         <p className="mt-4 max-w-3xl rounded-2xl border border-slate-200 bg-white p-6 text-slate-700">
           Esa página está fuera del rango disponible.
         </p>
-      ) : result.items.length === 0 ? (
+      ) : items.length === 0 ? (
         <p className="mt-4 max-w-3xl rounded-2xl border border-slate-200 bg-white p-6 text-slate-700">
-          No hay perfiles aprobados que coincidan con esta búsqueda.
+          No hay perfiles que coincidan con esta búsqueda.
         </p>
       ) : (
         <ul className="mt-4 max-w-3xl space-y-4">
-          {result.items.map((record) => (
+          {items.map((profile) => (
             <li
-              key={`${record.source.manifestId}:${record.source.recordId}`}
+              key={profile.id}
               className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
             >
-              <p className="text-sm font-semibold uppercase tracking-wide text-slate-600">
-                Perfil · {record.date}
-              </p>
               <h2 className="mt-2 text-xl font-semibold text-slate-950">
-                {record.title}
+                {profile.name}
               </h2>
-              <Link
-                className="mt-4 inline-block font-semibold text-blue-700 underline underline-offset-4"
-                href={`/consulta/${encodeURIComponent(record.id)}`}
-              >
-                Abrir detalle verificado
-              </Link>
+              <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
+                <div>
+                  <dt className="font-semibold text-slate-950">
+                    Partido o movimiento (según la fuente)
+                  </dt>
+                  <dd className="mt-1 leading-6 text-slate-700">{profile.party}</dd>
+                </div>
+                <div>
+                  <dt className="font-semibold text-slate-950">Circunscripción</dt>
+                  <dd className="mt-1 leading-6 text-slate-700">
+                    {profile.constituency}
+                  </dd>
+                </div>
+              </dl>
             </li>
           ))}
         </ul>
+      )}
+
+      {total > PAGE_SIZE && (
+        <nav aria-label="Paginación de perfiles" className="mt-8 flex gap-6">
+          {page > 1 && (
+            <Link
+              className="font-semibold text-blue-700 underline underline-offset-4"
+              href={buildProfilesHref(query, page - 1)}
+            >
+              Página anterior
+            </Link>
+          )}
+          {offset + PAGE_SIZE < total && (
+            <Link
+              className="font-semibold text-blue-700 underline underline-offset-4"
+              href={buildProfilesHref(query, page + 1)}
+            >
+              Página siguiente
+            </Link>
+          )}
+        </nav>
       )}
     </>
   );

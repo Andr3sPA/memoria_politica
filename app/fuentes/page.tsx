@@ -3,7 +3,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import attendanceSource from "@/data/manifests/48i3-vuny.json";
+import representativesSource from "@/data/manifests/5pt5-nxdp.json";
 import { publishedAttendance } from "@/data/published-attendance.mjs";
+import { publishedProfiles } from "@/data/published-profiles.mjs";
 import { formatAttendanceDate } from "@/app/asistencia/attendance-utils.mjs";
 import { searchSources, sourceCatalog } from "./source-search.mjs";
 
@@ -186,6 +188,62 @@ async function SourceDirectory({
             <Link href="/asistencia" className="underline underline-offset-4">Consultar registros publicados</Link>
             <a href={attendanceSource.source.catalogUrl} className="underline underline-offset-4">Ficha oficial</a>
             <a href={attendanceSource.rights.licenseUrl} className="underline underline-offset-4">Licencia CC BY-SA 4.0</a>
+          </div>
+        </section>
+      )}
+
+      {matchingSourceIds.has("representantes") && (
+        <section
+          aria-labelledby="representantes-title"
+          className="mt-8 max-w-3xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+        >
+          <p className="text-sm font-semibold text-emerald-800">Perfiles publicados</p>
+          <h2
+            id="representantes-title"
+            className="mt-2 text-xl font-bold text-slate-950"
+          >
+            {representativesSource.source.title}
+          </h2>
+          <p className="mt-3 leading-7 text-slate-700">
+            {representativesSource.source.publisher} publica el conjunto oficial
+            2026–2027 en Datos.gov.co. La adaptación conserva {publishedProfiles.records.length}{" "}
+            perfiles con nombre, partido o movimiento y circunscripción. De{" "}
+            {publishedProfiles.sourceRowCount} filas se retiraron{" "}
+            {publishedProfiles.duplicateRowsRemoved} duplicados exactos. No se
+            consultaron ni conservaron datos de contacto; tampoco se incorporó la
+            comisión porque el catálogo etiqueta su campo técnico como oficina.
+          </p>
+          <p className="mt-3 leading-7 text-slate-700">
+            Un valor publicado de partido o movimiento contiene una referencia legal;
+            se muestra literalmente, sin reinterpretación. Consulta realizada el{" "}
+            <time dateTime={publishedProfiles.checkedAt.slice(0, 10)}>
+              {publishedProfiles.checkedAt.slice(0, 10)}
+            </time>
+            ; el catálogo reporta actualización de datos el{" "}
+            <time dateTime={publishedProfiles.sourceUpdatedAt}>
+              {publishedProfiles.sourceUpdatedAt}
+            </time>
+            . La licencia declarada es CC BY-SA 4.0 y la adaptación debe compartirse
+            bajo CC BY-SA 4.0 o una licencia compatible.
+          </p>
+          <div className="mt-4 flex flex-wrap gap-x-5 gap-y-3 text-sm font-semibold text-blue-700">
+            <Link href="/perfiles" className="underline underline-offset-4">
+              Consultar los perfiles
+            </Link>
+            <a
+              href={representativesSource.source.catalogUrl}
+              className="underline underline-offset-4"
+            >
+              Ficha oficial
+            </a>
+            <a
+              href={representativesSource.rights.licenseUrl}
+              className="underline underline-offset-4"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Licencia CC BY-SA 4.0
+            </a>
           </div>
         </section>
       )}

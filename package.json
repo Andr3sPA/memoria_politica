@@ -20,6 +20,7 @@
     "data:check-source-schema": "node scripts/check-source-schema.mjs",
     "data:normalize-attendance": "node scripts/normalize-plenary-attendance.mjs",
     "data:import-attendance": "node scripts/import-plenary-attendance.mjs",
+    "data:import-profiles": "node scripts/import-representative-profiles.mjs",
     "record:validate": "node scripts/political-record.mjs",
     "records:validate": "node scripts/political-record-batch.mjs",
     "test:production": "node tests/production-smoke.mjs"

@@ -106,6 +106,29 @@ export default function MethodologyPage() {
         </section>
       </div>
 
+      <section aria-labelledby="profile-method-title" className="mt-10 max-w-3xl rounded-xl border border-slate-200 bg-slate-50 p-5">
+        <h2 id="profile-method-title" className="text-xl font-semibold text-slate-950">
+          Cómo leer los perfiles de representantes
+        </h2>
+        <p className="mt-3 leading-7 text-slate-700">
+          El directorio conserva únicamente nombres, partido o movimiento y
+          circunscripción del conjunto oficial de la Cámara para 2026–2027. Se
+          eliminaron copias exactamente iguales; no se consultaron ni publicaron
+          valores de contacto. La comisión quedó excluida porque su etiqueta no
+          permite confirmar el campo sin riesgo de incluir datos de oficina.
+        </p>
+        <p className="mt-3 leading-7 text-slate-700">
+          Un valor publicado del campo de partido o movimiento contiene una referencia
+          legal y se muestra tal como aparece en la fuente, sin interpretación. Estaba
+          repetido en las filas de origen que se deduplicaron. La ficha de perfiles
+          explica la atribución, licencia, fecha de consulta y adaptación.
+        </p>
+        <div className="mt-4 flex flex-wrap gap-x-5 gap-y-3 font-semibold text-blue-700">
+          <Link className="underline underline-offset-4" href="/perfiles">Consultar perfiles</Link>
+          <Link className="underline underline-offset-4" href="/fuentes">Consultar las fuentes documentadas</Link>
+        </div>
+      </section>
+
       <section aria-labelledby="attendance-method-title" className="mt-10 max-w-3xl rounded-xl border border-slate-200 bg-slate-50 p-5">
         <h2 id="attendance-method-title" className="text-xl font-semibold text-slate-950">
           Cómo leer los registros de asistencia

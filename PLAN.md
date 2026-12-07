@@ -2,7 +2,7 @@
 
 ## Objetivo
 
-Crear una plataforma pública de memoria política colombiana, neutral y verificable, que permita consultar hechos políticos con su fuente, fecha y contexto. No se implementarán perfiles de visitantes, comentarios, autenticación ni contenido aportado por usuarios.
+Crear una plataforma pública de memoria política colombiana, neutral y verificable, que permita consultar hechos políticos con su fuente, fecha y contexto. No se implementarán perfiles de usuario/visitantes, comentarios, autenticación ni contenido aportado por usuarios.
 
 ## Alcance inicial
 
@@ -15,7 +15,7 @@ Crear una plataforma pública de memoria política colombiana, neutral y verific
 
 - Datos políticos cargados manualmente sin fuente verificable.
 - Integraciones de pago sin autorización explícita.
-- Comentarios, cuentas, sesiones, moderación o perfiles públicos.
+- Comentarios, cuentas, sesiones, moderación o perfiles públicos de usuarios.
 - Scraping sin autorización, términos claros o estrategia de actualización.
 
 ## Arquitectura inicial
@@ -73,7 +73,7 @@ Las fuentes, licencias individuales de conjuntos, enlaces, fechas de consulta y 
 
 - Candidato identificado: conjunto oficial de puestos de votación territoriales 2023 de Registraduría en Datos.gov.co (`mv2e-prx5`), con licencia CC BY-SA 4.0 declarada.
 - Candidato identificado para perfiles: “DIRECTORIO DE SENADORES DE LA REPUBLICA” (`sjwx-dr6n`), atribuido al Senado y con licencia CC BY-SA 4.0 declarada. Sigue bloqueado: contiene datos personales e información de contacto que requieren revisión de privacidad, y su actualización de datos debe confirmarse antes de importar perfiles.
-- Candidato adicional para perfiles: [“REPRESENTANTES PERIODO 2026 - 2027” (`5pt5-nxdp`)](https://www.datos.gov.co/d/5pt5-nxdp), publicado por la Cámara de Representantes y con licencia CC BY-SA 4.0 declarada. Los metadatos oficiales revisados el 2026-12-07 reportan actualización el 2026-11-11 y frecuencia anual; describen partido/movimiento, comisión, circunscripción, oficina, teléfono y correo electrónico. Algunos pares `displayName`/`fieldName` parecen no corresponder (por ejemplo, `CORREO` → `circunscripcion` y `OFICINA` → `comision_const`); podrían ser etiquetas renombradas o alias, por lo que es una alerta que debe verificarse contra el esquema real, no evidencia concluyente de corrupción. El candidato queda bloqueado y no aprobado para perfiles, publicación ni ingestión hasta verificar el esquema y definir revisión de privacidad y minimización de los datos de contacto. No se consultaron filas.
+- Perfiles integrados desde [“REPRESENTANTES PERIODO 2026 - 2027” (`5pt5-nxdp`)](https://www.datos.gov.co/d/5pt5-nxdp), publicado por la Cámara con licencia CC BY-SA 4.0 declarada. Se confirmó con una consulta restringida que los campos de nombres, partido/movimiento y circunscripción son texto y corresponden a sus valores; se retiraron 181 copias exactas de 362 filas, dejando 181 perfiles. Un valor de afiliación incluye una referencia legal y se muestra literalmente, sin reinterpretación. No se solicitaron valores de contacto; comisión y contacto quedan excluidos por la etiqueta ambigua del campo. `/perfiles` publica los datos estáticos con atribución y adaptación visibles.
 - Primera integración real aprobada para actividad legislativa: asistencia de Representantes a sesiones plenarias (`48i3-vuny`), atribuido a la Cámara y con licencia CC BY-SA 4.0 declarada. El importador minimiza a nombre público, partido, departamento, fecha y estado general; excluye textos médicos/resoluciones y omite filas incompletas. Se importaron 1.440 registros estáticos sin Neon ni llamadas por visita.
 - Validar calidad de coordenadas, esquema completo y privacidad antes de importar; la auditoría agregada del 2026-12-02 volvió a encontrar ocho filas con coordenadas fuera de rango.
 - Incorporar un pipeline pequeño y reproducible.
@@ -96,7 +96,7 @@ Las fuentes, licencias individuales de conjuntos, enlaces, fechas de consulta y 
 - Publicar la ruta `/consulta` con búsqueda por texto, tipo y fechas, paginación acotada y un estado vacío hasta que haya registros autorizados con procedencia visible. El filtro por tipo solo ofrece valores derivados del registro publicado aprobado. (Implementado; el registro de publicaciones sigue vacío.)
 - Añadir una vista individual `/consulta/[id]` que encuentre el registro exclusivamente en publicaciones aprobadas y use 404 cuando no exista. Mostrar fuente, fecha, identificador de origen y enlace al registro original sin datos simulados ni llamadas externas.
 - Resumir los filtros activos de `/consulta` en texto accesible y ofrecer un enlace único para limpiar consulta, tipo, fechas y página.
-- Implementar `/perfiles` como directorio público vacío de perfiles aprobados, con búsqueda local, estado vacío y enlaces a consulta/fuentes; no crear datos simulados ni consumir APIs por visita.
+- Implementar `/perfiles` como directorio estático de perfiles oficiales minimizados, con búsqueda local, atribución/licencia visibles y sin APIs por visita.
 - Permitir filtrar `/asistencia` por fecha y abrir el detalle de una asistencia por representante y fecha usando exclusivamente los registros minimizados publicados.
 - Ofrecer una vista estática de conteos de asistencia por fecha de sesión y estado, enlazada al listado filtrado.
 - Mostrar siempre fuente y fecha.
