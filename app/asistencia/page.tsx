@@ -98,6 +98,7 @@ async function AttendanceDirectory({
   const { query, status, date, from, to, department, party, sort, pageValue, requestedPage, validDate, filterError, records } =
     searchAttendance(await searchParams);
   const pageCount = Math.max(1, Math.ceil(records.length / PAGE_SIZE));
+  const pageOutOfRange = requestedPage > pageCount;
   const page = Math.min(requestedPage, pageCount);
   const start = (page - 1) * PAGE_SIZE;
   const visibleRecords = records.slice(start, start + PAGE_SIZE);
@@ -309,7 +310,9 @@ async function AttendanceDirectory({
             </section>
           )}
           <p role="status" aria-live="polite" className="mt-6 max-w-3xl text-sm text-slate-700">
-            {records.length > 0
+            {pageOutOfRange
+              ? `No hay registros en la página ${requestedPage}; hay ${records.length} registros en total.`
+              : records.length > 0
               ? `Mostrando ${start + 1}–${start + visibleRecords.length} de ${records.length} registros.`
               : "0 registros de asistencia."}
           </p>
@@ -352,7 +355,11 @@ async function AttendanceDirectory({
               </dl>
             </section>
           )}
-          {records.length === 0 ? (
+          {pageOutOfRange ? (
+            <p className="mt-4 max-w-3xl rounded-2xl border border-slate-200 bg-white p-6 text-slate-700">
+              La página solicitada está fuera del rango disponible.
+            </p>
+          ) : records.length === 0 ? (
             <p className="mt-4 max-w-3xl rounded-2xl border border-slate-200 bg-white p-6 text-slate-700">
               No hay registros que coincidan con estos filtros.
             </p>
@@ -385,28 +392,36 @@ async function AttendanceDirectory({
               ))}
             </ul>
           )}
-          {pageCount > 1 && (
+          {(pageCount > 1 || pageOutOfRange) && (
             <nav aria-label="Paginación de asistencia" className="mt-6 flex flex-wrap items-center gap-4 text-sm">
-              {page > 2 && (
-                <Link prefetch={false} className="font-semibold text-blue-700 underline underline-offset-4" href={resultsHref(1)}>
-                  Primera
-                </Link>
-              )}
-              {page > 1 && (
-                <Link prefetch={false} className="font-semibold text-blue-700 underline underline-offset-4" href={resultsHref(page - 1)}>
-                  Anterior
-                </Link>
-              )}
-              <span>Página {page} de {pageCount}</span>
-              {page < pageCount && (
-                <Link prefetch={false} className="font-semibold text-blue-700 underline underline-offset-4" href={resultsHref(page + 1)}>
-                  Siguiente
-                </Link>
-              )}
-              {page < pageCount - 1 && (
+              {pageOutOfRange ? (
                 <Link prefetch={false} className="font-semibold text-blue-700 underline underline-offset-4" href={resultsHref(pageCount)}>
-                  Última
+                  {records.length > 0 ? "Última página disponible" : "Volver a la primera página"}
                 </Link>
+              ) : (
+                <>
+                  {page > 2 && (
+                    <Link prefetch={false} className="font-semibold text-blue-700 underline underline-offset-4" href={resultsHref(1)}>
+                      Primera
+                    </Link>
+                  )}
+                  {page > 1 && (
+                    <Link prefetch={false} className="font-semibold text-blue-700 underline underline-offset-4" href={resultsHref(page - 1)}>
+                      Anterior
+                    </Link>
+                  )}
+                  <span>Página {page} de {pageCount}</span>
+                  {page < pageCount && (
+                    <Link prefetch={false} className="font-semibold text-blue-700 underline underline-offset-4" href={resultsHref(page + 1)}>
+                      Siguiente
+                    </Link>
+                  )}
+                  {page < pageCount - 1 && (
+                    <Link prefetch={false} className="font-semibold text-blue-700 underline underline-offset-4" href={resultsHref(pageCount)}>
+                      Última
+                    </Link>
+                  )}
+                </>
               )}
             </nav>
           )}
