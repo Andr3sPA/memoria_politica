@@ -53,6 +53,14 @@ try {
   assert.match(invalidAttendanceSearchHtml, /La búsqueda admite hasta 120 caracteres/);
   assert.doesNotMatch(invalidAttendanceSearchHtml, /Abrir detalle/);
 
+  const noMatchAttendancePage = await request(
+    "/asistencia?q=zzzzzzzzzzzzzzzzzzzzzzzzzzzz&page=2",
+  );
+  assert.equal(noMatchAttendancePage.status, 200);
+  const noMatchAttendancePageHtml = await noMatchAttendancePage.text();
+  assert.match(noMatchAttendancePageHtml, /No hay registros que coincidan con estos filtros\./);
+  assert.doesNotMatch(noMatchAttendancePageHtml, /No hay registros en la página 2/);
+
   const profiles = await request("/perfiles");
   assert.equal(profiles.status, 200);
   const profilesHtml = await profiles.text();

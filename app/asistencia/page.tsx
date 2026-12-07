@@ -98,7 +98,7 @@ async function AttendanceDirectory({
   const { query, status, date, from, to, department, party, sort, pageValue, requestedPage, validDate, filterError, records } =
     searchAttendance(await searchParams);
   const pageCount = Math.max(1, Math.ceil(records.length / PAGE_SIZE));
-  const pageOutOfRange = requestedPage > pageCount;
+  const pageOutOfRange = records.length > 0 && requestedPage > pageCount;
   const page = Math.min(requestedPage, pageCount);
   const start = (page - 1) * PAGE_SIZE;
   const visibleRecords = records.slice(start, start + PAGE_SIZE);
