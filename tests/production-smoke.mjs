@@ -4,6 +4,7 @@ import { setTimeout as delay } from "node:timers/promises";
 import { slugifyRepresentative } from "../app/asistencia/attendance-utils.mjs";
 import { formatAttendanceCsv } from "../app/asistencia/attendance-csv.mjs";
 import { publishedAttendance } from "../data/published-attendance.mjs";
+import { publishedProfiles } from "../data/published-profiles.mjs";
 
 const server = spawn(
   process.execPath,
@@ -62,6 +63,14 @@ try {
   const singleProfileMatch = await request(`/perfiles?${profileSearch}`);
   assert.equal(singleProfileMatch.status, 200);
   assert.match(await singleProfileMatch.text(), /1 perfil público\./);
+
+  const sampleProfile = publishedProfiles.records[0];
+  const reorderedKeywords = new URLSearchParams({
+    q: `${sampleProfile.party.split(/\s+/)[0]} ${sampleProfile.name.split(/\s+/).slice(-1)[0]}`,
+  });
+  const keywordProfileMatch = await request(`/perfiles?${reorderedKeywords}`);
+  assert.equal(keywordProfileMatch.status, 200);
+  assert.ok((await keywordProfileMatch.text()).includes(sampleProfile.name));
 
   for (const invalidPath of ["/perfiles?q=uno&q=dos", "/perfiles?page=1&page=2"]) {
     const invalidProfiles = await request(invalidPath);
