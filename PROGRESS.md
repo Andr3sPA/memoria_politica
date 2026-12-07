@@ -2,9 +2,11 @@
 
 ## Estado actual
 
-La web lee 1.440 registros minimizados de asistencia desde el repositorio. Neon es opcional para la API de asistencia y Gemini se usa solo desde la herramienta editorial local. Divipole y el directorio de senadores siguen bloqueados por revisión.
+La web publica 1.440 registros minimizados de asistencia y 181 perfiles de representantes desde archivos estáticos del repositorio. La consulta política general sigue vacía; Neon es opcional para la API de asistencia y Gemini se usa solo desde la herramienta editorial local. Divipole y el directorio de senadores siguen bloqueados por revisión.
 
 ## Completado
+
+- Se verificó e integró el conjunto `5pt5-nxdp` mediante una consulta explícita de solo tres campos: nombres, partido/movimiento y circunscripción. La respuesta tuvo 362 filas de texto sin valores vacíos; las 181 filas adicionales eran copias exactas y se deduplicaron reproduciblemente. Un valor de afiliación con referencia legal se conserva literalmente y se explica en `/perfiles`. No se solicitaron ni guardaron datos de contacto; comisión quedó excluida por el mapeo ambiguo con oficina. La publicación estática incluye atribución y CC BY-SA 4.0. Pasaron `npm test` (105/105), lint, typecheck, build, `npm run test:production`, `git diff --check` y la validación del manifiesto.
 
 - El importador rechaza y cancela respuestas que declaran un tamaño mayor de 32 MiB antes de leer el cuerpo; conserva el límite de lectura por flujo cuando falta o no es confiable el encabezado. Pasaron 99 pruebas, lint, TypeScript, build y `git diff --check`.
 
@@ -167,8 +169,8 @@ La web lee 1.440 registros minimizados de asistencia desde el repositorio. Neon 
 - Aclarar permisos de reutilización del archivo electoral concreto de Registraduría o seleccionar otro conjunto con licencia verificada.
 - Verificar la conexión real a Neon PostgreSQL mediante `DATABASE_URL` si se habilita la API opcional.
 - Implementar pipeline de procedencia.
-- Integrar un almacenamiento de datos aprobado y un proceso de ingestión reproducible; la consulta permanece vacía hasta entonces.
-- No publicar registros ni habilitar consultas con datos hasta completar la revisión de fuente, derechos, calidad y privacidad e importar registros autorizados.
+- Mantener la consulta política general vacía hasta aprobar e integrar registros que cumplan su modelo de datos; `/perfiles` y `/asistencia` usan publicaciones estáticas independientes.
+- No publicar datos de otros conjuntos hasta completar la revisión de fuente, derechos, calidad y privacidad e importar registros autorizados.
 - Revisar por registro si las direcciones/coordenadas corresponden a espacios públicos o privados y documentar el fundamento para publicar campos y filas.
 - Acordar y documentar un tratamiento reproducible y autorizado para las coordenadas inválidas; el conteo agregado no identifica registros ni permite inferir correcciones.
 - Confirmar esquema y versión del snapshot obtenido por método autorizado, conservar trazabilidad y cumplir atribución y share-alike para adaptaciones antes de importar o mapear `mv2e-prx5`.

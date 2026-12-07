@@ -7,6 +7,15 @@ export const sourceCatalog = [
     ].join(" "),
   },
   {
+    id: "representantes",
+    searchableText: [
+      "5pt5-nxdp Cámara de Representantes REPRESENTANTES PERIODO 2026 2027",
+      "Datos.gov.co perfiles públicos nombres partido movimiento circunscripción",
+      "datos estáticos minimizados duplicados exactos eliminados, campos de contacto excluidos",
+      "licencia declarada Creative Commons Atribución CompartirIgual CC BY-SA 4.0",
+    ].join(" "),
+  },
+  {
     id: "senadores",
     searchableText: [
       "Directorio de Senadores de la República",

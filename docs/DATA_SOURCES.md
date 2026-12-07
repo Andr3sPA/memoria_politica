@@ -12,7 +12,7 @@ Este documento registra únicamente fuentes identificadas. No certifica disponib
 - Uso posible: reutilización libre con cita de fuente y fecha de actualización cuando aparezca en el dato original.
 - Limitación: las condiciones específicas pueden variar por conjunto; revisar metadatos y la entidad publicadora.
 - Tecnología observada: el portal indica que está powered by Socrata. La disponibilidad de API y su uso anónimo dependen del conjunto y endpoint que se seleccione.
-- Estado: investigado; un candidato oficial se describe abajo. No hay ingestión ni filas importadas; la única consulta remota del proyecto es una auditoría local opcional que devuelve un conteo agregado.
+- Estado: investigado; hay perfiles y registros de asistencia minimizados en archivos estáticos del repositorio. Las rutas públicas no consultan esta API al recibir visitas. Otros candidatos permanecen pendientes de revisión.
 
 #### Candidato: Divipole Elecciones Territoritoriales 2023 con georreferenciación
 
@@ -63,17 +63,19 @@ Este documento registra únicamente fuentes identificadas. No certifica disponib
 - API: el endpoint JSON fue identificado como `https://www.datos.gov.co/resource/sjwx-dr6n.json`. No se consultaron ni importaron filas en esta revisión; no se debe publicar el conjunto hasta completar calidad, privacidad y aprobación de ingestión.
 - Manifiesto: `data/manifests/sjwx-dr6n.json` registra derechos declarados, calidad bloqueada, privacidad bloqueada e ingestión bloqueada. El validador no convierte esta fuente en aprobada.
 
-#### Candidato adicional: Representantes a la Cámara, periodo 2026–2027
+#### Perfiles publicados: Representantes a la Cámara, periodo 2026–2027
 
 - Ficha: https://www.datos.gov.co/d/5pt5-nxdp
 - Identificador Socrata: `5pt5-nxdp`.
 - Publicador y atribución declarados: Cámara de Representantes, Bogotá D.C.; el catálogo marca la procedencia como oficial y enlaza https://www.camara.gov.co/representantes/.
 - Licencia declarada en los metadatos revisados el 2026-12-07: CC BY-SA 4.0 (`CC_40_BY_SA`). La reutilización exige atribución, enlace a la licencia, indicar cambios y compartir adaptaciones bajo una licencia compatible. La licencia declarada no aprueba privacidad ni calidad.
-- Formato y contenido: tabla tabular de Datos.gov.co/Socrata. La descripción oficial indica partido o movimiento, comisión, circunscripción, oficina, teléfono y correo electrónico. No se consultó el endpoint de registros ni se exportaron filas.
-- Vigencia observada: el título identifica el periodo 2026–2027; la ficha indica datos y metadatos actualizados el 2026-11-11, con actualización anual declarada. No confirma vigencia más allá de lo que declara el catálogo.
-- Calidad del esquema: en los metadatos, algunos `displayName` no parecen corresponder a su `fieldName`: `NOMBRES` → `_`, `CIRCUNSCRIPCIÓN` → `apelidos_y_nombre`, `PARTIDO O MOVIMIENTO` → `partido_o_movimiento`, `CORREO` → `circunscripcion`, `OFICINA` → `comision_const` y `EXTENSIÓN` → `comision_legal`. Esto podría reflejar etiquetas renombradas o alias; es una alerta por verificar contra el esquema real, no prueba de corrupción.
-- Límites y revisión pendiente: teléfono, correo, extensión y oficina son datos de contacto cuya necesidad y privacidad deben revisarse campo por campo; confirmar también exactitud, vigencia y esquema real, y definir minimización antes de cualquier reutilización.
-- Estado: candidato oficial para evaluación; no aprobado para perfiles, publicación ni ingestión. Esta revisión se limitó a la ficha y sus metadatos oficiales; no se consultaron registros, no se descargó un archivo y no se importó información.
+- Vigencia observada: el título identifica el periodo 2026–2027; la ficha reporta actualización el 2026-11-11 y frecuencia anual. No confirma vigencia más allá de lo que declara el catálogo.
+- Esquema y minimización: se consultaron exclusivamente `NOMBRES` (`_`), `PARTIDO O MOVIMIENTO` (`partido_o_movimiento`) y `CIRCUNSCRIPCIÓN` (`apelidos_y_nombre`). El endpoint devolvió los tres campos como texto; 362 filas no tenían vacíos ni tipos inesperados. Los valores muestreados de `apelidos_y_nombre` eran circunscripciones, lo que confirmó la etiqueta pese al identificador técnico engañoso.
+- Calidad: las 362 filas eran 181 perfiles distintos repetidos exactamente dos veces; se eliminó una copia de cada perfil mediante deduplicación reproducible del trío nombre/partido/circunscripción. No hubo nombres con afiliación o circunscripción conflictivas. Un valor distinto de partido/movimiento contiene una referencia legal en las dos filas duplicadas; se conserva literalmente y no se reinterpreta como otra afiliación.
+- Privacidad: la consulta al endpoint pidió solo los tres campos revisados. No se solicitaron ni descargaron valores de contacto. Oficina, teléfono, correo y extensión no se conservan. La comisión tampoco se incorporó: su campo técnico aparece con la etiqueta de oficina, así que no se consideró seguro consultarlo.
+- Atribución y adaptación: `/perfiles` identifica la Cámara y la ficha, enlaza CC BY-SA 4.0 y declara la adaptación y la eliminación de duplicados exactos. La adaptación se comparte bajo CC BY-SA 4.0 o una licencia compatible.
+- Reproducción: `npm run data:import-profiles` vuelve a comprobar publicador, licencia declarada, acceso público y los tres pares campo/etiqueta/tipo antes de solicitar solo las columnas permitidas. Rechaza respuestas con campos extra, filas incompletas, valores conflictivos o más de 1.000 filas; no lee `.env`, no usa Neon y no hace solicitudes desde las páginas públicas.
+- Estado: perfiles minimizados aprobados e importados estáticamente el 2026-12-07. La publicación conserva 181 perfiles y registra el tamaño del lote y cuántos duplicados exactos se retiraron. La aprobación no se extiende a la comisión ni a columnas de contacto.
 
 #### Candidato adicional: asistencia de Representantes a sesiones plenarias
 

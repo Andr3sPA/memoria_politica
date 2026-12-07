@@ -36,6 +36,15 @@ try {
   assert.equal(home.status, 200);
   assert.match(await home.text(), /Memoria política con fuentes verificables/);
 
+  const profiles = await request("/perfiles");
+  assert.equal(profiles.status, 200);
+  const profilesHtml = await profiles.text();
+  assert.match(profilesHtml, /181 perfiles públicos/);
+  assert.match(profilesHtml, /Aída Marina Quilcué Vivas/);
+  assert.match(profilesHtml, /5pt5-nxdp/);
+  assert.match(profilesHtml, /2026-11-11/);
+  assert.match(profilesHtml, /CC BY-SA 4\.0/);
+
   const robots = await request("/robots.txt");
   assert.equal(robots.status, 200);
   const robotsText = await robots.text();

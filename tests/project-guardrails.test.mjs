@@ -187,15 +187,19 @@ test("record search exposes an active-filter summary and reset link", async () =
   assert.match(page, /Limpiar todos los filtros/);
 });
 
-test("the public profiles directory is honest and approval-only", async () => {
+test("the public profiles directory exposes its approved minimized static source", async () => {
   const page = await readFile("app/perfiles/page.tsx", "utf8");
   const layout = await readFile("app/layout.tsx", "utf8");
+  const publication = await readFile("data/published-profiles.mjs", "utf8");
 
   assert.match(page, /Perfiles públicos/);
-  assert.match(page, /0 perfiles públicos aprobados|result\.total/);
-  assert.match(page, /Todavía no hay perfiles aprobados disponibles/);
-  assert.match(page, /no se muestran datos\s+simulados/);
-  assert.match(page, /publishedData\.records/);
+  assert.match(page, /publishedProfiles\.records/);
+  assert.match(page, /Fuente, licencia y adaptación/);
+  assert.match(page, /5pt5-nxdp/);
+  assert.match(page, /duplicados exactos/);
+  assert.match(page, /no se\s+consultaron ni publicaron campos de contacto/i);
+  assert.doesNotMatch(page, /fetch\(/);
+  assert.match(publication, /"sourceId": "5pt5-nxdp"/);
   assert.match(layout, /href="\/perfiles"/);
 });
 

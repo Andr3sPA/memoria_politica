@@ -58,6 +58,13 @@ export default function StatusPage() {
               </Link>{" "}
               con búsqueda, filtros y detalle por representante y fecha.
             </li>
+            <li>
+              <Link href="/perfiles" className="font-semibold text-blue-700 underline underline-offset-4">
+                Perfiles minimizados
+              </Link>{" "}
+              de Representantes a la Cámara con atribución, licencia y límites de la
+              adaptación visibles.
+            </li>
             <li>Navegación accesible y página 404 personalizada.</li>
           </ul>
         </section>
@@ -74,8 +81,9 @@ export default function StatusPage() {
           </h2>
           <p className="mt-3 leading-7 text-slate-700">
             Los puestos de votación y el directorio de senadores siguen en revisión.
-            La consulta general y el directorio de perfiles solo incorporarán
-            registros con derechos, calidad y privacidad aprobados.
+            La consulta general permanece pendiente de aprobación de registros. El
+            directorio de perfiles ya publica una adaptación estática minimizada de
+            representantes a la Cámara, con fuente, licencia y límites visibles.
           </p>
         </section>
       </div>

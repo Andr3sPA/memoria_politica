@@ -1,0 +1,42 @@
+{
+  "id": "5pt5-nxdp",
+  "source": {
+    "title": "REPRESENTANTES PERIODO 2026 - 2027",
+    "publisher": "Cámara de Representantes",
+    "catalogUrl": "https://www.datos.gov.co/d/5pt5-nxdp",
+    "apiUrl": "https://www.datos.gov.co/resource/5pt5-nxdp.json"
+  },
+  "rights": {
+    "licenseId": "CC_BY_SA_4_0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "status": "verified"
+  },
+  "verification": {
+    "checkedAt": "2026-12-07",
+    "qualityStatus": "approved",
+    "issues": [
+      "Se eliminaron solo duplicados exactos de los tres campos publicados: 362 filas de origen se redujeron a 181 perfiles.",
+      "Un valor del campo de partido/movimiento contiene una referencia legal en dos filas de origen duplicadas; se conserva literalmente y no se interpreta.",
+      "La comisión no se importó: su campo técnico está etiquetado como oficina en el catálogo y no se consultó."
+    ]
+  },
+  "privacy": {
+    "status": "approved"
+  },
+  "ingestion": {
+    "imported": true,
+    "status": "completed"
+  },
+  "sourceFields": {
+    "allowed": [
+      "_",
+      "apelidos_y_nombre",
+      "partido_o_movimiento"
+    ],
+    "required": [
+      "_",
+      "apelidos_y_nombre",
+      "partido_o_movimiento"
+    ]
+  }
+}
