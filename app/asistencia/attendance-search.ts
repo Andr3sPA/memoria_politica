@@ -62,7 +62,8 @@ const newestAttendance = [...searchableAttendance].sort((a, b) =>
 );
 
 export function searchAttendance(params: AttendanceSearchParams) {
-  const query = getSingleValue(params.q).trim().slice(0, 120);
+  const rawQuery = getSingleValue(params.q).trim();
+  const query = rawQuery.slice(0, 120);
   const status = getSingleValue(params.status);
   const date = getSingleValue(params.date).trim();
   const from = getSingleValue(params.from).trim();
@@ -81,6 +82,8 @@ export function searchAttendance(params: AttendanceSearchParams) {
   let filterError: string | undefined;
   if (repeatedParameter) {
     filterError = "Usa un solo valor para cada filtro.";
+  } else if (rawQuery.length > 120) {
+    filterError = "La búsqueda admite hasta 120 caracteres.";
   } else if (status && !validStatuses.includes(status)) {
     filterError = "El estado seleccionado no está disponible.";
   } else if (department && !departments.has(department)) {
