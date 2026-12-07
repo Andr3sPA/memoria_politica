@@ -51,6 +51,13 @@ try {
   assert.match(profilesHtml, /2026-11-11/);
   assert.match(profilesHtml, /CC BY-SA 4\.0/);
 
+  const profileSearch = new URLSearchParams({ q: "Aída Marina Quilcué Vivas" });
+  const outOfRangeProfiles = await request(`/perfiles?${profileSearch}&page=2`);
+  assert.equal(outOfRangeProfiles.status, 200);
+  const outOfRangeProfilesHtml = await outOfRangeProfiles.text();
+  assert.match(outOfRangeProfilesHtml, /Última página disponible/);
+  assert.ok(outOfRangeProfilesHtml.includes(`href="/perfiles?${profileSearch}"`));
+
   const query = await request("/consulta");
   assert.equal(query.status, 200);
   const queryHtml = await query.text();

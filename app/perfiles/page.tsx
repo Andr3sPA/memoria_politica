@@ -166,6 +166,7 @@ async function PublishedProfiles({ searchParams }: { searchParams: SearchParams 
   const offset = (page - 1) * PAGE_SIZE;
   const items = matchingProfiles.slice(offset, offset + PAGE_SIZE);
   const pageOutOfRange = offset >= total && total > 0;
+  const lastAvailablePage = Math.max(1, Math.min(Math.ceil(total / PAGE_SIZE), MAX_PAGE));
 
   return (
     <>
@@ -256,17 +257,23 @@ async function PublishedProfiles({ searchParams }: { searchParams: SearchParams 
         </ul>
       )}
 
-      {total > PAGE_SIZE && (
-        <nav aria-label="Paginación de perfiles" className="mt-8 flex gap-6">
+      {(total > PAGE_SIZE || pageOutOfRange) && (
+        <nav
+          aria-label="Paginación de perfiles"
+          className="mt-8 flex flex-wrap gap-6"
+        >
           {page > 1 && (
             <Link
               className="font-semibold text-blue-700 underline underline-offset-4"
-              href={buildProfilesHref(query, page - 1)}
+              href={buildProfilesHref(
+                query,
+                pageOutOfRange ? lastAvailablePage : page - 1,
+              )}
             >
-              Página anterior
+              {pageOutOfRange ? "Última página disponible" : "Página anterior"}
             </Link>
           )}
-          {offset + PAGE_SIZE < total && (
+          {!pageOutOfRange && offset + PAGE_SIZE < total && (
             <Link
               className="font-semibold text-blue-700 underline underline-offset-4"
               href={buildProfilesHref(query, page + 1)}
