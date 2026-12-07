@@ -156,12 +156,13 @@ async function PublishedProfiles({ searchParams }: { searchParams: SearchParams 
         ? `La página debe ser un entero entre 1 y ${MAX_PAGE}.`
         : undefined;
 
-  const normalizedQuery = normalizeSearchText(query);
-  const matchingProfiles = publishedProfiles.records.filter((profile) =>
-    normalizeSearchText(
+  const searchTerms = normalizeSearchText(query).split(/\s+/).filter(Boolean);
+  const matchingProfiles = publishedProfiles.records.filter((profile) => {
+    const searchableProfile = normalizeSearchText(
       `${profile.name} ${profile.party} ${profile.constituency}`,
-    ).includes(normalizedQuery),
-  );
+    );
+    return searchTerms.every((term) => searchableProfile.includes(term));
+  });
   const total = matchingProfiles.length;
   const offset = (page - 1) * PAGE_SIZE;
   const items = matchingProfiles.slice(offset, offset + PAGE_SIZE);
