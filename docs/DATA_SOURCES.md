@@ -63,6 +63,17 @@ Este documento registra únicamente fuentes identificadas. No certifica disponib
 - API: el endpoint JSON fue identificado como `https://www.datos.gov.co/resource/sjwx-dr6n.json`. No se consultaron ni importaron filas en esta revisión; no se debe publicar el conjunto hasta completar calidad, privacidad y aprobación de ingestión.
 - Manifiesto: `data/manifests/sjwx-dr6n.json` registra derechos declarados, calidad bloqueada, privacidad bloqueada e ingestión bloqueada. El validador no convierte esta fuente en aprobada.
 
+#### Candidato adicional: Representantes a la Cámara, periodo 2026–2027
+
+- Ficha: https://www.datos.gov.co/d/5pt5-nxdp
+- Identificador Socrata: `5pt5-nxdp`.
+- Publicador y atribución declarados: Cámara de Representantes, Bogotá D.C.; el catálogo marca la procedencia como oficial y enlaza https://www.camara.gov.co/representantes/.
+- Licencia declarada en los metadatos revisados el 2026-12-07: CC BY-SA 4.0 (`CC_40_BY_SA`). La reutilización exige atribución, enlace a la licencia, indicar cambios y compartir adaptaciones bajo una licencia compatible. La licencia declarada no aprueba privacidad ni calidad.
+- Formato y contenido: tabla tabular de Datos.gov.co/Socrata. Los metadatos describen columnas de texto sobre nombres, circunscripción, partido o movimiento, correo y oficina; no se consultó el endpoint de registros ni se exportaron filas.
+- Vigencia observada: el título identifica el periodo 2026–2027; la ficha indica datos y metadatos actualizados el 2026-11-11, con actualización anual declarada. No confirma vigencia más allá de lo que declara el catálogo.
+- Límites y revisión pendiente: la ficha describe contactos (correo y extensión) y oficinas; revisar necesidad, privacidad, exactitud y vigencia de cada campo antes de reutilizarlo. Confirmar el esquema y cualquier cambio antes de una futura integración.
+- Estado: candidato oficial para evaluación; no aprobado para perfiles, publicación ni ingestión. Esta revisión se limitó a la ficha y sus metadatos oficiales; no se consultaron registros, no se descargó un archivo y no se importó información.
+
 #### Candidato adicional: asistencia de Representantes a sesiones plenarias
 
 - Ficha: https://www.datos.gov.co/d/48i3-vuny
