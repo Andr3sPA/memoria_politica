@@ -6,6 +6,8 @@ La web publica 1.440 registros minimizados de asistencia y 181 perfiles de repre
 
 ## Completado
 
+- `/perfiles` ahora oculta resultados y ofrece limpiar filtros cuando los parámetros son inválidos o repetidos, igual que las demás consultas públicas. La prueba HTTP de producción cubre búsquedas y páginas repetidas. Pasaron 106 pruebas, lint, typecheck, build, `npm run test:production` y `git diff --check`.
+
 - Se verificó e integró el conjunto `5pt5-nxdp` mediante una consulta explícita de solo tres campos: nombres, partido/movimiento y circunscripción. La respuesta tuvo 362 filas de texto sin valores vacíos; las 181 filas adicionales eran copias exactas y se deduplicaron reproduciblemente. Un valor de afiliación con referencia legal se conserva literalmente y se explica en `/perfiles`. No se solicitaron ni guardaron datos de contacto; comisión quedó excluida por el mapeo ambiguo con oficina. La publicación estática incluye atribución y CC BY-SA 4.0. Pasaron `npm test` (105/105), lint, typecheck, build, `npm run test:production`, `git diff --check` y la validación del manifiesto.
 
 - El importador rechaza y cancela respuestas que declaran un tamaño mayor de 32 MiB antes de leer el cuerpo; conserva el límite de lectura por flujo cuando falta o no es confiable el encabezado. Pasaron 99 pruebas, lint, TypeScript, build y `git diff --check`.
