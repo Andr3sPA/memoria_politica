@@ -6,6 +6,8 @@ La web publica 1.440 registros minimizados de asistencia y 181 perfiles de repre
 
 ## Completado
 
+- `/asistencia` rechaza búsquedas de más de 120 caracteres en vez de truncarlas silenciosamente y mostrar resultados para un texto diferente. El smoke HTTP usa una búsqueda larga compuesta por un término que sí coincide y confirma el error sin resultados. Pasaron 106 pruebas, lint, typecheck, build, `npm run test:production` y `git diff --check`.
+
 - La búsqueda de `/perfiles` ahora encuentra perfiles cuando todas las palabras aparecen en nombre, partido o circunscripción, aunque se introduzcan en otro orden. El smoke HTTP prueba una combinación de partido y nombre invertida. Pasaron 106 pruebas, lint, typecheck, build, `npm run test:production` y `git diff --check`.
 
 - La paginación de `/asistencia` marca la página activa con `aria-current="page"`, de forma consistente con perfiles y consulta. El smoke HTTP verifica el indicador en la primera y última página. Pasaron 106 pruebas, lint, typecheck, build, `npm run test:production` y `git diff --check`.

@@ -43,6 +43,16 @@ try {
   assert.equal(attendanceDirectory.status, 200);
   assert.ok((await attendanceDirectory.text()).includes('href="/perfiles"'));
 
+  const attendanceSearchToken = publishedAttendance.records[0].representative.split(/\s+/)[0];
+  const overlongAttendanceSearch = new URLSearchParams({
+    q: Array(150).fill(attendanceSearchToken).join(" "),
+  });
+  const invalidAttendanceSearch = await request(`/asistencia?${overlongAttendanceSearch}`);
+  assert.equal(invalidAttendanceSearch.status, 200);
+  const invalidAttendanceSearchHtml = await invalidAttendanceSearch.text();
+  assert.match(invalidAttendanceSearchHtml, /La búsqueda admite hasta 120 caracteres/);
+  assert.doesNotMatch(invalidAttendanceSearchHtml, /Abrir detalle/);
+
   const profiles = await request("/perfiles");
   assert.equal(profiles.status, 200);
   const profilesHtml = await profiles.text();
