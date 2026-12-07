@@ -6,6 +6,8 @@ La web publica 1.440 registros minimizados de asistencia y 181 perfiles de repre
 
 ## Completado
 
+- La paginación de `/perfiles` anuncia la página actual con `aria-current="page"` y el total de páginas; cuando el número solicitado está fuera de rango, no marca como actual una página inexistente. El smoke HTTP de producción verifica ambos casos. Pasaron 106 pruebas, lint, typecheck, build, `npm run test:production` y `git diff --check`.
+
 - `/consulta` conserva un enlace accesible para limpiar la URL cuando los filtros repetidos no se pueden resumir, y evita afirmar que no hay filtros activos en ese estado inválido. La prueba HTTP de producción verifica la recuperación. Pasaron 106 pruebas, lint, typecheck, build, `npm run test:production` y `git diff --check`.
 
 - `/perfiles` ahora oculta resultados y ofrece limpiar filtros cuando los parámetros son inválidos o repetidos, igual que las demás consultas públicas. La prueba HTTP de producción cubre búsquedas y páginas repetidas. Pasaron 106 pruebas, lint, typecheck, build, `npm run test:production` y `git diff --check`.
