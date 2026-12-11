@@ -53,6 +53,23 @@ try {
   assert.ok(attendanceDirectoryHtml.includes('href="/perfiles"'));
   assert.ok(attendanceDirectoryHtml.includes('href="/fuentes?q=48i3-vuny"'));
 
+  const sourceMatch = await request("/fuentes?q=48i3-vuny");
+  assert.equal(sourceMatch.status, 200);
+  assert.match(await sourceMatch.text(), /id="asistencia-title"/);
+
+  for (const [params, error] of [
+    [new URLSearchParams([["q", "48i3-vuny"], ["q", "5pt5-nxdp"]]), "Usa un solo valor para la búsqueda."],
+    [new URLSearchParams({ q: "48i3-vuny ".repeat(12) + "x" }), "La búsqueda admite hasta 120 caracteres."],
+  ]) {
+    const response = await request(`/fuentes?${params}`);
+    assert.equal(response.status, 200);
+    const html = await response.text();
+    assert.ok(html.includes(error));
+    assert.match(html, /aria-describedby="source-query-error"/);
+    assert.match(html, /Limpiar búsqueda/);
+    assert.doesNotMatch(html, /id="asistencia-title"|No hay fuentes que coincidan/);
+  }
+
   const attendanceSearchToken = publishedAttendance.records[0].representative.split(/\s+/)[0];
   const overlongAttendanceSearch = new URLSearchParams({
     q: Array(150).fill(attendanceSearchToken).join(" "),

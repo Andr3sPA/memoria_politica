@@ -29,6 +29,7 @@ const senatorsUrl = "https://www.datos.gov.co/d/sjwx-dr6n";
 const senatorsApiUrl = "https://www.datos.gov.co/resource/sjwx-dr6n.json";
 const ccBySaUrl = "https://creativecommons.org/licenses/by-sa/4.0/deed.es";
 const dataTermsUrl = "https://herramientas.datos.gov.co/terminos";
+const MAX_QUERY_LENGTH = 120;
 
 export default function SourcesPage({
   searchParams,
@@ -90,9 +91,15 @@ async function SourceDirectory({
 }: {
   searchParams: Promise<{ q?: string | string[] }>;
 }) {
-  const params = await searchParams;
-  const query = typeof params.q === "string" ? params.q.trim().slice(0, 120) : "";
-  const matchingSources = searchSources(query);
+  const { q } = await searchParams;
+  const rawQuery = typeof q === "string" ? q.trim() : "";
+  const query = rawQuery.slice(0, MAX_QUERY_LENGTH);
+  const filterError = Array.isArray(q)
+    ? "Usa un solo valor para la búsqueda."
+    : rawQuery.length > MAX_QUERY_LENGTH
+      ? `La búsqueda admite hasta ${MAX_QUERY_LENGTH} caracteres.`
+      : undefined;
+  const matchingSources = filterError ? [] : searchSources(query);
   const matchingSourceIds = new Set(matchingSources.map((source) => source.id));
 
   return (
@@ -115,9 +122,11 @@ async function SourceDirectory({
             id="source-query"
             name="q"
             type="search"
-            maxLength={120}
+            maxLength={MAX_QUERY_LENGTH}
             autoComplete="off"
             defaultValue={query}
+            aria-invalid={filterError ? true : undefined}
+            aria-describedby={filterError ? "source-query-error" : undefined}
             className="min-w-0 flex-1 rounded-lg border border-slate-300 px-3 py-2 text-slate-950"
           />
           <button
@@ -126,7 +135,7 @@ async function SourceDirectory({
           >
             Buscar fuentes
           </button>
-          {query && (
+          {(query || filterError) && (
             <Link
               className="self-center font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900"
               href="/fuentes"
@@ -135,11 +144,17 @@ async function SourceDirectory({
             </Link>
           )}
         </div>
-        <p role="status" aria-live="polite" className="mt-4 text-sm text-slate-700">
-          {query
-            ? `Se encontraron ${matchingSources.length} de ${sourceCatalog.length} fuentes.`
-            : `Directorio de ${sourceCatalog.length} fuentes identificadas.`}
-        </p>
+        {filterError ? (
+          <p id="source-query-error" role="alert" className="mt-4 text-sm font-semibold text-red-800">
+            {filterError}
+          </p>
+        ) : (
+          <p role="status" aria-live="polite" className="mt-4 text-sm text-slate-700">
+            {query
+              ? `Se encontraron ${matchingSources.length} de ${sourceCatalog.length} fuentes.`
+              : `Directorio de ${sourceCatalog.length} fuentes identificadas.`}
+          </p>
+        )}
         <p className="mt-2 text-sm leading-6 text-slate-600">
           La búsqueda revisa solo las fichas documentadas; no consulta filas de datos
           ni servicios externos.
@@ -456,7 +471,7 @@ async function SourceDirectory({
         </section>
       )}
 
-      {matchingSources.length === 0 && (
+      {!filterError && matchingSources.length === 0 && (
         <p className="mt-8 max-w-3xl rounded-lg border border-slate-200 bg-white p-5 text-slate-700">
           No hay fuentes que coincidan. Prueba con el nombre de una entidad, un formato
           o una condición de reutilización.
