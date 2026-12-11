@@ -36,12 +36,20 @@ try {
   const home = await request("/");
   assert.equal(home.status, 200);
   const homeHtml = await home.text();
-  assert.match(homeHtml, /Memoria política con fuentes verificables/);
+  assert.match(homeHtml, /La política se entiende mejor cuando puedes seguir la fuente/);
+  assert.match(homeHtml, /Periodismo e investigación/);
+  assert.match(homeHtml, /Estudiantes y docentes/);
+  assert.match(homeHtml, /Ciudadanía y veeduría/);
+  assert.match(homeHtml, /href="\/consulta"/);
   assert.ok(homeHtml.includes('href="/perfiles"'));
+  assert.ok(homeHtml.includes('aria-label="Navegación principal"'));
+  assert.ok(homeHtml.includes("No es un canal oficial"));
 
   const attendanceDirectory = await request("/asistencia");
   assert.equal(attendanceDirectory.status, 200);
-  assert.ok((await attendanceDirectory.text()).includes('href="/perfiles"'));
+  const attendanceDirectoryHtml = await attendanceDirectory.text();
+  assert.ok(attendanceDirectoryHtml.includes('href="/perfiles"'));
+  assert.ok(attendanceDirectoryHtml.includes('href="/fuentes?q=48i3-vuny"'));
 
   const attendanceSearchToken = publishedAttendance.records[0].representative.split(/\s+/)[0];
   const overlongAttendanceSearch = new URLSearchParams({
@@ -116,6 +124,7 @@ try {
   const queryHtml = await query.text();
   assert.match(queryHtml, /Todavía no hay registros aprobados disponibles para consulta general/);
   assert.ok(queryHtml.includes('href="/perfiles"'));
+  assert.ok(queryHtml.includes('href="/asistencia"'));
 
   const invalidQueryFilters = await request("/consulta?q=uno&q=dos");
   assert.equal(invalidQueryFilters.status, 200);

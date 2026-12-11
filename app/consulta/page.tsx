@@ -79,20 +79,36 @@ export default function RecordsPage({
     <main
       id="contenido-principal"
       tabIndex={-1}
-      className="mx-auto flex min-h-screen w-full max-w-5xl flex-col px-6 py-16 sm:px-10"
+      className="site-main"
     >
-      <header className="max-w-3xl">
-        <p className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-blue-700">
+      <header className="page-intro max-w-3xl">
+        <p className="page-eyebrow">
           Consulta pública
         </p>
-        <h1 className="text-balance text-4xl font-bold tracking-tight text-slate-950 sm:text-5xl">
+        <h1 className="page-title text-balance">
           Registros políticos
         </h1>
         <p className="mt-6 text-lg leading-8 text-slate-700">
           Busca solo registros cuya fuente, derechos, calidad y privacidad hayan sido
-          aprobados. Cada resultado muestra su procedencia.
+          aprobados. Cada resultado muestra su procedencia; los directorios de perfiles
+          y asistencia tienen búsquedas propias.
         </p>
       </header>
+
+      <nav aria-label="Elegir una herramienta" className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
+        <Link
+          className="font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900"
+          href="/perfiles"
+        >
+          Buscar perfiles de representantes
+        </Link>
+        <Link
+          className="font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900"
+          href="/asistencia"
+        >
+          Consultar asistencia legislativa
+        </Link>
+      </nav>
 
       <Suspense
         fallback={
@@ -104,7 +120,7 @@ export default function RecordsPage({
         <PublishedRecordSearch searchParams={searchParams} />
       </Suspense>
 
-      <nav aria-label="Páginas relacionadas" className="mt-8 flex flex-wrap gap-x-6 gap-y-3">
+      <nav aria-label="Información sobre los registros" className="mt-8 flex flex-wrap gap-x-6 gap-y-3">
         <Link
           className="font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900"
           href="/fuentes"
@@ -240,7 +256,7 @@ async function PublishedRecordSearch({ searchParams }: { searchParams: SearchPar
         </div>
         <button
           type="submit"
-          className="mt-4 rounded-lg bg-blue-700 px-4 py-2 font-semibold text-white hover:bg-blue-900"
+          className="site-button mt-4"
         >
           Buscar registros
         </button>

@@ -37,55 +37,66 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         >
           Saltar al contenido principal
         </a>
-        {children}
-        <footer className="border-t border-slate-200 bg-white">
-          <nav
-            aria-label="Navegación principal"
-            className="mx-auto flex w-full max-w-5xl flex-wrap gap-x-6 gap-y-3 px-6 py-6 text-sm sm:px-10"
-          >
-            <Link
-              className="font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900"
-              href="/"
-            >
-              Inicio
+        <header className="site-header">
+          <div className="site-header__inner">
+            <Link href="/" className="site-brand" aria-label="Memoria Política, inicio">
+              <span className="site-brand__mark" aria-hidden="true">MP</span>
+              <span className="site-brand__name">
+                Memoria <strong>Política</strong>
+                <span className="site-brand__caption">Archivo público · Colombia</span>
+              </span>
             </Link>
+            <nav aria-label="Navegación principal" className="site-nav">
+              <Link href="/consulta">Consulta</Link>
+              <Link href="/perfiles">Perfiles</Link>
+              <Link href="/asistencia">Asistencia</Link>
+              <Link href="/fuentes" className="site-nav__secondary">Fuentes</Link>
+            </nav>
+          </div>
+        </header>
+        {children}
+        <footer className="site-footer">
+          <div className="site-footer__inner">
+            <div className="site-footer__identity">
+              <Link className="site-footer__brand" href="/">Memoria Política</Link>
+              <p>Información pública para consultar, contrastar y comprender.</p>
+              <p>Un proyecto documental; no es un canal oficial.</p>
+            </div>
+            <nav aria-label="Más información" className="site-footer__nav">
             <Link
-              className="font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900"
               href="/fuentes"
             >
               Fuentes
             </Link>
             <Link
-              className="font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900"
               href="/metodo"
             >
               Metodología
             </Link>
             <Link
-              className="font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900"
+              href="/estado"
+            >
+              Estado del proyecto
+            </Link>
+          </nav>
+          <nav aria-label="Herramientas" className="site-footer__nav">
+            <Link
               href="/consulta"
             >
               Consulta
             </Link>
             <Link
-              className="font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900"
               href="/perfiles"
             >
               Perfiles
             </Link>
             <Link
-              className="font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900"
               href="/asistencia"
             >
               Asistencia
             </Link>
-            <Link
-              className="font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900"
-              href="/estado"
-            >
-              Estado
-            </Link>
           </nav>
+          </div>
         </footer>
       </body>
     </html>

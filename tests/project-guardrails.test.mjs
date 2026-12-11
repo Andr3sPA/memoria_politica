@@ -15,6 +15,16 @@ test("environment files are ignored except the example", async () => {
   );
 });
 
+test("profiles and general record search cross-link their separate datasets", async () => {
+  const profiles = await readFile("app/perfiles/page.tsx", "utf8");
+  const records = await readFile("app/consulta/page.tsx", "utf8");
+
+  assert.match(profiles, /href="\/asistencia"/);
+  assert.match(profiles, /href="\/consulta"/);
+  assert.match(records, /href="\/perfiles"/);
+  assert.match(records, /href="\/asistencia"/);
+});
+
 test("the environment example contains no secret variables", async () => {
   const example = await readFile(".env.example", "utf8");
   assert.match(example, /Las páginas estáticas y el build no requieren esta variable/);
@@ -29,14 +39,22 @@ test("the environment example contains no secret variables", async () => {
 test("the initial page highlights published attendance", async () => {
   const page = await readFile("app/page.tsx", "utf8");
   assert.match(page, /publishedAttendance\.records/);
-  assert.match(page, /href="\/asistencia"/);
-  assert.match(page, /href="\/asistencia\/sesiones"/);
-  assert.match(page, /href="\/perfiles"/);
+  assert.match(page, /Periodismo e investigación/);
+  assert.match(page, /Estudiantes y docentes/);
+  assert.match(page, /Ciudadanía y veeduría/);
+  assert.match(page, /publishedProfiles\.records\.length/);
+  assert.match(page, /ficha consultada el/);
+  for (const route of ["/consulta", "/perfiles", "/asistencia", "/asistencia/sesiones", "/fuentes", "/metodo", "/estado"]) {
+    assert.ok(page.includes(route), `Falta enlace a ${route}`);
+  }
+  assert.match(page, /No es un canal oficial/);
 });
 
 test("the attendance directory links to published representative profiles", async () => {
   const page = await readFile("app/asistencia/page.tsx", "utf8");
   assert.match(page, /href="\/perfiles"/);
+  assert.match(page, /Revisar fuente y licencia/);
+  assert.match(page, /publishedAttendance\.checkedAt/);
   assert.match(page, /Consultar perfiles de representantes/);
 });
 
@@ -122,8 +140,8 @@ test("the public status page explains deployment and pending MVP work", async ()
   const publishedData = await readFile("data/published-records.mjs", "utf8");
 
   assert.match(home, /href="\/estado"/);
-  assert.match(home, /href="\/consulta"/);
-  assert.match(home, /href="\/perfiles"/);
+  assert.ok(home.includes("/consulta"));
+  assert.ok(home.includes("/perfiles"));
   assert.match(sources, /href="\/estado"/);
   assert.match(records, /href="\/fuentes"/);
   assert.match(records, /todavía no hay registros aprobados disponibles para consulta/i);
@@ -227,6 +245,27 @@ test("the shared footer provides consistent public navigation", async () => {
   assert.match(layout, /href="\/fuentes"/);
   assert.match(layout, /href="\/metodo"/);
   assert.match(layout, /href="\/estado"/);
+});
+
+test("the persistent public navigation links to all primary tools", async () => {
+  const layout = await readFile("app/layout.tsx", "utf8");
+
+  assert.match(layout, /aria-label="Navegación principal"/);
+  for (const route of ["/consulta", "/perfiles", "/asistencia", "/fuentes"]) {
+    assert.ok(layout.includes(`href="${route}"`), `Falta enlace principal a ${route}`);
+  }
+});
+
+test("the public tools use the shared editorial heading and responsive layout", async () => {
+  const styles = await readFile("app/globals.css", "utf8");
+
+  for (const route of ["app/consulta/page.tsx", "app/perfiles/page.tsx", "app/asistencia/page.tsx"]) {
+    const page = await readFile(route, "utf8");
+    assert.match(page, /className="page-intro max-w-3xl"/, route);
+    assert.match(page, /className="page-title text-balance"/, route);
+  }
+  assert.match(styles, /\.page-title\s*\{/);
+  assert.match(styles, /@media \(max-width: 760px\)/);
 });
 
 test("the shared metadata is neutral and locale-specific", async () => {
