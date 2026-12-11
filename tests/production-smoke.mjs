@@ -40,9 +40,11 @@ try {
   assert.match(homeHtml, /Periodismo e investigación/);
   assert.match(homeHtml, /Estudiantes y docentes/);
   assert.match(homeHtml, /Ciudadanía y veeduría/);
-  assert.match(homeHtml, /href="\/consulta"/);
-  assert.ok(homeHtml.includes('href="/perfiles"'));
-  assert.ok(homeHtml.includes('aria-label="Navegación principal"'));
+  const mainNavigation = homeHtml.match(/<nav\b[^>]*aria-label="Navegación principal"[^>]*>(.*?)<\/nav>/s)?.[1];
+  assert.ok(mainNavigation);
+  for (const path of ["/consulta", "/perfiles", "/asistencia", "/fuentes"]) {
+    assert.ok(mainNavigation.includes(`href="${path}"`), `Falta ${path} en la navegación principal`);
+  }
   assert.ok(homeHtml.includes("No es un canal oficial"));
 
   const attendanceDirectory = await request("/asistencia");
