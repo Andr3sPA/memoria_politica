@@ -127,17 +127,17 @@ select {
 }
 
 .site-nav a {
-  padding: 0.65rem 0.75rem;
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  padding-inline: 0.75rem;
 }
 
 .site-nav a:hover,
+.site-nav a:focus-visible,
 .site-footer__nav a:hover {
   color: var(--forest);
   text-decoration: underline;
-}
-
-.site-nav a[href="/asistencia"] {
-  color: var(--forest);
 }
 
 .site-footer {
@@ -637,12 +637,8 @@ select {
   }
 
   .site-nav a {
-    padding: 0.55rem 0.65rem;
+    padding-inline: 0.65rem;
     font-size: 0.81rem;
-  }
-
-  .site-nav__secondary {
-    display: none;
   }
 
   .site-main {

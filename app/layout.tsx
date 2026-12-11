@@ -47,10 +47,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               </span>
             </Link>
             <nav aria-label="Navegación principal" className="site-nav">
-              <Link href="/consulta">Consulta</Link>
-              <Link href="/perfiles">Perfiles</Link>
-              <Link href="/asistencia">Asistencia</Link>
-              <Link href="/fuentes" className="site-nav__secondary">Fuentes</Link>
+              <Link href="/consulta" prefetch={false}>Consulta</Link>
+              <Link href="/perfiles" prefetch={false}>Perfiles</Link>
+              <Link href="/asistencia" prefetch={false}>Asistencia</Link>
+              <Link href="/fuentes" prefetch={false}>Fuentes</Link>
             </nav>
           </div>
         </header>
