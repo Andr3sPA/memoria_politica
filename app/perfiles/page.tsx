@@ -43,18 +43,20 @@ export default function ProfilesPage({
     <main
       id="contenido-principal"
       tabIndex={-1}
-      className="mx-auto flex min-h-screen w-full max-w-5xl flex-col px-6 py-16 sm:px-10"
+      className="site-main"
     >
-      <header className="max-w-3xl">
-        <p className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-blue-700">
+      <header className="page-intro max-w-3xl">
+        <p className="page-eyebrow">
           Directorio público
         </p>
-        <h1 className="text-balance text-4xl font-bold tracking-tight text-slate-950 sm:text-5xl">
+        <h1 className="page-title text-balance">
           Perfiles públicos
         </h1>
         <p className="mt-6 text-lg leading-7 text-slate-700">
           Perfiles minimizados de representantes a la Cámara para el periodo 2026–2027,
-          consultables localmente y sin llamadas a la fuente por visita.
+          consultables localmente y sin llamadas a la fuente por visita. Busca por
+          nombre, partido o circunscripción; este directorio no reemplaza la consulta
+          de registros políticos.
         </p>
       </header>
 
@@ -118,6 +120,12 @@ export default function ProfilesPage({
       </Suspense>
 
       <nav aria-label="Páginas relacionadas" className="mt-8 flex flex-wrap gap-x-6 gap-y-3">
+        <Link
+          className="font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4"
+          href="/asistencia"
+        >
+          Consultar registros de asistencia
+        </Link>
         <Link
           className="font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4"
           href="/consulta"
@@ -195,7 +203,7 @@ async function PublishedProfiles({ searchParams }: { searchParams: SearchParams 
         />
         <button
           type="submit"
-          className="mt-4 rounded-lg bg-blue-700 px-4 py-2 font-semibold text-white hover:bg-blue-900"
+          className="site-button mt-4"
         >
           Buscar perfiles
         </button>

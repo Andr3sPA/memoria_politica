@@ -15,6 +15,9 @@ import {
   searchAttendance,
 } from "./attendance-search";
 
+const attendanceCount = publishedAttendance.records.length;
+const formatCount = new Intl.NumberFormat("es-CO");
+
 export const metadata: Metadata = {
   ...canonicalMetadata("/asistencia"),
   title: "Asistencia legislativa",
@@ -34,19 +37,33 @@ export default function AttendancePage({
     <main
       id="contenido-principal"
       tabIndex={-1}
-      className="mx-auto flex min-h-screen w-full max-w-5xl flex-col px-6 py-16 sm:px-10"
+      className="site-main"
     >
-      <header className="max-w-3xl">
-        <p className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-blue-700">
+      <header className="page-intro max-w-3xl">
+        <p className="page-eyebrow">
           Actividad pública
         </p>
-        <h1 className="text-balance text-4xl font-bold tracking-tight text-slate-950 sm:text-5xl">
+        <h1 className="page-title text-balance">
           Asistencia a sesiones plenarias
         </h1>
         <p className="mt-6 text-lg leading-8 text-slate-700">
-          Registro minimizado de asistencia de Representantes. Se publican nombre
-          público, partido, departamento, fecha y una categoría general; no se
+          Consulta el registro minimizado de asistencia de Representantes por persona,
+          fecha, partido o circunscripción. Se publica una categoría general; no se
           incluyen motivos médicos ni resoluciones.
+        </p>
+        <p className="mt-4 text-sm leading-6 text-slate-600">
+          {formatCount.format(attendanceCount)} registros publicados · Fuente:
+          Cámara de Representantes, Datos.gov.co · ficha consultada el{" "}
+          <time dateTime={publishedAttendance.checkedAt.slice(0, 10)}>
+            {publishedAttendance.checkedAt.slice(0, 10)}
+          </time>
+          {" · "}
+          <Link
+            href={{ pathname: "/fuentes", query: { q: publishedAttendance.sourceId } }}
+            className="font-semibold text-blue-700 underline underline-offset-4"
+          >
+            Revisar fuente y licencia
+          </Link>
         </p>
         <div className="mt-4 flex flex-wrap gap-x-6 gap-y-3">
           <Link
@@ -269,7 +286,7 @@ async function AttendanceDirectory({
         <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
           <button
             type="submit"
-            className="rounded-lg bg-blue-700 px-4 py-2 font-semibold text-white hover:bg-blue-900"
+            className="site-button"
           >
             Buscar asistencia
           </button>
